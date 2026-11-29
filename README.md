@@ -1,9 +1,7 @@
 <div align="center">
 
-<!-- Header Banner -->
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a1b26,50:7aa2f7,100:bb9af7&height=200&section=header&text=Eli%20(%40priyankparan)&fontSize=42&fontColor=ffffff&fontAlignY=38&desc=Electronics%20and%20Communication%20Engineering%20%7C%20Embedded%20Systems%20%7C%20Linux&descAlignY=60&descSize=16" width="100%" />
 
-<!-- Badges -->
 <p>
   <a href="https://github.com/priyankparan/ECE-Concepts">
     <img src="https://img.shields.io/badge/Knowledge%20Base-ECE--Concepts-7aa2f7?style=for-the-badge&logo=obsidian&logoColor=white" alt="ECE-Concepts"/>
@@ -20,15 +18,15 @@
 
 ---
 
-### 👋 About Me
+### About
 
-- 🎓 **Electronics & Communication Engineering (ECE)** student exploring the full stack from **semiconductor physics & analog/digital circuits** to **embedded hardware & low-level systems**.
-- ⚡ Building open educational knowledge graphs, **ESP32-based hardware prototypes**, **FPGA/Verilog designs**, and **KiCad PCBs**.
-- 🐧 Daily-driving **Arch Linux** with **Hyprland**, **Neovim**, and transparent system automation scripts.
+- **Electronics and Communication Engineering (ECE)** student exploring the full stack from semiconductor physics and analog/digital circuits to embedded hardware and low-level systems.
+- Building structured technical knowledge bases, **ESP32-based hardware prototypes**, **FPGA/Verilog designs**, and **KiCad PCBs**.
+- Running **Arch Linux** with **Hyprland**, **Neovim**, and transparent system automation scripts.
 
 ---
 
-### 🛠️ Technical Stack & ECE Domains
+### Technical Stack & ECE Domains
 
 #### Core ECE & Hardware
 <p>
@@ -52,7 +50,7 @@
 
 ---
 
-### 🚀 Featured Repositories
+### Featured Repositories
 
 | Project | Description | Focus |
 | :--- | :--- | :--- |
@@ -62,7 +60,7 @@
 
 ---
 
-### 📊 GitHub Analytics
+### GitHub Analytics
 
 <div align="center">
   <img height="175" src="https://github-readme-stats.vercel.app/api?username=priyankparan&show_icons=true&theme=tokyonight&hide_border=true&bg_color=1a1b26" alt="GitHub Stats" />
