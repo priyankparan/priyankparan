@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- Header Banner -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a1b26,50:7aa2f7,100:bb9af7&height=200&section=header&text=Eli%20(%40priyankparan)&fontSize=42&fontColor=ffffff&fontAlignY=38&desc=Electronics%20%26%20Communication%20Engineering%20%7C%20Embedded%20Systems%20%7C%20Linux&descAlignY=60&descSize=16" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a1b26,50:7aa2f7,100:bb9af7&height=200&section=header&text=Eli%20(%40priyankparan)&fontSize=42&fontColor=ffffff&fontAlignY=38&desc=Electronics%20and%20Communication%20Engineering%20%7C%20Embedded%20Systems%20%7C%20Linux&descAlignY=60&descSize=16" width="100%" />
 
 <!-- Badges -->
 <p>
