@@ -39,8 +39,9 @@
 
 | Project | Description | Domain |
 | :--- | :--- | :--- |
-| **[ECE-Concepts](https://github.com/priyankparan/ECE-Concepts)** | Structured electronics and communication engineering knowledge base covering circuits, devices, signals, control, and electromagnetics. | `Electronics` · `ECE` |
+| **[my-notes](https://github.com/priyankparan/my-notes)** | Electronics & Communication (EC) engineering Obsidian vault covering Signals & Systems and Analog Electronics with LaTeX derivations, Mermaid diagrams, and `schemdraw` schematics. | `Electronics` · `ECE` |
 | **[ESP32-Pocket-Net](https://github.com/priyankparan/ESP32-Pocket-Net)** | ESP32-based portable networking and wireless hardware schematics and firmware. | `ESP32` · `Networking` · `Hardware` |
+| **[System-Scripts](https://github.com/priyankparan/System-Scripts)** | Transparent Arch Linux maintenance scripts for Pacman/AUR, Flatpak, Timeshift snapshots, and SSD TRIM. | `Linux` · `Bash` · `Automation` |
 
 ---
 
