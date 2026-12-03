@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/ruan-mei-banner.svg" alt="Ruan Mei x Eli Animated Banner" width="100%" />
+<img src="./assets/banner.svg" alt="Animated Profile Banner" width="100%" />
 
 <br/>
 
@@ -9,23 +9,27 @@
 </div>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Focus-Ruan%20Mei%20%E2%9C%A7%20Genius%20Society-13384a?style=for-the-badge&labelColor=09111e&color=5eead4" alt="Ruan Mei Theme" />
   <img src="https://img.shields.io/badge/Field-Electronics%20%26%20ECE-13384a?style=for-the-badge&labelColor=09111e&color=f9a8d4" alt="ECE" />
-  <img src="https://img.shields.io/badge/Security-Network%20%26%20Hardware-13384a?style=for-the-badge&labelColor=09111e&color=a78bfa" alt="Security" />
+  <img src="https://img.shields.io/badge/Hardware-RTL%20%26%20PCB-13384a?style=for-the-badge&labelColor=09111e&color=5eead4" alt="Hardware" />
+  <img src="https://img.shields.io/badge/Security-Network%20%26%20RF-13384a?style=for-the-badge&labelColor=09111e&color=a78bfa" alt="Security" />
   <img src="https://img.shields.io/badge/OS-Arch%20Linux-13384a?style=for-the-badge&labelColor=09111e&color=7aa2f7" alt="Arch Linux" />
+</p>
+
+<p align="center">
+  <sub><i>I love Ruan Mei</i></sub>
 </p>
 
 <img src="./assets/waveform-divider.svg" width="100%" />
 
-### Research Specimen & Focus Areas
+### Focus Areas
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
 #### Electronics & Hardware Synthesis
-- **Circuit Design:** Analog small-signal amplification, op-amp systems, power electronics, and digital logic
-- **Hardware & Silicon:** Schematic capture & PCB layout (**KiCad**), **FPGA / Verilog** RTL, and **ESP32** firmware
+- **Circuit Design:** Analog small-signal amplification, op-amp systems, semiconductor devices, and digital logic
+- **Hardware & Silicon:** Schematic capture & PCB layout (**KiCad**), **Verilog / SystemVerilog** RTL, and **ESP32** firmware
 - **Signal Theory:** Signals & Systems, control theory, RF/electromagnetics, and DSP (**GNU Octave**)
 
 </td>
@@ -42,7 +46,7 @@
 
 <img src="./assets/waveform-divider.svg" width="100%" />
 
-### Laboratory Arsenal
+### Stack & Tooling
 
 <div align="center">
   <img src="https://skillicons.dev/icons?i=c,cpp,python,bash,linux,arch,git,github,cmake,vscode,neovim&theme=dark&perline=11" alt="Tech Stack Icons" />
@@ -50,7 +54,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/KiCad-PCB%20Design-314CB0?style=flat-square&logo=kicad&logoColor=white" alt="KiCad" />
-  <img src="https://img.shields.io/badge/Verilog%20%2F%20FPGA-RTL%20Design-2E8B57?style=flat-square" alt="FPGA" />
+  <img src="https://img.shields.io/badge/Verilog%20%2F%20SystemVerilog-RTL-2E8B57?style=flat-square" alt="Verilog" />
   <img src="https://img.shields.io/badge/ESP32-Embedded%20Hardware-E7352C?style=flat-square&logo=espressif&logoColor=white" alt="ESP32" />
   <img src="https://img.shields.io/badge/GNU%20Octave-Signal%20Processing-0790C0?style=flat-square&logo=octave&logoColor=white" alt="GNU Octave" />
   <img src="https://img.shields.io/badge/LaTeX%20%2F%20CircuiTikZ-Schematics-008080?style=flat-square&logo=latex&logoColor=white" alt="LaTeX" />
@@ -59,12 +63,15 @@
 
 <img src="./assets/waveform-divider.svg" width="100%" />
 
-### Active Experiments
+### Selected Projects
 
-| Specimen | Description | Domain |
+| Project | Description | Domain |
 | :--- | :--- | :--- |
-| **[my-notes](https://github.com/priyankparan/my-notes)** | Electronics & Communication (EC) engineering Obsidian vault covering Signals & Systems and Analog Electronics with LaTeX derivations, Mermaid mind maps, and `CircuiTikZ` schematics. | `Electronics` · `ECE` · `Obsidian` |
+| **[my-notes](https://github.com/priyankparan/my-notes)** | Electronics & Communication (EC) engineering Obsidian vault covering Signals & Systems, Analog Electronics, Digital Electronics, and EDC with LaTeX derivations and `CircuiTikZ` / Python figures. | `Electronics` · `ECE` · `Obsidian` |
 | **[PocketNet](https://github.com/priyankparan/PocketNet)** | ESP32-S3 portable networking and electronics diagnostics tool (firmware, KiCad schematics, and docs). | `ESP32-S3` · `Networking` · `Hardware` |
+| **[vlsi-learning](https://github.com/priyankparan/vlsi-learning)** | Structured Verilog & SystemVerilog RTL learning collection, self-checking testbenches, and reusable IP blocks. | `Verilog` · `VLSI` · `RTL` |
+| **[rv32i-soc](https://github.com/priyankparan/rv32i-soc)** | Flagship RV32I RISC-V SoC design, verification, and open-source ASIC/FPGA implementation flow. | `RISC-V` · `SoC` · `ASIC` |
+| **[Netsys](https://github.com/priyankparan/Netsys)** | Embedded networking & hardware systems project with modular firmware, drivers, and KiCad planning. | `Embedded` · `C` · `Hardware` |
 | **[System-Scripts](https://github.com/priyankparan/System-Scripts)** | Transparent Arch Linux maintenance scripts for Pacman/AUR, Flatpak, Timeshift snapshots, and SSD TRIM. | `Arch Linux` · `Bash` · `Automation` |
 
 <img src="./assets/waveform-divider.svg" width="100%" />

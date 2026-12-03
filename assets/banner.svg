@@ -23,7 +23,7 @@
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-    <!-- Stylized 5-petal Plum Blossom (Ruan Mei motif) -->
+    <!-- Stylized 5-petal Plum Blossom -->
     <g id="blossom">
       <circle cx="0" cy="-7" r="4.2" fill="#f9a8d4" opacity="0.9"/>
       <circle cx="6.7" cy="-2.2" r="4.2" fill="#fbcfe8" opacity="0.9"/>
@@ -44,7 +44,7 @@
     <path d="M120 0 V320 M240 0 V320 M360 0 V320 M480 0 V320 M600 0 V320 M720 0 V320 M840 0 V320 M960 0 V320 M1080 0 V320"/>
   </g>
 
-  <!-- Rotating Genius Society / Ruan Mei Astrolabe & Helix Emblem (Right) -->
+  <!-- Rotating Astrolabe & Geometric Emblem (Right) -->
   <g transform="translate(970,160)">
     <circle r="108" fill="none" stroke="#5eead4" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="8 6">
       <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="36s" repeatCount="indefinite"/>
@@ -100,10 +100,10 @@
   <!-- Text Block -->
   <g transform="translate(64, 88)">
     <rect x="0" y="-28" width="252" height="26" rx="13" fill="#13384a" stroke="#5eead4" stroke-opacity="0.5"/>
-    <text x="126" y="-11" text-anchor="middle" fill="#5eead4" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12" font-weight="600" letter-spacing="1.4">GENIUS SOCIETY // RUAN MEI</text>
+    <text x="126" y="-11" text-anchor="middle" fill="#5eead4" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12" font-weight="600" letter-spacing="1.4">ECE // HARDWARE &amp; SYSTEMS</text>
 
     <text x="0" y="42" fill="#f8fafc" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="44" font-weight="700" letter-spacing="0.5">Eli <tspan fill="#5eead4">(@priyankparan)</tspan></text>
     <text x="2" y="78" fill="#cbd5e1" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="18" font-weight="500">Electronics Engineering  •  Cybersecurity  •  Arch Linux</text>
-    <text x="2" y="112" fill="#f9a8d4" font-family="'Georgia', serif" font-style="italic" font-size="15" opacity="0.92">“Life, like an intricate circuit, rewards patience, precision, and curiosity.”</text>
+    <text x="2" y="112" fill="#f9a8d4" font-family="'Georgia', serif" font-style="italic" font-size="15" opacity="0.92">“Precision, patience, and quiet curiosity.”</text>
   </g>
 </svg>
