@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 210" width="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 220" width="100%">
   <defs>
     <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#09111e"/>
@@ -27,48 +27,55 @@
     </g>
   </defs>
 
-  <rect width="820" height="210" rx="14" fill="url(#cardBg)" stroke="#5eead4" stroke-opacity="0.25" stroke-width="1.2"/>
-  <path d="M14 34 V14 H34 M786 14 H806 V34 M14 176 V196 H34 M786 196 H806 V176" fill="none" stroke="#5eead4" stroke-opacity="0.55" stroke-width="1.6"/>
+  <rect width="820" height="220" rx="14" fill="url(#cardBg)" stroke="#5eead4" stroke-opacity="0.28" stroke-width="1.2"/>
+  <path d="M14 34 V14 H34 M786 14 H806 V34 M14 186 V206 H34 M786 206 H806 V186" fill="none" stroke="#5eead4" stroke-opacity="0.55" stroke-width="1.6"/>
 
-  <text x="32" y="42" fill="#5eead4" font-family="'Fira Code', monospace" font-size="11" letter-spacing="1.6">PROFILE DOSSIER // 記録</text>
+  <text x="32" y="42" fill="#5eead4" font-family="'Fira Code', monospace" font-size="11" letter-spacing="1.6">PROFILE DOSSIER // 実験記録</text>
   <text x="32" y="68" fill="#f8fafc" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="24" font-weight="700">Eli <tspan fill="#f9a8d4" font-size="16" font-weight="500">@priyankparan</tspan></text>
-  <rect x="32" y="80" width="756" height="1.5" fill="url(#jadeBar)" opacity="0.55"/>
+  <rect x="32" y="82" width="756" height="1.5" fill="url(#jadeBar)" opacity="0.6"/>
+
+  <!-- Class / Rank Seal + Rotating Blossom -->
+  <g transform="translate(616, 26)">
+    <rect width="108" height="36" rx="8" fill="#0b1726" stroke="#fde68a" stroke-opacity="0.45"/>
+    <text x="54" y="15" text-anchor="middle" fill="#94a3b8" font-family="'Fira Code', monospace" font-size="9" letter-spacing="1.2">CLASSIFICATION</text>
+    <text x="54" y="29" text-anchor="middle" fill="#fde68a" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12" font-weight="700">特級 // S-RANK</text>
+  </g>
 
   <g transform="translate(760, 44)">
-    <circle r="20" fill="none" stroke="#5eead4" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="5 4">
+    <circle r="21" fill="none" stroke="#5eead4" stroke-opacity="0.38" stroke-width="1.2" stroke-dasharray="5 4">
       <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="22s" repeatCount="indefinite"/>
     </circle>
-    <circle r="13" fill="none" stroke="#f9a8d4" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3 3">
+    <circle r="13" fill="none" stroke="#f9a8d4" stroke-opacity="0.48" stroke-width="1" stroke-dasharray="3 3">
       <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="14s" repeatCount="indefinite"/>
     </circle>
     <use href="#petal" transform="scale(0.95)"/>
   </g>
 
-  <g transform="translate(32, 102)">
-    <rect width="174" height="82" rx="10" fill="#0b1726" stroke="#5eead4" stroke-opacity="0.3"/>
-    <text x="16" y="26" fill="#94a3b8" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="11" font-weight="600">CONTRIBUTIONS</text>
-    <text x="16" y="56" fill="#5eead4" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="28" font-weight="700" filter="url(#softGlow)">102</text>
-    <text x="16" y="72" fill="#64748b" font-family="'Fira Code', monospace" font-size="10">76 public · 22 private</text>
+  <g transform="translate(32, 104)">
+    <rect width="174" height="90" rx="10" fill="#0b1726" stroke="#5eead4" stroke-opacity="0.32"/>
+    <text x="16" y="25" fill="#94a3b8" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="11" font-weight="600">CONTRIBUTIONS <tspan fill="#5eead4" font-size="10">貢献</tspan></text>
+    <text x="16" y="58" fill="#5eead4" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="28" font-weight="700" filter="url(#softGlow)">103</text>
+    <text x="16" y="76" fill="#64748b" font-family="'Fira Code', monospace" font-size="10">77 public · 22 private</text>
   </g>
 
-  <g transform="translate(226, 102)">
-    <rect width="174" height="82" rx="10" fill="#0b1726" stroke="#f9a8d4" stroke-opacity="0.3"/>
-    <text x="16" y="26" fill="#94a3b8" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="11" font-weight="600">REPOSITORIES</text>
-    <text x="16" y="56" fill="#f9a8d4" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="28" font-weight="700" filter="url(#softGlow)">8</text>
-    <text x="16" y="72" fill="#64748b" font-family="'Fira Code', monospace" font-size="10">4 public · 4 private</text>
+  <g transform="translate(226, 104)">
+    <rect width="174" height="90" rx="10" fill="#0b1726" stroke="#f9a8d4" stroke-opacity="0.32"/>
+    <text x="16" y="25" fill="#94a3b8" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="11" font-weight="600">REPOSITORIES <tspan fill="#f9a8d4" font-size="10">保管庫</tspan></text>
+    <text x="16" y="58" fill="#f9a8d4" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="28" font-weight="700" filter="url(#softGlow)">8</text>
+    <text x="16" y="76" fill="#64748b" font-family="'Fira Code', monospace" font-size="10">4 public · 4 private</text>
   </g>
 
-  <g transform="translate(420, 102)">
-    <rect width="174" height="82" rx="10" fill="#0b1726" stroke="#a78bfa" stroke-opacity="0.3"/>
-    <text x="16" y="26" fill="#94a3b8" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="11" font-weight="600">ACTIVE STREAK</text>
-    <text x="16" y="56" fill="#a78bfa" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="28" font-weight="700" filter="url(#softGlow)">8 Days</text>
-    <text x="16" y="72" fill="#64748b" font-family="'Fira Code', monospace" font-size="10">Best: 8 days</text>
+  <g transform="translate(420, 104)">
+    <rect width="174" height="90" rx="10" fill="#0b1726" stroke="#a78bfa" stroke-opacity="0.32"/>
+    <text x="16" y="25" fill="#94a3b8" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="11" font-weight="600">ACTIVE STREAK <tspan fill="#a78bfa" font-size="10">連続</tspan></text>
+    <text x="16" y="58" fill="#a78bfa" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="28" font-weight="700" filter="url(#softGlow)">8 Days</text>
+    <text x="16" y="76" fill="#64748b" font-family="'Fira Code', monospace" font-size="10">Best: 8 days</text>
   </g>
 
-  <g transform="translate(614, 102)">
-    <rect width="174" height="82" rx="10" fill="#0b1726" stroke="#fde68a" stroke-opacity="0.3"/>
-    <text x="16" y="26" fill="#94a3b8" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="11" font-weight="600">PEAK OUTPUT</text>
-    <text x="16" y="56" fill="#fde68a" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="28" font-weight="700" filter="url(#softGlow)">39</text>
-    <text x="16" y="72" fill="#64748b" font-family="'Fira Code', monospace" font-size="10">1 star · Dec 3 peak</text>
+  <g transform="translate(614, 104)">
+    <rect width="174" height="90" rx="10" fill="#0b1726" stroke="#fde68a" stroke-opacity="0.32"/>
+    <text x="16" y="25" fill="#94a3b8" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="11" font-weight="600">PEAK OUTPUT <tspan fill="#fde68a" font-size="10">最高</tspan></text>
+    <text x="16" y="58" fill="#fde68a" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="28" font-weight="700" filter="url(#softGlow)">40</text>
+    <text x="16" y="76" fill="#64748b" font-family="'Fira Code', monospace" font-size="10">1 star · Dec 3 peak</text>
   </g>
 </svg>

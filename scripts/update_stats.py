@@ -3,6 +3,7 @@
 
 from collections import defaultdict
 from datetime import datetime
+import html
 import json
 import os
 import urllib.request
@@ -87,7 +88,7 @@ def compute_metrics(user):
     cal = cc["contributionCalendar"]
     days = [d for w in cal["weeks"] for d in w["contributionDays"]]
 
-    by_wd = [0] * 7  # 0=Sun..6=Sat
+    by_wd = [0] * 7
     cur_streak = 0
     max_streak = 0
     peak_date, peak_count = "", 0
@@ -126,7 +127,8 @@ def compute_metrics(user):
 
 
 def render_profile_card(m):
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 210" width="100%">
+    safe_user = html.escape(USERNAME)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 220" width="100%">
   <defs>
     <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#09111e"/>
@@ -155,85 +157,107 @@ def render_profile_card(m):
     </g>
   </defs>
 
-  <rect width="820" height="210" rx="14" fill="url(#cardBg)" stroke="#5eead4" stroke-opacity="0.25" stroke-width="1.2"/>
-  <path d="M14 34 V14 H34 M786 14 H806 V34 M14 176 V196 H34 M786 196 H806 V176" fill="none" stroke="#5eead4" stroke-opacity="0.55" stroke-width="1.6"/>
+  <rect width="820" height="220" rx="14" fill="url(#cardBg)" stroke="#5eead4" stroke-opacity="0.28" stroke-width="1.2"/>
+  <path d="M14 34 V14 H34 M786 14 H806 V34 M14 186 V206 H34 M786 206 H806 V186" fill="none" stroke="#5eead4" stroke-opacity="0.55" stroke-width="1.6"/>
 
-  <text x="32" y="42" fill="#5eead4" font-family="'Fira Code', monospace" font-size="11" letter-spacing="1.6">PROFILE DOSSIER // 記録</text>
-  <text x="32" y="68" fill="#f8fafc" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="24" font-weight="700">Eli <tspan fill="#f9a8d4" font-size="16" font-weight="500">@{USERNAME}</tspan></text>
-  <rect x="32" y="80" width="756" height="1.5" fill="url(#jadeBar)" opacity="0.55"/>
+  <text x="32" y="42" fill="#5eead4" font-family="'Fira Code', monospace" font-size="11" letter-spacing="1.6">PROFILE DOSSIER // 実験記録</text>
+  <text x="32" y="68" fill="#f8fafc" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="24" font-weight="700">Eli <tspan fill="#f9a8d4" font-size="16" font-weight="500">@{safe_user}</tspan></text>
+  <rect x="32" y="82" width="756" height="1.5" fill="url(#jadeBar)" opacity="0.6"/>
+
+  <!-- Class / Rank Seal + Rotating Blossom -->
+  <g transform="translate(616, 26)">
+    <rect width="108" height="36" rx="8" fill="#0b1726" stroke="#fde68a" stroke-opacity="0.45"/>
+    <text x="54" y="15" text-anchor="middle" fill="#94a3b8" font-family="'Fira Code', monospace" font-size="9" letter-spacing="1.2">CLASSIFICATION</text>
+    <text x="54" y="29" text-anchor="middle" fill="#fde68a" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="12" font-weight="700">特級 // S-RANK</text>
+  </g>
 
   <g transform="translate(760, 44)">
-    <circle r="20" fill="none" stroke="#5eead4" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="5 4">
+    <circle r="21" fill="none" stroke="#5eead4" stroke-opacity="0.38" stroke-width="1.2" stroke-dasharray="5 4">
       <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="22s" repeatCount="indefinite"/>
     </circle>
-    <circle r="13" fill="none" stroke="#f9a8d4" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3 3">
+    <circle r="13" fill="none" stroke="#f9a8d4" stroke-opacity="0.48" stroke-width="1" stroke-dasharray="3 3">
       <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="14s" repeatCount="indefinite"/>
     </circle>
     <use href="#petal" transform="scale(0.95)"/>
   </g>
 
-  <g transform="translate(32, 102)">
-    <rect width="174" height="82" rx="10" fill="#0b1726" stroke="#5eead4" stroke-opacity="0.3"/>
-    <text x="16" y="26" fill="#94a3b8" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="11" font-weight="600">CONTRIBUTIONS</text>
-    <text x="16" y="56" fill="#5eead4" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="28" font-weight="700" filter="url(#softGlow)">{m['total_contribs']}</text>
-    <text x="16" y="72" fill="#64748b" font-family="'Fira Code', monospace" font-size="10">{m['pub_commits']} public · {m['priv_commits']} private</text>
+  <g transform="translate(32, 104)">
+    <rect width="174" height="90" rx="10" fill="#0b1726" stroke="#5eead4" stroke-opacity="0.32"/>
+    <text x="16" y="25" fill="#94a3b8" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="11" font-weight="600">CONTRIBUTIONS <tspan fill="#5eead4" font-size="10">貢献</tspan></text>
+    <text x="16" y="58" fill="#5eead4" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="28" font-weight="700" filter="url(#softGlow)">{m['total_contribs']}</text>
+    <text x="16" y="76" fill="#64748b" font-family="'Fira Code', monospace" font-size="10">{m['pub_commits']} public · {m['priv_commits']} private</text>
   </g>
 
-  <g transform="translate(226, 102)">
-    <rect width="174" height="82" rx="10" fill="#0b1726" stroke="#f9a8d4" stroke-opacity="0.3"/>
-    <text x="16" y="26" fill="#94a3b8" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="11" font-weight="600">REPOSITORIES</text>
-    <text x="16" y="56" fill="#f9a8d4" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="28" font-weight="700" filter="url(#softGlow)">{m['total_repos']}</text>
-    <text x="16" y="72" fill="#64748b" font-family="'Fira Code', monospace" font-size="10">{m['pub_repos']} public · {m['priv_repos']} private</text>
+  <g transform="translate(226, 104)">
+    <rect width="174" height="90" rx="10" fill="#0b1726" stroke="#f9a8d4" stroke-opacity="0.32"/>
+    <text x="16" y="25" fill="#94a3b8" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="11" font-weight="600">REPOSITORIES <tspan fill="#f9a8d4" font-size="10">保管庫</tspan></text>
+    <text x="16" y="58" fill="#f9a8d4" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="28" font-weight="700" filter="url(#softGlow)">{m['total_repos']}</text>
+    <text x="16" y="76" fill="#64748b" font-family="'Fira Code', monospace" font-size="10">{m['pub_repos']} public · {m['priv_repos']} private</text>
   </g>
 
-  <g transform="translate(420, 102)">
-    <rect width="174" height="82" rx="10" fill="#0b1726" stroke="#a78bfa" stroke-opacity="0.3"/>
-    <text x="16" y="26" fill="#94a3b8" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="11" font-weight="600">ACTIVE STREAK</text>
-    <text x="16" y="56" fill="#a78bfa" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="28" font-weight="700" filter="url(#softGlow)">{m['cur_streak']} Days</text>
-    <text x="16" y="72" fill="#64748b" font-family="'Fira Code', monospace" font-size="10">Best: {m['max_streak']} days</text>
+  <g transform="translate(420, 104)">
+    <rect width="174" height="90" rx="10" fill="#0b1726" stroke="#a78bfa" stroke-opacity="0.32"/>
+    <text x="16" y="25" fill="#94a3b8" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="11" font-weight="600">ACTIVE STREAK <tspan fill="#a78bfa" font-size="10">連続</tspan></text>
+    <text x="16" y="58" fill="#a78bfa" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="28" font-weight="700" filter="url(#softGlow)">{m['cur_streak']} Days</text>
+    <text x="16" y="76" fill="#64748b" font-family="'Fira Code', monospace" font-size="10">Best: {m['max_streak']} days</text>
   </g>
 
-  <g transform="translate(614, 102)">
-    <rect width="174" height="82" rx="10" fill="#0b1726" stroke="#fde68a" stroke-opacity="0.3"/>
-    <text x="16" y="26" fill="#94a3b8" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="11" font-weight="600">PEAK OUTPUT</text>
-    <text x="16" y="56" fill="#fde68a" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="28" font-weight="700" filter="url(#softGlow)">{m['peak_count']}</text>
-    <text x="16" y="72" fill="#64748b" font-family="'Fira Code', monospace" font-size="10">{m['stars']} star · {m['peak_label']} peak</text>
+  <g transform="translate(614, 104)">
+    <rect width="174" height="90" rx="10" fill="#0b1726" stroke="#fde68a" stroke-opacity="0.32"/>
+    <text x="16" y="25" fill="#94a3b8" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="11" font-weight="600">PEAK OUTPUT <tspan fill="#fde68a" font-size="10">最高</tspan></text>
+    <text x="16" y="58" fill="#fde68a" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="28" font-weight="700" filter="url(#softGlow)">{m['peak_count']}</text>
+    <text x="16" y="76" fill="#64748b" font-family="'Fira Code', monospace" font-size="10">{m['stars']} star · {m['peak_label']} peak</text>
   </g>
 </svg>
 """
 
 
 def render_commit_days(m):
-    # Reorder Mon..Sun from GraphQL Sun..Sat
-    order = [(1, "MON"), (2, "TUE"), (3, "WED"), (4, "THU"), (5, "FRI"), (6, "SAT"), (0, "SUN")]
-    counts = [m["by_wd"][idx] for idx, _ in order]
+    order = [
+        (1, "MON", "月"),
+        (2, "TUE", "火"),
+        (3, "WED", "水"),
+        (4, "THU", "木"),
+        (5, "FRI", "金"),
+        (6, "SAT", "土"),
+        (0, "SUN", "日"),
+    ]
+    counts = [m["by_wd"][idx] for idx, _, _ in order]
     max_val = max(counts) or 1
     peak_idx = counts.index(max(counts))
     peak_name = order[peak_idx][1].title()
 
     bars = []
-    for i, (wd_idx, label) in enumerate(order):
+    for i, (wd_idx, label, kanji) in enumerate(order):
         val = m["by_wd"][wd_idx]
         x = 88 + i * 100
-        h = max(4, round(102 * val / max_val)) if val > 0 else 4
-        y = 190 - h
+        h = max(4, round(98 * val / max_val)) if val > 0 else 4
+        y = 192 - h
         is_peak = (i == peak_idx and val > 0)
         fill = 'url(#barPeak)" filter="url(#glow2)' if is_peak else 'url(#barNormal)'
         val_color = "#fde68a" if is_peak else "#5eead4"
         lbl_color = "#f9a8d4" if is_peak else "#cbd5e1"
+        crest = (
+            f'    <use href="#peakPetal" x="23" y="{y - 24}">\n'
+            f'      <animate attributeName="opacity" values="0.65;1;0.65" dur="2.6s" repeatCount="indefinite"/>\n'
+            f'    </use>\n'
+            if is_peak
+            else ""
+        )
         bars.append(
             f'  <g transform="translate({x}, 0)">\n'
+            f'{crest}'
             f'    <rect x="0" y="{y}" width="46" height="{h}" rx="4" fill="{fill}">\n'
             f'      <animate attributeName="height" from="0" to="{h}" dur="0.9s" fill="freeze"/>\n'
-            f'      <animate attributeName="y" from="190" to="{y}" dur="0.9s" fill="freeze"/>\n'
+            f'      <animate attributeName="y" from="192" to="{y}" dur="0.9s" fill="freeze"/>\n'
             f'    </rect>\n'
             f'    <text x="23" y="{y - 7}" text-anchor="middle" fill="{val_color}" font-family="\'Fira Code\', monospace" font-size="11" font-weight="700">{val}</text>\n'
             f'    <text x="23" y="212" text-anchor="middle" fill="{lbl_color}" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="12" font-weight="600">{label}</text>\n'
+            f'    <text x="23" y="229" text-anchor="middle" fill="#64748b" font-family="\'Segoe UI\', Ubuntu, sans-serif" font-size="10">{kanji}</text>\n'
             f'  </g>'
         )
 
-    bars_svg = "\n".join(bars)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 240" width="100%">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 250" width="100%">
   <defs>
     <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#09111e"/>
@@ -255,21 +279,31 @@ def render_commit_days(m):
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
+    <g id="peakPetal">
+      <circle cx="0" cy="-4.5" r="2.6" fill="#f9a8d4"/>
+      <circle cx="4.3" cy="-1.4" r="2.6" fill="#fbcfe8"/>
+      <circle cx="2.7" cy="3.6" r="2.6" fill="#f9a8d4"/>
+      <circle cx="-2.7" cy="3.6" r="2.6" fill="#fbcfe8"/>
+      <circle cx="-4.3" cy="-1.4" r="2.6" fill="#f9a8d4"/>
+      <circle cx="0" cy="0" r="1.5" fill="#fde68a"/>
+    </g>
   </defs>
 
-  <rect width="820" height="240" rx="14" fill="url(#bg2)" stroke="#f9a8d4" stroke-opacity="0.25" stroke-width="1.2"/>
+  <rect width="820" height="250" rx="14" fill="url(#bg2)" stroke="#f9a8d4" stroke-opacity="0.28" stroke-width="1.2"/>
+  <path d="M14 34 V14 H34 M786 14 H806 V34 M14 216 V236 H34 M786 236 H806 V216" fill="none" stroke="#f9a8d4" stroke-opacity="0.45" stroke-width="1.5"/>
+
   <text x="32" y="38" fill="#f9a8d4" font-family="'Fira Code', monospace" font-size="11" letter-spacing="1.5">WEEKLY COMMIT RHYTHM // 週次リズム</text>
   <text x="32" y="62" fill="#f8fafc" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="20" font-weight="700">Commit Days &amp; Activity Cadence</text>
   <text x="788" y="42" text-anchor="end" fill="#5eead4" font-family="'Fira Code', monospace" font-size="12">Most Active: {peak_name} ({counts[peak_idx]})</text>
 
   <g stroke="#5eead4" stroke-opacity="0.09" stroke-width="1">
-    <line x1="52" y1="88" x2="778" y2="88"/>
-    <line x1="52" y1="122" x2="778" y2="122"/>
-    <line x1="52" y1="156" x2="778" y2="156"/>
-    <line x1="52" y1="190" x2="778" y2="190"/>
+    <line x1="52" y1="94" x2="778" y2="94"/>
+    <line x1="52" y1="126" x2="778" y2="126"/>
+    <line x1="52" y1="158" x2="778" y2="158"/>
+    <line x1="52" y1="192" x2="778" y2="192"/>
   </g>
 
-{bars_svg}
+{chr(10).join(bars)}
 </svg>
 """
 
@@ -287,7 +321,6 @@ def render_languages_card(m):
         rest_names = " · ".join(n for n, _ in top[3:6])
         buckets.append((rest_names, rest * 100.0 / total))
 
-    # Overview stacked segments
     overview = []
     x_pos = 0
     for i, (_, pct) in enumerate(buckets):
@@ -303,7 +336,7 @@ def render_languages_card(m):
         cx, cy = coords[i]
         color = palette[i]
         bar_w = max(6, round(340 * pct / 100.0))
-        safe_name = name.replace("&", "&amp;")
+        safe_name = html.escape(name)
         items.append(
             f'  <g transform="translate({cx}, {cy})">\n'
             f'    <circle cx="8" cy="8" r="5" fill="{color}"/>\n'
@@ -324,7 +357,9 @@ def render_languages_card(m):
     </linearGradient>
   </defs>
 
-  <rect width="820" height="210" rx="14" fill="url(#bg3)" stroke="#a78bfa" stroke-opacity="0.25" stroke-width="1.2"/>
+  <rect width="820" height="210" rx="14" fill="url(#bg3)" stroke="#a78bfa" stroke-opacity="0.28" stroke-width="1.2"/>
+  <path d="M14 34 V14 H34 M786 14 H806 V34 M14 176 V196 H34 M786 196 H806 V176" fill="none" stroke="#a78bfa" stroke-opacity="0.45" stroke-width="1.5"/>
+
   <text x="32" y="38" fill="#a78bfa" font-family="'Fira Code', monospace" font-size="11" letter-spacing="1.5">LANGUAGE MATRIX // 技術構成</text>
   <text x="32" y="62" fill="#f8fafc" font-family="'Segoe UI', Ubuntu, sans-serif" font-size="20" font-weight="700">Primary Code &amp; Hardware Stack</text>
 
