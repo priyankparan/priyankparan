@@ -63,19 +63,6 @@
 
 <img src="./assets/waveform-divider.svg" width="100%" />
 
-### Selected Projects
-
-| Project | Description | Domain |
-| :--- | :--- | :--- |
-| **[my-notes](https://github.com/priyankparan/my-notes)** | Electronics & Communication (EC) engineering Obsidian vault covering Signals & Systems, Analog Electronics, Digital Electronics, and EDC with LaTeX derivations and `CircuiTikZ` / Python figures. | `Electronics` · `ECE` · `Obsidian` |
-| **[PocketNet](https://github.com/priyankparan/PocketNet)** | ESP32-S3 portable networking and electronics diagnostics tool (firmware, KiCad schematics, and docs). | `ESP32-S3` · `Networking` · `Hardware` |
-| **[vlsi-learning](https://github.com/priyankparan/vlsi-learning)** | Structured Verilog & SystemVerilog RTL learning collection, self-checking testbenches, and reusable IP blocks. | `Verilog` · `VLSI` · `RTL` |
-| **[rv32i-soc](https://github.com/priyankparan/rv32i-soc)** | Flagship RV32I RISC-V SoC design, verification, and open-source ASIC/FPGA implementation flow. | `RISC-V` · `SoC` · `ASIC` |
-| **[Netsys](https://github.com/priyankparan/Netsys)** | Embedded networking & hardware systems project with modular firmware, drivers, and KiCad planning. | `Embedded` · `C` · `Hardware` |
-| **[System-Scripts](https://github.com/priyankparan/System-Scripts)** | Transparent Arch Linux maintenance scripts for Pacman/AUR, Flatpak, Timeshift snapshots, and SSD TRIM. | `Arch Linux` · `Bash` · `Automation` |
-
-<img src="./assets/waveform-divider.svg" width="100%" />
-
 <div align="center">
   <img height="170" src="https://github-readme-stats.vercel.app/api?username=priyankparan&show_icons=true&title_color=5eead4&icon_color=f9a8d4&text_color=cbd5e1&bg_color=09111e&hide_border=true" alt="GitHub Stats" />
   <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=priyankparan&layout=compact&title_color=5eead4&text_color=cbd5e1&bg_color=09111e&hide_border=true" alt="Top Languages" />
