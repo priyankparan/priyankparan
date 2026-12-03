@@ -4,7 +4,7 @@
 
 <br/>
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&duration=3200&pause=1000&color=5EEAD4&center=true&vCenter=true&width=720&lines=Synthesizing+Analog+%26+Digital+Circuits...;Designing+PCBs+in+KiCad+%7C+RTL+in+Verilog;Exploring+RF+%26+Embedded+Hardware+Security;Tuning+Arch+Linux+%26+Low-Level+Systems" alt="Animated Status Typing" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&duration=3200&pause=1000&color=5EEAD4&center=true&vCenter=true&width=760&lines=Synthesizing+Analog+%26+Digital+Circuits...;Designing+PCBs+in+KiCad+%7C+RTL+in+SystemVerilog;Exploring+RF+%26+Embedded+Hardware+Security;Tuning+Arch+Linux+%26+Low-Level+Systems" alt="Animated Status Typing" />
 
 </div>
 
@@ -21,21 +21,21 @@
 
 <img src="./assets/waveform-divider.svg" width="100%" />
 
-### Focus Areas
+### 領域 // Focus Areas
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-#### Electronics & Hardware Synthesis
+#### Electronics & Silicon Craft
 - **Circuit Design:** Analog small-signal amplification, op-amp systems, semiconductor devices, and digital logic
-- **Hardware & Silicon:** Schematic capture & PCB layout (**KiCad**), **Verilog / SystemVerilog** RTL, and **ESP32** firmware
-- **Signal Theory:** Signals & Systems, control theory, RF/electromagnetics, and DSP (**GNU Octave**)
+- **Hardware & RTL:** Schematic capture & PCB layout (**KiCad**), **Verilog / SystemVerilog** RTL, and **ESP32** firmware
+- **Signal Theory:** Signals & Systems, network theory, control systems, RF, and DSP (**GNU Octave**)
 
 </td>
 <td width="50%" valign="top">
 
-#### Cybersecurity & System Architecture
+#### Cybersecurity & Systems
 - **Security Research:** Network packet analysis, wireless/RF protocol analysis, and embedded hardware security
 - **Linux Systems:** Arch Linux administration, kernel/package hygiene, and hardening
 - **Tooling:** Low-level **C**, **Python** automation & scientific plotting, and **Bash** scripting
@@ -46,7 +46,7 @@
 
 <img src="./assets/waveform-divider.svg" width="100%" />
 
-### Stack & Tooling
+### 武装 // Stack & Tooling
 
 <div align="center">
   <img src="https://skillicons.dev/icons?i=c,cpp,python,bash,linux,arch,git,github,cmake,vscode,neovim&theme=dark&perline=11" alt="Tech Stack Icons" />
@@ -63,9 +63,14 @@
 
 <img src="./assets/waveform-divider.svg" width="100%" />
 
+### 統計 // Telemetry & Commit Rhythm
+
 <div align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=priyankparan&show_icons=true&title_color=5eead4&icon_color=f9a8d4&text_color=cbd5e1&bg_color=09111e&hide_border=true" alt="GitHub Stats" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=priyankparan&layout=compact&title_color=5eead4&text_color=cbd5e1&bg_color=09111e&hide_border=true" alt="Top Languages" />
+  <img src="./assets/profile-card.svg" alt="Custom Anime Profile Stats Card" width="92%" />
+  <br/><br/>
+  <img src="./assets/commit-days.svg" alt="Weekly Commit Days Chart" width="92%" />
+  <br/><br/>
+  <img src="./assets/languages-card.svg" alt="Primary Languages Matrix" width="92%" />
 </div>
 
 <br/>
