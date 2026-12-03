@@ -64,7 +64,7 @@
 | Specimen | Description | Domain |
 | :--- | :--- | :--- |
 | **[my-notes](https://github.com/priyankparan/my-notes)** | Electronics & Communication (EC) engineering Obsidian vault covering Signals & Systems and Analog Electronics with LaTeX derivations, Mermaid mind maps, and `CircuiTikZ` schematics. | `Electronics` · `ECE` · `Obsidian` |
-| **[ESP32-Pocket-Net](https://github.com/priyankparan/ESP32-Pocket-Net)** | ESP32-based portable networking and wireless hardware schematics and firmware. | `ESP32` · `Networking` · `Hardware` |
+| **[PocketNet](https://github.com/priyankparan/PocketNet)** | ESP32-S3 portable networking and electronics diagnostics tool (firmware, KiCad schematics, and docs). | `ESP32-S3` · `Networking` · `Hardware` |
 | **[System-Scripts](https://github.com/priyankparan/System-Scripts)** | Transparent Arch Linux maintenance scripts for Pacman/AUR, Flatpak, Timeshift snapshots, and SSD TRIM. | `Arch Linux` · `Bash` · `Automation` |
 
 <img src="./assets/waveform-divider.svg" width="100%" />
