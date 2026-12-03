@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 28" width="100%" height="28">
+  <defs>
+    <linearGradient id="divGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#5eead4"/>
+      <stop offset="50%" stop-color="#f9a8d4"/>
+      <stop offset="75%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 14 Q75 4 150 14 T300 14 T450 14 T600 14 T750 14 T900 14 T1050 14 T1200 14"
+        fill="none" stroke="url(#divGrad)" stroke-width="2">
+    <animate attributeName="d"
+      values="M0 14 Q75 4 150 14 T300 14 T450 14 T600 14 T750 14 T900 14 T1050 14 T1200 14;
+              M0 14 Q75 24 150 14 T300 14 T450 14 T600 14 T750 14 T900 14 T1050 14 T1200 14;
+              M0 14 Q75 4 150 14 T300 14 T450 14 T600 14 T750 14 T900 14 T1050 14 T1200 14"
+      dur="3.6s" repeatCount="indefinite"/>
+  </path>
+  <circle cx="600" cy="14" r="4" fill="#fde68a">
+    <animate attributeName="r" values="3;5.5;3" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
+</svg>
