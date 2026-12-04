@@ -126,7 +126,7 @@ esc = lambda t: str(t).replace("&", "&amp;").replace("<", "&lt;")
 out = []
 clips = []
 row = [0]
-t = [0.4]
+t = [0.35]
 Y = lambda r=None: 76 + (row[0] if r is None else r) * 20
 
 
@@ -134,7 +134,7 @@ def tx(x, y, s, fill=TX, extra=""):
     return f'<text x="{x:.1f}" y="{y}" font-family="{FONT}" font-size="13.5" fill="{fill}" {extra}>{esc(s)}</text>'
 
 
-def show(inner, delay=0.06):
+def show(inner, delay=0.04):
     out.append(f'<g opacity="0"><set attributeName="opacity" to="1" begin="{t[0]:.2f}s" fill="freeze"/>{inner}</g>')
     t[0] += delay
 
@@ -154,21 +154,21 @@ def prompt(cmd=None):
             f'<rect x="{cx:.1f}" y="{y-12}" width="8" height="15" fill="{G_}">'
             f'<animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect>'
         )
-        show(p, 0.25)
+        show(p, 0.2)
     else:
         cid = f"c{row[0]}"
         n = len(cmd)
-        d = max(0.25, n * 0.035)
+        d = max(0.22, n * 0.03)
         clips.append(
             f'<clipPath id="{cid}"><rect x="{cx:.1f}" y="{y-14}" width="0" height="20">'
-            f'<animate attributeName="width" from="0" to="{n*CW+10:.0f}" dur="{d:.2f}s" begin="{t[0]+0.08:.2f}s" fill="freeze"/></rect></clipPath>'
+            f'<animate attributeName="width" from="0" to="{n*CW+10:.0f}" dur="{d:.2f}s" begin="{t[0]+0.06:.2f}s" fill="freeze"/></rect></clipPath>'
         )
         p += f'<g clip-path="url(#{cid})">' + tx(cx, y, cmd, TX) + "</g>"
-        show(p, d + 0.18)
+        show(p, d + 0.14)
     row[0] += 1
 
 
-def line(inner, delay=0.05):
+def line(inner, delay=0.04):
     show(inner, delay)
     row[0] += 1
 
@@ -177,31 +177,10 @@ def blank():
     row[0] += 1
 
 
-def ruan_mei_ascii():
-    """Classic neofetch-style colored ASCII outline of Ruan Mei (hair, hairpin, collar)."""
-    # Each entry is list of (text_segment, color) rendered monospaced on its row
-    art = [
-        [("      .-\"\"\"\"\"-.  ", G_), ("*", PK), ("`", GD)],
-        [("    .'  _..._  '.", G_), ("\\|", GD)],
-        [("   /  .'     '.  \\", G_)],
-        [("  ;  /  /\\ /\\  \\  ;", G_)],
-        [("  | ;   ", G_), ("o   o", "#99f6e4"), ("   ; |", G_)],
-        [("  | |     ", G_), ("-", PK), ("     | |", G_)],
-        [("  | ;  '.___.'  ; |", G_)],
-        [("  ;  \\   ", G_), ("\\ /", GD), ("   /  ;", G_)],
-        [("   \\  '.  ", G_), ("v", GD), ("  .'  /", G_)],
-        [("   /'.  '---'  .'\\", G_)],
-        [("  /   '-.___.-'   \\", G_)],
-        [(" /   /|       |\\   \\", G_)],
-        [("/___/ |  ", G_), ("❀", PK), ("    | \\___\\", G_)],
-    ]
-    return art
-
-
 def bar(label, pct, col, x_start=X0 + 16):
     y = Y()
     bx = x_start + 135
-    bw = 210
+    bw = 230
     fill_w = max(4, round(bw * pct / 100))
     pct_str = f"{pct:.0f}%" if pct >= 10 else f"{pct:.1f}%"
     return (
@@ -213,12 +192,19 @@ def bar(label, pct, col, x_start=X0 + 16):
 
 
 # 1. Login banner
-line(tx(X0, Y(), f"Last login: {STAMP} on tty1 (Hyprland)", DM), 0.15)
+line(tx(X0, Y(), f"Last login: {STAMP} on tty1 (Hyprland)", DM), 0.12)
 
-# 2. neofetch with classic colored ASCII outline of Ruan Mei
-prompt("neofetch --theme ruan-mei")
-art = ruan_mei_ascii()
-
+# 2. neofetch with classic Arch Linux ASCII logo
+prompt("neofetch")
+arch_logo = [
+    "       /\\       ",
+    "      /  \\      ",
+    "     /\\   \\     ",
+    "    /      \\    ",
+    "   /   ,,   \\   ",
+    "  /   |  |  -\\  ",
+    " /_-''    ''-_\\ ",
+]
 info = [
     ("", f"{U}@arch", 1),
     ("", "-" * (len(U) + 5), 0),
@@ -230,17 +216,16 @@ info = [
     ("Repos", f"{D['repos']} public · {D['stars']} stars · {D['followers']} followers", 0),
     ("Streak", f"{D['cur']}d active · {D['longest']}d best · {D['peak']} peak/day", 0),
     ("Status", CFG["status"], 0),
-    ("Favorite", "Ruan Mei (Genius Society #81)", 0),
+    ("Favorite", "Ruan Mei", 0),
 ]
 
-ix = X0 + 210
-n_rows = max(len(art), len(info) + 2)
+ix = X0 + 176
+n_rows = max(len(arch_logo), len(info) + 2)
 for i in range(n_rows):
     y = Y()
     s = ""
-    if i < len(art):
-        spans = "".join(f'<tspan fill="{col}">{esc(seg)}</tspan>' for seg, col in art[i])
-        s += f'<text x="{X0}" y="{y}" font-family="{FONT}" font-size="13.5" xml:space="preserve">{spans}</text>'
+    if i < len(arch_logo):
+        s += tx(X0, y, arch_logo[i], BL, extra='xml:space="preserve" font-weight="700"')
     if i < len(info):
         k, v, hd = info[i]
         if hd:
@@ -255,38 +240,53 @@ for i in range(n_rows):
             f'<rect x="{ix + j*24}" y="{y-10}" width="18" height="12" rx="2" fill="{c}"/>'
             for j, c in enumerate(swatches)
         )
-    line(s, 0.05)
+    line(s, 0.04)
 blank()
 
 # 3. cat about.md
 prompt("cat about.md")
-line(tx(X0 + 16, Y(), "ECE student building things from the transistor up: analog front-ends,", TX), 0.04)
-line(tx(X0 + 16, Y(), "SystemVerilog RTL, KiCad PCBs, and the low-level software that drives them.", TX), 0.04)
-line(tx(X0 + 16, Y(), "I like breaking embedded and RF systems to understand how they work.", TX), 0.04)
+line(tx(X0 + 16, Y(), "ECE student building hardware from the transistor up: analog front-ends,", TX))
+line(tx(X0 + 16, Y(), "SystemVerilog RTL, KiCad PCBs, and the low-level firmware that drives them.", TX))
+line(tx(X0 + 16, Y(), "I enjoy reverse-engineering embedded & RF systems to learn how they work.", TX))
 blank()
 
-# 4. ls focus/ && ls tools/
-prompt("ls focus/ && ls tools/")
-line(tx(X0 + 16, Y(), "circuits/   rtl/   pcb/   rf-security/   embedded/   linux/", G_), 0.05)
-line(tx(X0 + 16, Y(), "KiCad   SystemVerilog   ESP32   GNU-Octave   LaTeX/CircuiTikZ   C   Python   Bash", BL), 0.05)
+# 4. ls -1 focus/
+prompt("ls -1 focus/")
+focus_items = [
+    ("circuits/", "Small-signal BJT/MOSFET amplifiers, op-amps, filters, power & rectifiers"),
+    ("rtl/", "Verilog / SystemVerilog RTL, self-checking testbenches, RV32I SoC"),
+    ("pcb/", "KiCad schematics, multi-layer PCB layout, BOM & bring-up"),
+    ("rf-security/", "Packet inspection, wireless/RF protocols, embedded hardware security"),
+    ("linux/", "Arch Linux tuning, Hyprland, Bash automation & system hygiene"),
+]
+for dname, desc in focus_items:
+    y = Y()
+    line(tx(X0 + 16, y, dname, G_, extra='font-weight="700"') + tx(X0 + 148, y, desc, TX))
 blank()
 
-# 5. cat skills.txt (2-column compact or clean single list)
+# 5. cat skills.txt (categorized skills — no arbitrary percentages)
 prompt("cat skills.txt")
-for k, p in CFG["abilities"].items():
-    line(bar(k.lower().replace(" / ", "/").replace(" ", "_"), p, G_), 0.05)
+skill_groups = [
+    ("Hardware & EDA:", "KiCad · LTSpice · Icarus Verilog · Verilator · Yosys · GTKWave"),
+    ("Languages:", "C · C++ · Python · SystemVerilog · Verilog · Bash · LaTeX/CircuiTikZ"),
+    ("Embedded & RF:", "ESP32-S3 · PlatformIO · UART / SPI / I2C · Wi-Fi & BLE diagnostics"),
+    ("Systems & Tools:", "Arch Linux · Neovim · Git · CMake · GNU Octave · GDB"),
+]
+for grp, items in skill_groups:
+    y = Y()
+    line(tx(X0 + 16, y, grp, PK, extra='font-weight="700"') + tx(X0 + 168, y, items, TX))
 blank()
 
-# 6. langs --top 4
+# 6. langs --top 4 (backed by live GitHub language byte counts)
 prompt("langs --top 4")
 L = sorted(D["langs"].items(), key=lambda kv: -kv[1])[:4] or [("n/a", 1)]
 tot = sum(D["langs"].values()) or 1
 lang_cols = [G_, PK, BL, GD]
 for idx, (n_, v) in enumerate(L):
-    line(bar(n_.lower(), 100 * v / tot, lang_cols[idx % len(lang_cols)]), 0.05)
+    line(bar(n_.lower(), 100 * v / tot, lang_cols[idx % len(lang_cols)]))
 blank()
 
-# 7. commits --weekly
+# 7. commits --weekly (backed by live GitHub 365-day calendar)
 prompt("commits --weekly")
 wd_names = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
 wk_vals = D["wk"]
@@ -294,20 +294,20 @@ wk_max = max(wk_vals) or 1
 wy = Y() + 4
 wk_svg = []
 for i, (dn, dv) in enumerate(zip(wd_names, wk_vals)):
-    bx = X0 + 16 + i * 74
+    bx = X0 + 16 + i * 76
     col = PK if dv == wk_max and dv > 0 else G_
-    bw_len = max(4, round(46 * dv / wk_max)) if dv > 0 else 4
+    bw_len = max(4, round(48 * dv / wk_max)) if dv > 0 else 4
     wk_svg.append(
         tx(bx, wy, dn, DM)
-        + f'<rect x="{bx}" y="{wy+6}" width="46" height="6" rx="3" fill="#21262d"/>'
+        + f'<rect x="{bx}" y="{wy+6}" width="48" height="6" rx="3" fill="#21262d"/>'
         + f'<rect x="{bx}" y="{wy+6}" width="{bw_len}" height="6" rx="3" fill="{col}"/>'
         + tx(bx, wy + 25, str(dv), col)
     )
-show("".join(wk_svg), 0.1)
+show("".join(wk_svg), 0.08)
 row[0] += 2
 blank()
 
-# 8. Final blinking cursor + footer line
+# 8. Final blinking cursor
 prompt()
 H = Y(row[0] - 1) + 42
 
@@ -316,7 +316,7 @@ body = (
     f'<path d="M0 12 a12 12 0 0 1 12 -12 H{W-12} a12 12 0 0 1 12 12 V36 H0Z" fill="#161b22"/>'
     f'<line x1="0" x2="{W}" y1="36" y2="36" stroke="#30363d"/>'
     '<circle cx="22" cy="18" r="6" fill="#ff5f56"/><circle cx="42" cy="18" r="6" fill="#ffbd2e"/><circle cx="62" cy="18" r="6" fill="#27c93f"/>'
-    f'<text x="{W/2}" y="23" text-anchor="middle" font-family="{FONT}" font-size="12" fill="{DM}">{esc(U)}@arch: ~  //  neofetch (ruan mei)</text>'
+    f'<text x="{W/2}" y="23" text-anchor="middle" font-family="{FONT}" font-size="12" fill="{DM}">{esc(U)}@arch: ~</text>'
     + "".join(out)
     + f'<text x="{W/2}" y="{H-14}" text-anchor="middle" font-family="{FONT}" font-size="11" fill="#6e7681">auto-updated every 6 hours via GitHub Actions · {STAMP}</text>'
 )
@@ -324,7 +324,7 @@ body = (
 xml_str = (
     f'<?xml version="1.0" encoding="UTF-8"?>\n'
     f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
-    f'role="img" aria-label="Single terminal profile for {esc(U)} featuring Ruan Mei in neofetch">{""}'
+    f'role="img" aria-label="Detailed single-terminal GitHub profile for {esc(U)}">'
     f'<defs>{"".join(clips)}</defs>{body}</svg>'
 )
 
