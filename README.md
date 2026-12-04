@@ -1,80 +1,113 @@
 <div align="center">
 
-<img src="./assets/banner.svg" alt="Animated Profile Banner" width="100%" />
+<img src="./assets/banner.svg" alt="Animated profile banner" width="100%" />
 
 <br/>
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&duration=3200&pause=1000&color=5EEAD4&center=true&vCenter=true&width=760&lines=Synthesizing+Analog+%26+Digital+Circuits...;Designing+PCBs+in+KiCad+%7C+RTL+in+SystemVerilog;Exploring+RF+%26+Embedded+Hardware+Security;Tuning+Arch+Linux+%26+Low-Level+Systems" alt="Animated Status Typing" />
+<a href="https://github.com/priyankparan">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&duration=3200&pause=1000&color=5EEAD4&center=true&vCenter=true&width=760&lines=Studying+life%2C+signals+%26+silicon...;Designing+PCBs+in+KiCad+%7C+RTL+in+SystemVerilog;Exploring+RF+%26+Embedded+Hardware+Security;Tuning+Arch+Linux+%26+Low-Level+Systems" alt="Typing animation: analog and digital circuits, KiCad PCBs, SystemVerilog RTL, RF and embedded security, Arch Linux" />
+</a>
+
+<br/><br/>
+
+<img src="https://img.shields.io/badge/ECE-Electronics%20%26%20Silicon-13384a?style=for-the-badge&labelColor=09111e&color=5eead4" alt="ECE" />
+<img src="https://img.shields.io/badge/Hardware-RTL%20%26%20PCB-13384a?style=for-the-badge&labelColor=09111e&color=99f6e4" alt="Hardware" />
+<img src="https://img.shields.io/badge/Security-Network%20%26%20RF-13384a?style=for-the-badge&labelColor=09111e&color=f9a8d4" alt="Security" />
+<img src="https://img.shields.io/badge/OS-Arch%20Linux-13384a?style=for-the-badge&labelColor=09111e&color=7aa2f7&logo=archlinux&logoColor=7aa2f7" alt="Arch Linux" />
+
+<br/>
+
+<sub>✦ 「 I love Ruan Mei 」 ✦</sub>
 
 </div>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Field-Electronics%20%26%20ECE-13384a?style=for-the-badge&labelColor=09111e&color=f9a8d4" alt="ECE" />
-  <img src="https://img.shields.io/badge/Hardware-RTL%20%26%20PCB-13384a?style=for-the-badge&labelColor=09111e&color=5eead4" alt="Hardware" />
-  <img src="https://img.shields.io/badge/Security-Network%20%26%20RF-13384a?style=for-the-badge&labelColor=09111e&color=a78bfa" alt="Security" />
-  <img src="https://img.shields.io/badge/OS-Arch%20Linux-13384a?style=for-the-badge&labelColor=09111e&color=7aa2f7" alt="Arch Linux" />
-</p>
+<img src="./assets/waveform-divider.svg" width="100%" alt="" />
 
-<p align="center">
-  <sub><i>I love Ruan Mei</i></sub>
-</p>
+### ✦ キャラクター // Character Sheet
 
-<img src="./assets/waveform-divider.svg" width="100%" />
+```text
+┌──────────────────────────────────────────────────┐
+│  NAME        : priyankparan                      │
+│  CLASS       : ECE Student / Hardware Tinkerer   │
+│  AFFILIATION : Arch Linux (btw)                  │
+│  ELEMENT     : Silicon  *  Signal  *  Life       │
+│  WEAPONS     : KiCad, SystemVerilog, C, Octave   │
+│  SIDE QUEST  : RF + embedded hardware security   │
+│  FAVORITE    : Ruan Mei                          │
+│  STATUS      : Compiling... (ᵔᴥᵔ)                │
+└──────────────────────────────────────────────────┘
+```
 
-### 領域 // Focus Areas
+<img src="./assets/waveform-divider.svg" width="100%" alt="" />
+
+### ✦ 第一話 // 領域 — Focus Areas
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-#### Electronics & Silicon Craft
-- **Circuit Design:** Analog small-signal amplification, op-amp systems, semiconductor devices, and digital logic
-- **Hardware & RTL:** Schematic capture & PCB layout (**KiCad**), **Verilog / SystemVerilog** RTL, and **ESP32** firmware
-- **Signal Theory:** Signals & Systems, network theory, control systems, RF, and DSP (**GNU Octave**)
+#### ⚡ Electronics & Silicon Craft
+- **Circuit design:** small-signal amplifiers, op-amp systems, semiconductor devices, digital logic
+- **Hardware & RTL:** schematics and PCB layout in **KiCad**, **SystemVerilog** RTL, **ESP32** firmware
+- **Signal theory:** signals & systems, network theory, control, RF, DSP with **GNU Octave**
 
 </td>
 <td width="50%" valign="top">
 
-#### Cybersecurity & Systems
-- **Security Research:** Network packet analysis, wireless/RF protocol analysis, and embedded hardware security
-- **Linux Systems:** Arch Linux administration, kernel/package hygiene, and hardening
-- **Tooling:** Low-level **C**, **Python** automation & scientific plotting, and **Bash** scripting
+#### 🛡️ Cybersecurity & Systems
+- **Security research:** packet analysis, wireless/RF protocols, embedded hardware security
+- **Linux:** Arch administration, kernel and package hygiene, hardening
+- **Tooling:** low-level **C**, **Python** automation and plotting, **Bash**
 
 </td>
 </tr>
 </table>
 
-<img src="./assets/waveform-divider.svg" width="100%" />
+<img src="./assets/waveform-divider.svg" width="100%" alt="" />
 
-### 武装 // Stack & Tooling
+### ✦ 第二話 // 武装 — Stack & Tooling
 
 <div align="center">
-  <img src="https://skillicons.dev/icons?i=c,cpp,python,bash,linux,arch,git,github,cmake,vscode,neovim&theme=dark&perline=11" alt="Tech Stack Icons" />
+
+<img src="https://skillicons.dev/icons?i=c,cpp,python,bash,linux,arch,git,github,cmake,vscode,neovim&theme=dark&perline=11" alt="Tech stack icons" />
+
+<br/><br/>
+
+<img src="https://img.shields.io/badge/KiCad-PCB-314CB0?style=flat-square&logo=kicad&logoColor=white" alt="KiCad" />
+<img src="https://img.shields.io/badge/SystemVerilog-RTL-2E8B57?style=flat-square" alt="SystemVerilog" />
+<img src="https://img.shields.io/badge/ESP32-Embedded-E7352C?style=flat-square&logo=espressif&logoColor=white" alt="ESP32" />
+<img src="https://img.shields.io/badge/GNU%20Octave-DSP-0790C0?style=flat-square&logo=octave&logoColor=white" alt="GNU Octave" />
+<img src="https://img.shields.io/badge/LaTeX-CircuiTikZ-008080?style=flat-square&logo=latex&logoColor=white" alt="LaTeX / CircuiTikZ" />
+<img src="https://img.shields.io/badge/Security-Network%20%26%20RF-B22222?style=flat-square" alt="Security" />
+
 </div>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/KiCad-PCB%20Design-314CB0?style=flat-square&logo=kicad&logoColor=white" alt="KiCad" />
-  <img src="https://img.shields.io/badge/Verilog%20%2F%20SystemVerilog-RTL-2E8B57?style=flat-square" alt="Verilog" />
-  <img src="https://img.shields.io/badge/ESP32-Embedded%20Hardware-E7352C?style=flat-square&logo=espressif&logoColor=white" alt="ESP32" />
-  <img src="https://img.shields.io/badge/GNU%20Octave-Signal%20Processing-0790C0?style=flat-square&logo=octave&logoColor=white" alt="GNU Octave" />
-  <img src="https://img.shields.io/badge/LaTeX%20%2F%20CircuiTikZ-Schematics-008080?style=flat-square&logo=latex&logoColor=white" alt="LaTeX" />
-  <img src="https://img.shields.io/badge/Cybersecurity-Network%20%26%20RF-B22222?style=flat-square" alt="Cybersecurity" />
-</p>
+<img src="./assets/waveform-divider.svg" width="100%" alt="" />
 
-<img src="./assets/waveform-divider.svg" width="100%" />
-
-### 統計 // Telemetry & Commit Rhythm
+### ✦ 第三話 // 統計 — Telemetry & Commit Rhythm
 
 <div align="center">
-  <img src="./assets/profile-card.svg" alt="Custom Anime Profile Stats Card" width="92%" />
-  <br/><br/>
-  <img src="./assets/commit-days.svg" alt="Weekly Commit Days Chart" width="92%" />
-  <br/><br/>
-  <img src="./assets/languages-card.svg" alt="Primary Languages Matrix" width="92%" />
+
+<img src="./assets/profile-card.svg" alt="Profile stats card" width="92%" />
+<br/><br/>
+<img src="./assets/commit-days.svg" alt="Weekly commit days chart" width="92%" />
+<br/><br/>
+<img src="./assets/languages-card.svg" alt="Primary languages" width="92%" />
+
+</div>
+
+<img src="./assets/waveform-divider.svg" width="100%" alt="" />
+
+<div align="center">
+
+**つづく… // To be continued**
+
+<sub>Next episode: a new PCB, fewer bugs, probably more bugs.</sub>
+
 </div>
 
 <br/>
 
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:09111e,50:193b4d,100:f9a8d4&height=95&section=footer" width="100%" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:09111e,50:193b4d,100:5eead4&height=95&section=footer" width="100%" alt="" />
 </div>
