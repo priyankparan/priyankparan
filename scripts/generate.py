@@ -177,58 +177,25 @@ def blank():
     row[0] += 1
 
 
-def ruan_mei_portrait(px, py):
-    """Stylized celadon/plum-blossom Ruan Mei bust portrait inside neofetch."""
-    return f"""<g transform="translate({px},{py})">
-  <rect x="0" y="0" width="184" height="236" rx="10" fill="#09131f" stroke="#5eead4" stroke-opacity="0.32"/>
-  <!-- Soft aura -->
-  <circle cx="92" cy="108" r="68" fill="#5eead4" opacity="0.08"/>
-  <circle cx="92" cy="108" r="52" fill="#f9a8d4" opacity="0.06"/>
-  <!-- Back hair (deep teal-black) -->
-  <path d="M48 86 C42 130, 44 180, 56 226 L128 226 C140 180, 142 130, 136 86 C132 48, 114 34, 92 34 C70 34, 52 48, 48 86 Z" fill="#122636" stroke="#2dd4bf" stroke-opacity="0.35" stroke-width="1.2"/>
-  <!-- Hair strands & side locks -->
-  <path d="M56 76 C50 116, 52 162, 60 198 C66 164, 66 122, 68 86 Z" fill="#183448"/>
-  <path d="M128 76 C134 116, 132 162, 124 198 C118 164, 118 122, 116 86 Z" fill="#183448"/>
-  <!-- Neck & Collar (Chinese-inspired celadon/cream qipao collar) -->
-  <rect x="83" y="136" width="18" height="22" rx="6" fill="#f5e6dc"/>
-  <path d="M44 226 C48 178, 66 158, 92 158 C118 158, 136 178, 140 226 Z" fill="#134e4a" stroke="#5eead4" stroke-opacity="0.6" stroke-width="1.2"/>
-  <path d="M74 158 L92 178 L110 158" fill="none" stroke="#fde68a" stroke-width="1.6"/>
-  <path d="M62 184 Q92 198 122 184" fill="none" stroke="#5eead4" stroke-opacity="0.45" stroke-width="1.2"/>
-  <!-- Gold brooch -->
-  <circle cx="92" cy="180" r="4" fill="#fde68a"/>
-  <!-- Face -->
-  <path d="M66 78 C66 56, 118 56, 118 78 C118 106, 108 138, 92 142 C76 138, 66 106, 66 78 Z" fill="#faece4"/>
-  <!-- Bangs -->
-  <path d="M62 82 C66 52, 84 44, 96 46 C112 48, 124 62, 122 86 C114 70, 104 64, 96 76 C90 64, 78 66, 62 82 Z" fill="#152c3d"/>
-  <!-- Eyes (celadon teal) -->
-  <ellipse cx="80" cy="100" rx="5.2" ry="4.2" fill="#0f766e"/>
-  <ellipse cx="104" cy="100" rx="5.2" ry="4.2" fill="#0f766e"/>
-  <circle cx="81.5" cy="98.8" r="1.6" fill="#ecfeff"/>
-  <circle cx="105.5" cy="98.8" r="1.6" fill="#ecfeff"/>
-  <path d="M73 95 Q80 91 86 95 M98 95 Q104 91 111 95" fill="none" stroke="#152c3d" stroke-width="1.5" stroke-linecap="round"/>
-  <!-- Soft blush & gentle expression -->
-  <ellipse cx="74" cy="110" rx="4.5" ry="2" fill="#f9a8d4" opacity="0.45"/>
-  <ellipse cx="110" cy="110" rx="4.5" ry="2" fill="#f9a8d4" opacity="0.45"/>
-  <path d="M87 124 Q92 127 97 124" fill="none" stroke="#c08497" stroke-width="1.4" stroke-linecap="round"/>
-  <!-- Plum Blossom Hairpin -->
-  <g transform="translate(120, 64)">
-    <line x1="-14" y1="8" x2="12" y2="-10" stroke="#fde68a" stroke-width="1.8" stroke-linecap="round"/>
-    <circle cx="0" cy="-5.5" r="3.4" fill="#f9a8d4"/>
-    <circle cx="5.2" cy="-1.7" r="3.4" fill="#fbcfe8"/>
-    <circle cx="3.2" cy="4.4" r="3.4" fill="#f9a8d4"/>
-    <circle cx="-3.2" cy="4.4" r="3.4" fill="#fbcfe8"/>
-    <circle cx="-5.2" cy="-1.7" r="3.4" fill="#f9a8d4"/>
-    <circle cx="0" cy="0" r="1.9" fill="#fde68a"/>
-  </g>
-  <!-- Drifting miniature petals -->
-  <circle cx="30" cy="42" r="2.2" fill="#f9a8d4" opacity="0.75">
-    <animate attributeName="cy" values="38;52;38" dur="4.2s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="156" cy="150" r="2" fill="#5eead4" opacity="0.7">
-    <animate attributeName="cy" values="146;162;146" dur="3.6s" repeatCount="indefinite"/>
-  </circle>
-  <text x="92" y="218" text-anchor="middle" fill="#5eead4" font-family="{FONT}" font-size="10.5" font-weight="700" letter-spacing="1.2">RUAN MEI // 阮梅</text>
-</g>"""
+def ruan_mei_ascii():
+    """Classic neofetch-style colored ASCII outline of Ruan Mei (hair, hairpin, collar)."""
+    # Each entry is list of (text_segment, color) rendered monospaced on its row
+    art = [
+        [("      .-\"\"\"\"\"-.  ", G_), ("*", PK), ("`", GD)],
+        [("    .'  _..._  '.", G_), ("\\|", GD)],
+        [("   /  .'     '.  \\", G_)],
+        [("  ;  /  /\\ /\\  \\  ;", G_)],
+        [("  | ;   ", G_), ("o   o", "#99f6e4"), ("   ; |", G_)],
+        [("  | |     ", G_), ("-", PK), ("     | |", G_)],
+        [("  | ;  '.___.'  ; |", G_)],
+        [("  ;  \\   ", G_), ("\\ /", GD), ("   /  ;", G_)],
+        [("   \\  '.  ", G_), ("v", GD), ("  .'  /", G_)],
+        [("   /'.  '---'  .'\\", G_)],
+        [("  /   '-.___.-'   \\", G_)],
+        [(" /   /|       |\\   \\", G_)],
+        [("/___/ |  ", G_), ("❀", PK), ("    | \\___\\", G_)],
+    ]
+    return art
 
 
 def bar(label, pct, col, x_start=X0 + 16):
@@ -248,10 +215,9 @@ def bar(label, pct, col, x_start=X0 + 16):
 # 1. Login banner
 line(tx(X0, Y(), f"Last login: {STAMP} on tty1 (Hyprland)", DM), 0.15)
 
-# 2. neofetch with Ruan Mei portrait
+# 2. neofetch with classic colored ASCII outline of Ruan Mei
 prompt("neofetch --theme ruan-mei")
-neo_y = Y() - 8
-show(ruan_mei_portrait(X0, neo_y), 0.15)
+art = ruan_mei_ascii()
 
 info = [
     ("", f"{U}@arch", 1),
@@ -267,26 +233,30 @@ info = [
     ("Favorite", "Ruan Mei (Genius Society #81)", 0),
 ]
 
-ix = X0 + 206
-for k, v, hd in info:
+ix = X0 + 210
+n_rows = max(len(art), len(info) + 2)
+for i in range(n_rows):
     y = Y()
-    if hd:
-        s = tx(ix, y, v, G_, extra='font-weight="700"')
-    elif k:
-        s = tx(ix, y, k + ":", PK, extra='font-weight="700"') + tx(ix + len(k + ":") * CW + 10, y, v, TX)
-    else:
-        s = tx(ix, y, v, DM)
+    s = ""
+    if i < len(art):
+        spans = "".join(f'<tspan fill="{col}">{esc(seg)}</tspan>' for seg, col in art[i])
+        s += f'<text x="{X0}" y="{y}" font-family="{FONT}" font-size="13.5" xml:space="preserve">{spans}</text>'
+    if i < len(info):
+        k, v, hd = info[i]
+        if hd:
+            s += tx(ix, y, v, G_, extra='font-weight="700"')
+        elif k:
+            s += tx(ix, y, k + ":", PK, extra='font-weight="700"') + tx(ix + len(k + ":") * CW + 10, y, v, TX)
+        else:
+            s += tx(ix, y, v, DM)
+    elif i == len(info) + 1:
+        swatches = ["#09111e", "#134e4a", "#5eead4", "#f9a8d4", "#a78bfa", "#7aa2f7", "#fde68a", "#f8fafc"]
+        s += "".join(
+            f'<rect x="{ix + j*24}" y="{y-10}" width="18" height="12" rx="2" fill="{c}"/>'
+            for j, c in enumerate(swatches)
+        )
     line(s, 0.05)
-
-# Color swatches row under neofetch info
-sy = Y()
-swatches = ["#09111e", "#134e4a", "#5eead4", "#f9a8d4", "#a78bfa", "#7aa2f7", "#fde68a", "#f8fafc"]
-sw_svg = "".join(
-    f'<rect x="{ix + i*24}" y="{sy-10}" width="18" height="12" rx="2" fill="{c}"/>'
-    for i, c in enumerate(swatches)
-)
-line(sw_svg, 0.08)
-row[0] += 1  # pad below portrait
+blank()
 
 # 3. cat about.md
 prompt("cat about.md")
