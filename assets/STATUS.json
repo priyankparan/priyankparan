@@ -1,10 +1,10 @@
 {
-  "data_source": "live-public",
+  "data_source": "live-graphql",
   "fingerprints": {
     "fast": "8af46852fcb8ea930ebd1b7abec3e55ee26dd507fb9a111f18b4556f510de684",
-    "slow": "7bf6ba86b6d0c315a2bf60db53e5d53c5042c17ff91763b9df9628425a1ebe19"
+    "slow": "19eff7a871af61dc08f5ef6706488efea62e866a1733eb4d6eb384f5ba6a2317"
   },
-  "generated_at": "2026-12-05 09:20 UTC",
+  "generated_at": "2026-12-05 09:25 UTC",
   "lane": "slow",
   "outputs": [
     "README.ja.md",
@@ -75,14 +75,14 @@
       "errors": [],
       "file": "heatmap.svg",
       "ok": true,
-      "size_kb": 29.7
+      "size_kb": 29.2
     },
     {
       "budget_kb": 96.0,
       "errors": [],
       "file": "heatmap-light.svg",
       "ok": true,
-      "size_kb": 29.2
+      "size_kb": 28.7
     },
     {
       "budget_kb": 48.0,
