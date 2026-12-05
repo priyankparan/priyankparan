@@ -37,7 +37,7 @@
 | リポジトリ | 概要 | 言語 | Stars |
 | :--- | :--- | :--- | ---: |
 | [System-Scripts](https://github.com/priyankparan/System-Scripts) `LINUX` | Transparent Arch Linux maintenance scripts for Pacman/AUR, Flatpak, Timeshift, and SSD TRIM. | Shell | 1 |
-| [PocketNet](https://github.com/priyankparan/PocketNet) `PCB` | ESP32 Pocket Net hardware schematics, PCB layout, and embedded firmware. | C | 0 |
+| [PocketNet](https://github.com/priyankparan/PocketNet) `PCB` | ESP32 Pocket Net hardware schematics, PCB layout, and embedded firmware. | Shell | 0 |
 | [priyankparan](https://github.com/priyankparan/priyankparan) `ENGINE` | Living Profile Engine — deterministic profile-as-code generator with retro CRT cards. | Python | 0 |
 
 ### 統計・言語・コントリビューション
@@ -69,12 +69,11 @@
 <details>
 <summary>テキスト版データ（スクリーンリーダー / 検索用）</summary>
 
-- **365-day Contributions**: 955 (Commits: 744, PRs: 26, Issues: 14)
-- **Streak & Level**: 9d current · 9d best · LV.39
-- **Skills**: ANALOG 86% (hybrid) · RTL 80% (hybrid) · PCB 90% (hybrid) · RF 72% (hybrid) · LINUX 98% (derived) · C / PY 88% (derived)
-
+- **365日間のコントリビューション**: 121 (Commits: 90, PRs: 0, Issues: 0)
+- **連続日数・レベル**: 現在 10日 · 最長 10日 · LV.5
+- **スキル**: ANALOG 86% (hybrid) · RTL 80% (hybrid) · PCB 90% (hybrid) · RF 72% (hybrid) · LINUX 98% (derived) · C / PY 84% (derived)
 </details>
 
 ---
 
-Built deterministically by **profile-os** from [`profile.yml`](./profile.yml). Health & fingerprint log in [`STATUS.md`](./STATUS.md).
+Built deterministically by **profile-os** from [`profile.yml`](./profile.yml). Health &amp; fingerprint log in [`STATUS.md`](./STATUS.md).

@@ -47,7 +47,7 @@
       "url": "https://github.com/priyankparan/my-notes"
     }
   ],
-  "data_source": "hybrid-public-rest",
+  "data_source": "live",
   "focus": [
     {
       "name": "Analog design",
@@ -122,7 +122,7 @@
       "full_name": "priyankparan/System-Scripts",
       "language": "Shell",
       "name": "System-Scripts",
-      "pushed_at": "2026-11-28T14:20:00Z",
+      "pushed_at": "2026-11-27T18:14:58Z",
       "stars": 1,
       "summary": "Transparent Arch Linux maintenance scripts for Pacman/AUR, Flatpak, Timeshift, and SSD TRIM.",
       "topics": [
@@ -132,6 +132,7 @@
         "pacman",
         "paru",
         "sysadmin",
+        "system-maintenance",
         "timeshift"
       ],
       "url": "https://github.com/priyankparan/System-Scripts"
@@ -140,18 +141,12 @@
       "badge": "PCB",
       "forks": 0,
       "full_name": "priyankparan/PocketNet",
-      "language": "C",
+      "language": "Shell",
       "name": "PocketNet",
-      "pushed_at": "2026-11-19T09:42:00Z",
+      "pushed_at": "2026-12-03T08:51:01Z",
       "stars": 0,
       "summary": "ESP32 Pocket Net hardware schematics, PCB layout, and embedded firmware.",
-      "topics": [
-        "embedded",
-        "esp32",
-        "hardware",
-        "kicad",
-        "pcb"
-      ],
+      "topics": [],
       "url": "https://github.com/priyankparan/PocketNet"
     },
     {
@@ -160,15 +155,10 @@
       "full_name": "priyankparan/priyankparan",
       "language": "Python",
       "name": "priyankparan",
-      "pushed_at": "2026-12-05T08:00:00Z",
+      "pushed_at": "2026-12-05T09:14:14Z",
       "stars": 0,
       "summary": "Living Profile Engine \u2014 deterministic profile-as-code generator with retro CRT cards.",
-      "topics": [
-        "github-actions",
-        "profile-readme",
-        "python",
-        "svg"
-      ],
+      "topics": [],
       "url": "https://github.com/priyankparan/priyankparan"
     }
   ],
@@ -207,38 +197,38 @@
     {
       "evidence_summary": "27% code share",
       "name": "C / PY",
-      "score": 88,
+      "score": 84,
       "source": "derived"
     }
   ],
   "stats": {
-    "commits": 744,
-    "contributions": 955,
-    "current_streak": 9,
-    "exp_in_level": 5,
+    "commits": 90,
+    "contributions": 121,
+    "current_streak": 10,
+    "exp_in_level": 21,
     "exp_per_level": 25,
     "followers": 0,
-    "issues": 14,
+    "issues": 0,
     "languages": {
       "C++": 80,
       "Python": 8047,
       "Shell": 21673
     },
-    "level": 39,
-    "longest_streak": 9,
+    "level": 5,
+    "longest_streak": 10,
     "own_repos": 4,
-    "prs": 26,
+    "prs": 0,
     "repos": 4,
-    "reviews": 9,
+    "reviews": 0,
     "stars": 1,
     "weekday_totals": [
-      125,
-      120,
-      128,
-      129,
-      160,
-      156,
-      137
+      1,
+      15,
+      18,
+      44,
+      19,
+      12,
+      12
     ]
   }
 }

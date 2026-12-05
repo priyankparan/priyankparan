@@ -39,7 +39,7 @@ I like breaking embedded and RF systems to understand how they work. Arch Linux 
 | Repository | Summary | Language | Stars |
 | :--- | :--- | :--- | ---: |
 | [System-Scripts](https://github.com/priyankparan/System-Scripts) `LINUX` | Transparent Arch Linux maintenance scripts for Pacman/AUR, Flatpak, Timeshift, and SSD TRIM. | Shell | 1 |
-| [PocketNet](https://github.com/priyankparan/PocketNet) `PCB` | ESP32 Pocket Net hardware schematics, PCB layout, and embedded firmware. | C | 0 |
+| [PocketNet](https://github.com/priyankparan/PocketNet) `PCB` | ESP32 Pocket Net hardware schematics, PCB layout, and embedded firmware. | Shell | 0 |
 | [priyankparan](https://github.com/priyankparan/priyankparan) `ENGINE` | Living Profile Engine — deterministic profile-as-code generator with retro CRT cards. | Python | 0 |
 
 ### Activity, Stats & Heatmap
@@ -69,14 +69,12 @@ I like breaking embedded and RF systems to understand how they work. Arch Linux 
 </picture>
 
 <details>
-<summary>Accessible text breakdown (screen-reader & search friendly)</summary>
+<summary>Accessible text breakdown (screen-reader &amp; search friendly)</summary>
 
-- **365-day Contributions**: 955 (Commits: 744, PRs: 26, Issues: 14)
-- **Streak & Level**: 9d current · 9d best · LV.39
-- **Skills**: ANALOG 86% (hybrid) · RTL 80% (hybrid) · PCB 90% (hybrid) · RF 72% (hybrid) · LINUX 98% (derived) · C / PY 88% (derived)
-
+- **365-day Contributions**: 121 (Commits: 90, PRs: 0, Issues: 0)
+- **Streak & Level**: 10d current · 10d best · LV.5
+- **Skills**: ANALOG 86% (hybrid) · RTL 80% (hybrid) · PCB 90% (hybrid) · RF 72% (hybrid) · LINUX 98% (derived) · C / PY 84% (derived)
 </details>
-
 ---
 
-Built deterministically by **profile-os** from [`profile.yml`](./profile.yml). Health & fingerprint log in [`STATUS.md`](./STATUS.md).
+Built deterministically by **profile-os** from [`profile.yml`](./profile.yml). Health &amp; fingerprint log in [`STATUS.md`](./STATUS.md).
