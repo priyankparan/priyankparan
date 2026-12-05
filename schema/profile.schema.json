@@ -181,6 +181,7 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "refresh_interval_hours": { "type": "integer", "minimum": 1, "maximum": 168 },
         "fast_lane_cron": { "type": "string" },
         "slow_lane_cron": { "type": "string" },
         "quiet_hours_utc": { "type": "array", "items": { "type": "string" } },

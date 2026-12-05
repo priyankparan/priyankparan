@@ -17,6 +17,10 @@ DEFAULT_BUDGETS_KB: dict[str, int] = {
 }
 
 EXTERNAL_URL_RE = re.compile(r"""(?:href|src)\s*=\s*["']https?://""", re.IGNORECASE)
+EVENT_HANDLER_RE = re.compile(r"""\bon[a-z]+\s*=""", re.IGNORECASE)
+DANGEROUS_URI_RE = re.compile(r"""(?:javascript|vbscript)\s*:|data\s*:\s*text/html""", re.IGNORECASE)
+FORBIDDEN_TAG_RE = re.compile(r"""<\s*(?:script|foreignObject|iframe|object|embed)\b""", re.IGNORECASE)
+XML_ENTITY_RE = re.compile(r"""<!(?:DOCTYPE|ENTITY)\b""", re.IGNORECASE)
 TIMESTAMP_RE = re.compile(r"\bSYNC\s+\d{4}-\d{2}-\d{2}\b")
 
 
@@ -39,6 +43,10 @@ def validate_svg_content(content: str, card_key: str, path: Path | None = None) 
     budget_kb = DEFAULT_BUDGETS_KB.get(base_key, 128)
     budget_bytes = budget_kb * 1024
 
+    if XML_ENTITY_RE.search(content):
+        errors.append("Forbidden DOCTYPE/ENTITY declaration inside SVG")
+        return ValidationResult(path or Path(f"{card_key}.svg"), size_bytes, budget_bytes, tuple(errors))
+
     try:
         root = ET.fromstring(content.encode("utf-8"))
     except ET.ParseError as exc:
@@ -52,8 +60,12 @@ def validate_svg_content(content: str, card_key: str, path: Path | None = None) 
     if not root.attrib.get("aria-label"):
         errors.append("Missing accessibility attribute aria-label")
 
-    if "<script" in content.lower():
-        errors.append("Forbidden <script> tag inside SVG")
+    if FORBIDDEN_TAG_RE.search(content):
+        errors.append("Forbidden active tag (<script>/<foreignObject>/<iframe>) inside SVG")
+    if EVENT_HANDLER_RE.search(content):
+        errors.append("Forbidden inline event handler attribute inside SVG")
+    if DANGEROUS_URI_RE.search(content):
+        errors.append("Forbidden executable URI scheme inside SVG")
     if EXTERNAL_URL_RE.search(content):
         errors.append("Forbidden external http(s) reference inside SVG")
     if TIMESTAMP_RE.search(content):

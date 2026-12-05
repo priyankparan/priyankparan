@@ -44,4 +44,4 @@ def collect(config: dict[str, Any] | None = None) -> dict[str, Any]:
             },
         }
     except Exception as exc:
-        return {"schema_version": 1, "status": "unavailable", "error": str(exc), "track": None}
+        return {"schema_version": 1, "status": "unavailable", "error": type(exc).__name__, "track": None}

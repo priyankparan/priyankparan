@@ -8,7 +8,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFile } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { parseCardRequest, resolveSafeStaticPath } from "./preview-utils.mjs";
+import {
+  computeNextRefreshDelayMs,
+  parseCardRequest,
+  parseRefreshIntervalMs,
+  resolveSafeStaticPath,
+} from "./preview-utils.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -25,6 +30,102 @@ const MIME = {
 };
 
 const renderCache = new Map();
+
+function loadRefreshIntervalMs() {
+  let profileYmlText = "";
+  const profilePath = path.join(ROOT, "profile.yml");
+  if (fs.existsSync(profilePath)) {
+    profileYmlText = fs.readFileSync(profilePath, "utf-8");
+  }
+  return parseRefreshIntervalMs({
+    envHours: process.env.REFRESH_INTERVAL_HOURS,
+    profileYmlText,
+  });
+}
+
+function readLastSyncedMs() {
+  const candidates = [
+    path.join(ROOT, "assets", "STATUS.json"),
+    path.join(ROOT, ".cache", "profile_os", "last_raw.json"),
+    path.join(ROOT, "assets", "profile.json"),
+  ];
+  for (const file of candidates) {
+    if (fs.existsSync(file)) {
+      try {
+        return fs.statSync(file).mtimeMs;
+      } catch {
+        // continue to next candidate
+      }
+    }
+  }
+  return 0;
+}
+
+const REFRESH_INTERVAL_MS = loadRefreshIntervalMs();
+const syncState = {
+  intervalMs: REFRESH_INTERVAL_MS,
+  intervalHours: REFRESH_INTERVAL_MS / (60 * 60 * 1000),
+  lastSyncedMs: readLastSyncedMs(),
+  nextSyncAtMs: 0,
+  refreshing: false,
+  lastError: null,
+};
+
+let refreshTimer = null;
+
+function scheduleNextAutoRefresh() {
+  if (refreshTimer) {
+    clearTimeout(refreshTimer);
+    refreshTimer = null;
+  }
+  const now = Date.now();
+  const plan = computeNextRefreshDelayMs(syncState.lastSyncedMs, now, syncState.intervalMs);
+  syncState.nextSyncAtMs = plan.dueNow ? now + syncState.intervalMs : plan.nextSyncAtMs;
+  const delay = plan.dueNow ? 0 : plan.delayMs;
+  refreshTimer = setTimeout(() => {
+    runAutoRefresh();
+  }, delay);
+  if (typeof refreshTimer.unref === "function") {
+    refreshTimer.unref();
+  }
+}
+
+function runAutoRefresh() {
+  if (syncState.refreshing) {
+    return;
+  }
+  syncState.refreshing = true;
+  execFile(
+    "python3",
+    ["-m", "profile_os", "build", "--lane", "slow"],
+    {
+      cwd: ROOT,
+      env: { ...process.env, PYTHONPATH: path.join(ROOT, "src") },
+      maxBuffer: 4 * 1024 * 1024,
+    },
+    (err, stdout, stderr) => {
+      syncState.refreshing = false;
+      const completedAt = Date.now();
+      if (err) {
+        syncState.lastError = (stderr || err.message || "Refresh failed").trim();
+        console.error(`[profile-os auto-refresh] failed (keeping last good data): ${syncState.lastError}`);
+      } else {
+        syncState.lastError = null;
+        syncState.lastSyncedMs = readLastSyncedMs() || completedAt;
+        renderCache.clear();
+        console.log(`[profile-os auto-refresh] ${stdout.trim()}`);
+      }
+      // Schedule the next automatic refresh 6 hours from now
+      syncState.nextSyncAtMs = completedAt + syncState.intervalMs;
+      refreshTimer = setTimeout(() => {
+        runAutoRefresh();
+      }, syncState.intervalMs);
+      if (typeof refreshTimer.unref === "function") {
+        refreshTimer.unref();
+      }
+    }
+  );
+}
 
 function renderCardViaPython({ card, theme, variant, mode }) {
   const key = `${card}:${theme}:${variant}:${mode}`;
@@ -80,48 +181,109 @@ function renderCardViaPython({ card, theme, variant, mode }) {
   });
 }
 
+const BASE_SECURITY_HEADERS = {
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "no-referrer",
+};
+
+const SVG_CSP = "default-src 'none'; style-src 'unsafe-inline'";
+
 const server = http.createServer(async (req, res) => {
   try {
+    const method = (req.method || "GET").toUpperCase();
+    if (method !== "GET" && method !== "HEAD") {
+      res.writeHead(405, {
+        ...BASE_SECURITY_HEADERS,
+        Allow: "GET, HEAD",
+        "Content-Type": "application/json; charset=utf-8",
+      });
+      res.end(JSON.stringify({ error: "Method not allowed" }));
+      return;
+    }
+
     const url = new URL(req.url || "/", `http://localhost:${PORT}`);
+    if (url.pathname === "/api/sync-status") {
+      res.writeHead(200, {
+        ...BASE_SECURITY_HEADERS,
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "no-cache",
+      });
+      res.end(
+        method === "HEAD"
+          ? undefined
+          : JSON.stringify({
+              intervalHours: syncState.intervalHours,
+              lastSyncedAt: syncState.lastSyncedMs ? new Date(syncState.lastSyncedMs).toISOString() : null,
+              nextSyncAt: syncState.nextSyncAtMs ? new Date(syncState.nextSyncAtMs).toISOString() : null,
+              refreshing: syncState.refreshing,
+            })
+      );
+      return;
+    }
+
     if (url.pathname.startsWith("/api/card/")) {
       const parsed = parseCardRequest(url.pathname, url.searchParams);
       if (!parsed || parsed.error) {
-        res.writeHead(400, { "Content-Type": "application/json" });
+        res.writeHead(400, { ...BASE_SECURITY_HEADERS, "Content-Type": "application/json; charset=utf-8" });
         res.end(JSON.stringify({ error: parsed?.error || "Invalid request" }));
         return;
       }
+      const svgHeaders = {
+        ...BASE_SECURITY_HEADERS,
+        "Content-Type": "image/svg+xml; charset=utf-8",
+        "Content-Security-Policy": SVG_CSP,
+        "Cache-Control": "no-cache",
+      };
       // Fast-path: serve prebuilt static SVG when matching default retro-crt + dot-matrix
       if (parsed.theme === "retro-crt" && parsed.mode === "dot-matrix") {
         const suffix = parsed.variant === "light" ? "-light" : "";
         const staticSvg = path.join(ROOT, "assets", `${parsed.card}${suffix}.svg`);
         if (fs.existsSync(staticSvg)) {
-          res.writeHead(200, { "Content-Type": "image/svg+xml; charset=utf-8", "Cache-Control": "no-cache" });
-          res.end(fs.readFileSync(staticSvg));
+          res.writeHead(200, svgHeaders);
+          res.end(method === "HEAD" ? undefined : fs.readFileSync(staticSvg));
           return;
         }
       }
       const svg = await renderCardViaPython(parsed);
-      res.writeHead(200, { "Content-Type": "image/svg+xml; charset=utf-8", "Cache-Control": "no-cache" });
-      res.end(svg);
+      res.writeHead(200, svgHeaders);
+      res.end(method === "HEAD" ? undefined : svg);
       return;
     }
 
     const filePath = resolveSafeStaticPath(ROOT, url.pathname);
     if (!filePath || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
-      res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
-      res.end("Not Found");
+      res.writeHead(404, { ...BASE_SECURITY_HEADERS, "Content-Type": "text/plain; charset=utf-8" });
+      res.end(method === "HEAD" ? undefined : "Not Found");
       return;
     }
 
     const ext = path.extname(filePath).toLowerCase();
-    res.writeHead(200, { "Content-Type": MIME[ext] || "application/octet-stream" });
+    const headers = {
+      ...BASE_SECURITY_HEADERS,
+      "Content-Type": MIME[ext] || "application/octet-stream",
+    };
+    if (ext === ".svg") {
+      headers["Content-Security-Policy"] = SVG_CSP;
+    }
+    if (ext === ".html" || ext === ".svg" || ext === ".json" || ext === ".md") {
+      headers["Cache-Control"] = "no-cache";
+    }
+    res.writeHead(200, headers);
+    if (method === "HEAD") {
+      res.end();
+      return;
+    }
     fs.createReadStream(filePath).pipe(res);
   } catch (err) {
-    res.writeHead(500, { "Content-Type": "application/json" });
-    res.end(JSON.stringify({ error: String(err) }));
+    console.error("[profile-os preview-server] request error:", err);
+    res.writeHead(500, { ...BASE_SECURITY_HEADERS, "Content-Type": "application/json; charset=utf-8" });
+    res.end(JSON.stringify({ error: "Internal server error" }));
   }
 });
 
 server.listen(PORT, "0.0.0.0", () => {
-  console.log(`Living Profile Engine preview running at http://localhost:${PORT}`);
+  scheduleNextAutoRefresh();
+  console.log(
+    `Living Profile Engine preview running at http://localhost:${PORT} (auto-refresh every ${syncState.intervalHours}h)`
+  );
 });

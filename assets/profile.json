@@ -61,7 +61,7 @@
       "url": "https://github.com/priyankparan/my-notes/commit/0b2a3c333503f62ff10d361ef4987aa7ac7df42f"
     }
   ],
-  "data_source": "live-graphql",
+  "data_source": "live-public",
   "focus": [
     {
       "name": "Analog design",
@@ -157,7 +157,7 @@
       "full_name": "priyankparan/priyankparan",
       "language": "Python",
       "name": "priyankparan",
-      "pushed_at": "2026-12-05T09:25:30Z",
+      "pushed_at": "2026-12-05T09:25:50Z",
       "stars": 0,
       "summary": "GitHub profile README for @priyankparan",
       "topics": [],
@@ -228,7 +228,7 @@
     }
   ],
   "stats": {
-    "commits": 91,
+    "commits": 122,
     "contributions": 122,
     "current_streak": 10,
     "exp_in_level": 22,

@@ -7,10 +7,13 @@ from pathlib import Path
 from typing import Any
 
 from ..model import ThemePalette
+from ..security import SecurityError, read_bounded_response, resolve_confined_path, validate_safe_https_url
 from .png_codec import RGBPixel, crop_rgb, load_rgb_image, resize_box_rgb
 from .svg import esc
 
 ASCII_RAMP = " .:-=+*#%@"
+MAX_PORTRAIT_BYTES = 5 * 1024 * 1024
+AVATAR_ALLOWED_HOSTS = ("avatars.githubusercontent.com", "raw.githubusercontent.com")
 
 
 def _hex_to_rgb(hex_color: str) -> RGBPixel:
@@ -34,24 +37,32 @@ def _resolve_portrait_file(
 ) -> Path | None:
     source = portrait_cfg.get("source", "file")
     if source == "file":
-        rel = portrait_cfg.get("file", "assets/portrait.png")
-        p = (root / rel).resolve()
+        rel = str(portrait_cfg.get("file", "assets/portrait.png"))
+        try:
+            p = resolve_confined_path(root, rel)
+        except SecurityError:
+            return None
         return p if p.exists() else None
 
     target_url = avatar_url if source == "avatar" else str(portrait_cfg.get("url", ""))
     if target_url and cache_dir:
-        cache_dir.mkdir(parents=True, exist_ok=True)
-        out_path = cache_dir / "avatar_source.png"
         try:
-            req = urllib.request.Request(target_url, headers={"User-Agent": "profile-os/1.0"})
+            allowed = AVATAR_ALLOWED_HOSTS if source == "avatar" else None
+            safe_url = validate_safe_https_url(target_url, allowed_hosts=allowed)
+            cache_dir.mkdir(parents=True, exist_ok=True)
+            out_path = cache_dir / "avatar_source.png"
+            req = urllib.request.Request(safe_url, headers={"User-Agent": "profile-os/1.0"})
             with urllib.request.urlopen(req, timeout=15) as resp:
-                out_path.write_bytes(resp.read())
+                out_path.write_bytes(read_bounded_response(resp, MAX_PORTRAIT_BYTES))
             return out_path
         except Exception:
             pass
 
-    rel = portrait_cfg.get("file", "assets/portrait.png")
-    p = (root / rel).resolve()
+    rel = str(portrait_cfg.get("file", "assets/portrait.png"))
+    try:
+        p = resolve_confined_path(root, rel)
+    except SecurityError:
+        return None
     return p if p.exists() else None
 
 

@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from ..model import Profile, Theme
+from ..security import sanitize_http_url
 from ..validate import ValidationResult
 
 
@@ -38,8 +39,10 @@ def render_portfolio_site(
     profile_json = json.dumps(profile.to_public_dict(), indent=2, sort_keys=True)
 
     project_cards_html: list[str] = []
+    fallback_gh = f"https://github.com/{idn.username}"
     for repo in profile.projects:
         meta_bits = [b for b in (repo.badge, repo.primary_language, f"{repo.stars} stars", repo.pushed_at[:10]) if b]
+        safe_repo_url = sanitize_http_url(repo.url, fallback=fallback_gh)
         project_cards_html.append(
             f'<article class="project-card">'
             f'<div>'
@@ -49,7 +52,7 @@ def render_portfolio_site(
             f'</div>'
             f'<div class="project-footer">'
             f'<span>{_esc(" · ".join(repo.topics[:3]) or "GitHub repository")}</span>'
-            f'<a class="project-link" href="{_esc(repo.url)}" target="_blank" rel="noopener noreferrer">View repository</a>'
+            f'<a class="project-link" href="{_esc(safe_repo_url)}" target="_blank" rel="noopener noreferrer">View repository</a>'
             f'</div>'
             f'</article>'
         )

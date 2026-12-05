@@ -114,8 +114,9 @@ stats:
     exp_per_level: 25
 
 automation:
-  fast_lane_cron: "7,37 * * * *"
-  slow_lane_cron: "17 4 * * *"
+  refresh_interval_hours: 6
+  fast_lane_cron: "17 */6 * * *"
+  slow_lane_cron: "17 */6 * * *"
   quiet_hours_utc: []
   publish:
     mode: generated_branch

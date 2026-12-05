@@ -9,6 +9,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+from .security import validate_git_ref_name
 from .validate import ValidationResult
 
 
@@ -102,6 +103,8 @@ def publish_generated_branch(
     dry_run: bool = False,
 ) -> str:
     """Publish outputs to an orphan branch (zero git history growth on main)."""
+    branch = validate_git_ref_name(branch, "branch")
+    remote = validate_git_ref_name(remote, "remote")
     existing = [p for p in files_to_publish if p.exists()]
     if dry_run:
         return f"dry-run: would force-push {len(existing)} artifacts to orphan branch '{branch}'"
