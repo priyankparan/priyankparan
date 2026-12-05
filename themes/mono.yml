@@ -1,0 +1,30 @@
+name: mono
+label: "High-Contrast Mono"
+description: "Crisp monochrome contrast without scanlines, tuned for accessibility."
+scanlines: false
+vignette: false
+font_mono: "'Fira Code','JetBrains Mono','SF Mono',Consolas,'DejaVu Sans Mono',monospace"
+
+dark:
+  bg: "#0a0c0e"
+  panel: "#121518"
+  border: "#2c3238"
+  track: "#1f2429"
+  accent: "#f4f7f9"
+  accent2: "#b4c0c9"
+  accent3: "#d4dde4"
+  text: "#f0f4f7"
+  muted: "#95a2ad"
+  heat: ["#1b1f24", "#3d4650", "#697685", "#a9b5c2", "#f4f7f9"]
+
+light:
+  bg: "#ffffff"
+  panel: "#f7f8f9"
+  border: "#cdd4db"
+  track: "#e4e8ec"
+  accent: "#11161b"
+  accent2: "#3b4652"
+  accent3: "#222b33"
+  text: "#0d1115"
+  muted: "#4d5863"
+  heat: ["#e9edf0", "#c2cbd4", "#8a97a6", "#4b5763", "#11161b"]

@@ -1,0 +1,52 @@
+<div align="center">
+
+[English](./README.md) · **日本語** · [Status & Health](./STATUS.md) · [profile.json](./assets/profile.json)
+
+{{ pictures.profile }}
+
+</div>
+
+## {{ profile.identity.display_name }} (`@{{ profile.identity.username }}`)
+
+> **{{ profile.identity.role_class }}** — {{ profile.about_short }}
+
+- **現在のステータス**: `{{ profile.status.display_text }}`
+- **環境**: {{ profile.identity.os_label }} · エディタ: `{{ profile.identity.editor }}`
+- **技術スタック**: {{ profile.identity.stack }}
+
+### 注力分野
+
+{% for area in profile.focus %}
+- **{{ area.name }}** — {{ area.tags | join(", ") }}
+{% endfor %}
+
+### 注目のプロジェクト
+
+{{ pictures.projects }}
+
+| リポジトリ | 概要 | 言語 | Stars |
+| :--- | :--- | :--- | ---: |
+{% for repo in profile.projects %}
+| [{{ repo.name }}]({{ repo.url }}){% if repo.badge %} `{{ repo.badge }}`{% endif %} | {{ repo.summary }} | {{ repo.primary_language or "—" }} | {{ repo.stars }} |
+{% endfor %}
+
+### 統計・言語・コントリビューション
+
+{{ pictures.stats }}
+
+{{ pictures.languages }}
+
+{{ pictures.heatmap }}
+
+{{ pictures.timeline }}
+
+<details>
+<summary>テキスト版データ（スクリーンリーダー / 検索用）</summary>
+
+- **365日間のコントリビューション**: {{ "{:,}".format(profile.stats.contributions) }} (Commits: {{ "{:,}".format(profile.stats.commits) }}, PRs: {{ profile.stats.prs }}, Issues: {{ profile.stats.issues }})
+- **連続日数・レベル**: 現在 {{ profile.stats.current_streak }}日 · 最長 {{ profile.stats.longest_streak }}日 · LV.{{ profile.stats.level }}
+- **スキル**: {% for s in profile.skills %}{{ s.name }} {{ s.score }}% ({{ s.source }}){% if not loop.last %} · {% endif %}{% endfor %}
+
+</details>
+
+{% include "partials/footer.j2" %}

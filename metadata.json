@@ -1,0 +1,5 @@
+{
+  "name": "Living Profile Engine (profile-os)",
+  "description": "Deterministic profile-as-code engine for priyankparan/priyankparan generating retro CRT SVG cards, accessible EN/JA READMEs, portfolio site, Open Graph card, and machine-readable profile.json.",
+  "requestFramePermissions": []
+}

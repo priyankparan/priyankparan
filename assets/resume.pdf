@@ -1,0 +1,60 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 2064 >>
+stream
+BT /F2 20 Tf 54 742 Td (Priyank Paran) Tj ET
+BT /F1 10 Tf 54 722 Td (@priyankparan  |  ECE Student / Hardware Tinkerer  |  Arch Linux x86_64 \(Hyprland\)) Tj ET
+0.82 0.86 0.88 RG 0.8 w 54 708 m 558 708 l S
+BT /F2 11 Tf 54 686 Td (SUMMARY) Tj ET
+BT /F1 10 Tf 54 670 Td (Building from the transistor up: analog front-ends, RTL, PCBs, and the low-level code that runs ) Tj ET
+BT /F1 10 Tf 54 656 Td (on them.) Tj ET
+BT /F2 11 Tf 54 632 Td (FOCUS AREAS & TECHNICAL STACK) Tj ET
+BT /F1 10 Tf 54 616 Td (Stack: C ? Python ? SystemVerilog ? Bash   |   Editor: neovim \(btw\)) Tj ET
+BT /F1 10 Tf 64 601 Td (- Analog design: op-amps, small-signal) Tj ET
+BT /F1 10 Tf 64 587 Td (- RTL / FPGA: SystemVerilog, RV32I) Tj ET
+BT /F1 10 Tf 64 573 Td (- PCB: KiCad, ESP32) Tj ET
+BT /F1 10 Tf 64 559 Td (- RF & security: packet analysis, SDR) Tj ET
+BT /F1 10 Tf 64 545 Td (- Linux: Arch, Hyprland, hardening) Tj ET
+BT /F2 11 Tf 54 521 Td (SELECTED PROJECTS) Tj ET
+BT /F2 10 Tf 54 505 Td (System-Scripts  -  [Shell]  Stars: 1  \(https://github.com/priyankparan/System-Scripts\)) Tj ET
+BT /F1 9 Tf 64 492 Td (Transparent Arch Linux maintenance scripts for Pacman/AUR, Flatpak, Timeshift, and SSD TRIM.) Tj ET
+BT /F2 10 Tf 54 476 Td (PocketNet  -  [C]  Stars: 0  \(https://github.com/priyankparan/PocketNet\)) Tj ET
+BT /F1 9 Tf 64 463 Td (ESP32 Pocket Net hardware schematics, PCB layout, and embedded firmware.) Tj ET
+BT /F2 10 Tf 54 447 Td (priyankparan  -  [Python]  Stars: 0  \(https://github.com/priyankparan/priyankparan\)) Tj ET
+BT /F1 9 Tf 64 434 Td (Living Profile Engine ? deterministic profile-as-code generator with retro CRT cards.) Tj ET
+BT /F2 11 Tf 54 412 Td (SKILLS & GITHUB ACTIVITY \(365 DAYS\)) Tj ET
+BT /F1 10 Tf 54 396 Td (ANALOG: 86%   |   RTL: 80%   |   PCB: 90%   |   RF: 72%   |   LINUX: 98%   |   C / PY: 88%) Tj ET
+BT /F1 10 Tf 54 381 Td (Contributions: 955  |  Commits: 744  |  PRs: 26  |  Longest streak: 9d  |  LV.39) Tj ET
+0.82 0.86 0.88 RG 0.8 w 54 52 m 558 52 l S
+BT /F1 8 Tf 54 38 Td (Generated deterministically by profile-os from profile.yml) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2512
+%%EOF

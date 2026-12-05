@@ -1,0 +1,117 @@
+{
+  "data_source": "hybrid-public-rest",
+  "fingerprints": {
+    "fast": "d0d0e79bbb11a0cbc72cdc21841352a75e9050822aed8e852e6d6e1821833f02",
+    "slow": "79725346a9c9c4f5a045a6f0ee7a6d439485204f72760e91b4338e01d62981f8"
+  },
+  "generated_at": "2026-12-05 09:08 UTC",
+  "lane": "slow",
+  "outputs": [
+    "README.ja.md",
+    "README.md",
+    "assets/heatmap-light.svg",
+    "assets/heatmap.svg",
+    "assets/languages-light.svg",
+    "assets/languages.svg",
+    "assets/og.png",
+    "assets/profile-light.svg",
+    "assets/profile.json",
+    "assets/profile.svg",
+    "assets/projects-light.svg",
+    "assets/projects.svg",
+    "assets/resume.pdf",
+    "assets/stats-light.svg",
+    "assets/stats.svg",
+    "assets/timeline-light.svg",
+    "assets/timeline.svg"
+  ],
+  "schema_version": 1,
+  "status": "healthy",
+  "svg_checks": [
+    {
+      "budget_kb": 360.0,
+      "errors": [],
+      "file": "profile.svg",
+      "ok": true,
+      "size_kb": 270.9
+    },
+    {
+      "budget_kb": 360.0,
+      "errors": [],
+      "file": "profile-light.svg",
+      "ok": true,
+      "size_kb": 270.4
+    },
+    {
+      "budget_kb": 48.0,
+      "errors": [],
+      "file": "stats.svg",
+      "ok": true,
+      "size_kb": 8.1
+    },
+    {
+      "budget_kb": 48.0,
+      "errors": [],
+      "file": "stats-light.svg",
+      "ok": true,
+      "size_kb": 7.7
+    },
+    {
+      "budget_kb": 48.0,
+      "errors": [],
+      "file": "languages.svg",
+      "ok": true,
+      "size_kb": 3.5
+    },
+    {
+      "budget_kb": 48.0,
+      "errors": [],
+      "file": "languages-light.svg",
+      "ok": true,
+      "size_kb": 3.0
+    },
+    {
+      "budget_kb": 96.0,
+      "errors": [],
+      "file": "heatmap.svg",
+      "ok": true,
+      "size_kb": 29.1
+    },
+    {
+      "budget_kb": 96.0,
+      "errors": [],
+      "file": "heatmap-light.svg",
+      "ok": true,
+      "size_kb": 28.7
+    },
+    {
+      "budget_kb": 48.0,
+      "errors": [],
+      "file": "projects.svg",
+      "ok": true,
+      "size_kb": 5.6
+    },
+    {
+      "budget_kb": 48.0,
+      "errors": [],
+      "file": "projects-light.svg",
+      "ok": true,
+      "size_kb": 5.1
+    },
+    {
+      "budget_kb": 48.0,
+      "errors": [],
+      "file": "timeline.svg",
+      "ok": true,
+      "size_kb": 5.7
+    },
+    {
+      "budget_kb": 48.0,
+      "errors": [],
+      "file": "timeline-light.svg",
+      "ok": true,
+      "size_kb": 5.3
+    }
+  ],
+  "theme": "retro-crt"
+}

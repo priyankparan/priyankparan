@@ -1,0 +1,9 @@
+### Featured Projects
+
+{{ pictures.projects }}
+
+| Repository | Summary | Language | Stars |
+| :--- | :--- | :--- | ---: |
+{% for repo in profile.projects %}
+| [{{ repo.name }}]({{ repo.url }}){% if repo.badge %} `{{ repo.badge }}`{% endif %} | {{ repo.summary }} | {{ repo.primary_language or "—" }} | {{ repo.stars }} |
+{% endfor %}

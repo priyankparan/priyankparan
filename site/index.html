@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en" data-variant="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Priyank Paran — Living Profile Engine</title>
+  <meta name="description" content="Building from the transistor up: analog front-ends, RTL, PCBs, and the low-level code that runs on them.">
+  <meta property="og:title" content="Priyank Paran (@priyankparan) — Living Profile Engine">
+  <meta property="og:description" content="Building from the transistor up: analog front-ends, RTL, PCBs, and the low-level code that runs on them.">
+  <meta property="og:image" content="/assets/og.png">
+  <link rel="icon" href="/assets/favicon-pixel.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#overview">Priyank Paran</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#overview">Overview</a>
+        <a href="#cards">Profile Cards</a>
+        <a href="#projects">Projects</a>
+        <a href="#surfaces">Outputs</a>
+      </nav>
+      <a class="btn-primary" href="/assets/resume.pdf" download="priyankparan-resume.pdf">Download Résumé</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="overview" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <p class="hero-kicker">
+              <span>@priyankparan</span>
+              <span aria-hidden="true">·</span>
+              <span>ECE Student / Hardware Tinkerer</span>
+              <span aria-hidden="true">·</span>
+              <span>Arch Linux x86_64 (Hyprland)</span>
+            </p>
+            <h1 class="hero-title">Building from the transistor up.</h1>
+            <p class="hero-lead">Building from the transistor up: analog front-ends, RTL, PCBs, and the low-level code that runs on them. I like breaking embedded and RF systems to understand how they work. Arch Linux and Hyprland daily driver, exploring analog design, SystemVerilog cores, custom ESP32 hardware, and clean system tooling.</p>
+
+            <div class="hero-meta-list">
+              <div class="hero-meta-row">
+                <span class="hero-meta-key">Status</span>
+                <span class="hero-meta-val">Compiling...</span>
+              </div>
+              <div class="hero-meta-row">
+                <span class="hero-meta-key">Stack</span>
+                <span class="hero-meta-val">C · Python · SystemVerilog · Bash</span>
+              </div>
+              <div class="hero-meta-row">
+                <span class="hero-meta-key">Editor</span>
+                <span class="hero-meta-val">neovim (btw)</span>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <a class="btn-primary" href="#cards">Explore Live Cards</a>
+              <a class="btn-secondary" href="https://github.com/priyankparan" target="_blank" rel="noopener noreferrer">Open GitHub</a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <img
+              id="hero-profile-card"
+              src="/assets/profile.svg"
+              alt="Retro dot-matrix profile card for Priyank Paran"
+              width="900"
+              height="480"
+              referrerpolicy="no-referrer"
+            >
+          </div>
+        </div>
+
+        <div class="kpi-strip" aria-label="GitHub 365-day summary">
+          <div class="kpi-cell">
+            <div class="kpi-label">Contributions (365d)</div>
+            <div class="kpi-value">955</div>
+            <div class="kpi-sub">744 commits · 26 PRs</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-label">Contribution Streak</div>
+            <div class="kpi-value">9d</div>
+            <div class="kpi-sub">Longest run: 9d</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-label">Public Repositories</div>
+            <div class="kpi-value">4</div>
+            <div class="kpi-sub">1 stars · 0 followers</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-label">Profile Level</div>
+            <div class="kpi-value">LV.39</div>
+            <div class="kpi-sub">5/25 EXP to next</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cards" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Living Profile Cards</h2>
+            <p class="section-desc">
+              Every card is deterministically compiled from profile.yml and live GitHub telemetry. Switch theme tokens, light/dark polarity, or portrait rendering mode below.
+            </p>
+          </div>
+        </div>
+
+        <div class="controls-bar" role="region" aria-label="Card rendering controls">
+          <div class="control-group">
+            <span class="control-label">Theme</span>
+            <div class="segmented" role="group" aria-label="Theme selection">
+              <button type="button" class="seg-btn" data-control="theme" data-value="retro-crt" aria-pressed="true">Retro CRT</button>
+              <button type="button" class="seg-btn" data-control="theme" data-value="ruan-mei" aria-pressed="false">Ruan Mei</button>
+              <button type="button" class="seg-btn" data-control="theme" data-value="mono" aria-pressed="false">Mono</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Appearance</span>
+            <div class="segmented" role="group" aria-label="Appearance polarity">
+              <button type="button" class="seg-btn" data-control="variant" data-value="dark" aria-pressed="true">Dark</button>
+              <button type="button" class="seg-btn" data-control="variant" data-value="light" aria-pressed="false">Light</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Portrait</span>
+            <div class="segmented" role="group" aria-label="Portrait rendering mode">
+              <button type="button" class="seg-btn" data-control="mode" data-value="dot-matrix" aria-pressed="true">Dot-Matrix</button>
+              <button type="button" class="seg-btn" data-control="mode" data-value="ascii" aria-pressed="false">ASCII</button>
+              <button type="button" class="seg-btn" data-control="mode" data-value="pixel" aria-pressed="false">Pixel</button>
+              <button type="button" class="seg-btn" data-control="mode" data-value="duotone" aria-pressed="false">Duotone</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cards-grid">
+          <figure class="card-frame wide">
+            <figcaption class="card-caption">
+              <span class="card-caption-title">Identity &amp; Portrait Card</span>
+              <span class="card-caption-meta" id="active-config-meta">retro-crt · dark · dot-matrix</span>
+            </figcaption>
+            <div class="svg-surface">
+              <img data-card="profile" src="/assets/profile.svg" alt="Identity and portrait card" width="900" height="480" referrerpolicy="no-referrer">
+            </div>
+          </figure>
+
+          <figure class="card-frame">
+            <figcaption class="card-caption">
+              <span class="card-caption-title">Telemetry &amp; Weekly Cadence</span>
+              <span class="card-caption-meta">stats.svg</span>
+            </figcaption>
+            <div class="svg-surface">
+              <img data-card="stats" src="/assets/stats.svg" alt="Contribution stats and weekday cadence card" width="900" height="224" referrerpolicy="no-referrer">
+            </div>
+          </figure>
+
+          <figure class="card-frame">
+            <figcaption class="card-caption">
+              <span class="card-caption-title">Language Footprint</span>
+              <span class="card-caption-meta">languages.svg</span>
+            </figcaption>
+            <div class="svg-surface">
+              <img data-card="languages" src="/assets/languages.svg" alt="Language distribution card" width="900" height="184" referrerpolicy="no-referrer">
+            </div>
+          </figure>
+
+          <figure class="card-frame wide">
+            <figcaption class="card-caption">
+              <span class="card-caption-title">365-Day Contribution Heatmap</span>
+              <span class="card-caption-meta">heatmap.svg</span>
+            </figcaption>
+            <div class="svg-surface">
+              <img data-card="heatmap" src="/assets/heatmap.svg" alt="Contribution calendar heatmap card" width="900" height="198" referrerpolicy="no-referrer">
+            </div>
+          </figure>
+
+          <figure class="card-frame">
+            <figcaption class="card-caption">
+              <span class="card-caption-title">Pinned &amp; Featured Projects</span>
+              <span class="card-caption-meta">projects.svg</span>
+            </figcaption>
+            <div class="svg-surface">
+              <img data-card="projects" src="/assets/projects.svg" alt="Featured projects card" width="900" height="196" referrerpolicy="no-referrer">
+            </div>
+          </figure>
+
+          <figure class="card-frame">
+            <figcaption class="card-caption">
+              <span class="card-caption-title">Recent Activity Log</span>
+              <span class="card-caption-meta">timeline.svg</span>
+            </figcaption>
+            <div class="svg-surface">
+              <img data-card="timeline" src="/assets/timeline.svg" alt="Recent activity timeline card" width="900" height="222" referrerpolicy="no-referrer">
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Hardware, Silicon &amp; Linux Work</h2>
+            <p class="section-desc">
+              Repositories automatically synchronized from GitHub pinned items with profile.yml metadata overrides.
+            </p>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card"><div><div class="project-meta">LINUX · Shell · 1 stars · 2026-11-28</div><h3 class="project-title">System-Scripts</h3><p class="project-summary">Transparent Arch Linux maintenance scripts for Pacman/AUR, Flatpak, Timeshift, and SSD TRIM.</p></div><div class="project-footer"><span>arch-linux · bash · flatpak</span><a class="project-link" href="https://github.com/priyankparan/System-Scripts" target="_blank" rel="noopener noreferrer">View repository</a></div></article><article class="project-card"><div><div class="project-meta">PCB · C · 0 stars · 2026-11-19</div><h3 class="project-title">PocketNet</h3><p class="project-summary">ESP32 Pocket Net hardware schematics, PCB layout, and embedded firmware.</p></div><div class="project-footer"><span>embedded · esp32 · hardware</span><a class="project-link" href="https://github.com/priyankparan/PocketNet" target="_blank" rel="noopener noreferrer">View repository</a></div></article><article class="project-card"><div><div class="project-meta">ENGINE · Python · 0 stars · 2026-12-05</div><h3 class="project-title">priyankparan</h3><p class="project-summary">Living Profile Engine — deterministic profile-as-code generator with retro CRT cards.</p></div><div class="project-footer"><span>github-actions · profile-readme · python</span><a class="project-link" href="https://github.com/priyankparan/priyankparan" target="_blank" rel="noopener noreferrer">View repository</a></div></article>
+        </div>
+
+        <div class="focus-grid" aria-label="Core focus domains">
+          <div class="focus-item"><h3 class="focus-name">Analog design</h3><p class="focus-tags">op-amps · small-signal</p></div><div class="focus-item"><h3 class="focus-name">RTL / FPGA</h3><p class="focus-tags">SystemVerilog · RV32I</p></div><div class="focus-item"><h3 class="focus-name">PCB</h3><p class="focus-tags">KiCad · ESP32</p></div><div class="focus-item"><h3 class="focus-name">RF &amp; security</h3><p class="focus-tags">packet analysis · SDR</p></div><div class="focus-item"><h3 class="focus-name">Linux</h3><p class="focus-tags">Arch · Hyprland · hardening</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="surfaces" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Multi-Surface Outputs &amp; Build Health</h2>
+            <p class="section-desc">
+              One validated profile.yml generates README.md, README.ja.md, machine-readable profile.json, a 1200×630 Open Graph preview, a PDF résumé, and deterministic SVG validation reports.
+            </p>
+          </div>
+        </div>
+
+        <div class="tablist" role="tablist" aria-label="Generated profile surfaces">
+          <button type="button" class="tab-btn" role="tab" id="tab-readme-en" aria-controls="panel-readme-en" aria-selected="true">README (English)</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-readme-ja" aria-controls="panel-readme-ja" aria-selected="false">README (日本語)</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-profile-json" aria-controls="panel-profile-json" aria-selected="false">profile.json</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-og" aria-controls="panel-og" aria-selected="false">Social &amp; Résumé</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-health" aria-controls="panel-health" aria-selected="false">Engine Health</button>
+        </div>
+
+        <div class="surface-panel" role="tabpanel" id="panel-readme-en" aria-labelledby="tab-readme-en">
+          <pre class="code-view">&lt;div align=&quot;center&quot;&gt;
+
+**English** · [日本語](./README.ja.md) · [Status &amp; Health](./STATUS.md) · [profile.json](./assets/profile.json)
+
+&lt;picture&gt;
+  &lt;source media=&quot;(prefers-color-scheme: light)&quot; srcset=&quot;./assets/profile-light.svg&quot;&gt;
+  &lt;source media=&quot;(prefers-color-scheme: dark)&quot; srcset=&quot;./assets/profile.svg&quot;&gt;
+  &lt;img src=&quot;./assets/profile.svg&quot; alt=&quot;Priyank Paran (@priyankparan) retro profile card&quot; width=&quot;100%&quot;&gt;
+&lt;/picture&gt;
+
+&lt;/div&gt;
+
+## Priyank Paran (`@priyankparan`)
+
+&gt; **ECE Student / Hardware Tinkerer** — Building from the transistor up: analog front-ends, RTL, PCBs, and the low-level code that runs on them.
+
+I like breaking embedded and RF systems to understand how they work. Arch Linux and Hyprland daily driver, exploring analog design, SystemVerilog cores, custom ESP32 hardware, and clean system tooling.
+
+- **Now**: `Compiling...`
+- **Environment**: Arch Linux x86_64 (Hyprland) · Editor: `neovim (btw)`
+- **Stack**: C · Python · SystemVerilog · Bash
+
+### Focus Areas
+
+- **Analog design** — op-amps, small-signal
+- **RTL / FPGA** — SystemVerilog, RV32I
+- **PCB** — KiCad, ESP32
+- **RF &amp; security** — packet analysis, SDR
+- **Linux** — Arch, Hyprland, hardening
+
+### Featured Projects
+
+&lt;picture&gt;
+  &lt;source media=&quot;(prefers-color-scheme: light)&quot; srcset=&quot;./assets/projects-light.svg&quot;&gt;
+  &lt;source media=&quot;(prefers-color-scheme: dark)&quot; srcset=&quot;./assets/projects.svg&quot;&gt;
+  &lt;img src=&quot;./assets/projects.svg&quot; alt=&quot;priyankparan pinned and featured GitHub repositories&quot; width=&quot;100%&quot;&gt;
+&lt;/picture&gt;
+
+| Repository | Summary | Language | Stars |
+| :--- | :--- | :--- | ---: |
+| [System-Scripts](https://github.com/priyankparan/System-Scripts) `LINUX` | Transparent Arch Linux maintenance scripts for Pacman/AUR, Flatpak, Timeshift, and SSD TRIM. | Shell | 1 |
+| [PocketNet](https://github.com/priyankparan/PocketNet) `PCB` | ESP32 Pocket Net hardware schematics, PCB layout, and embedded firmware. | C | 0 |
+| [priyankparan](https://github.com/priyankparan/priyankparan) `ENGINE` | Living Profile Engine — deterministic profile-as-code generator with retro CRT cards. | Python | 0 |
+
+### Activity, Stats &amp; Heatmap
+
+&lt;picture&gt;
+  &lt;source media=&quot;(prefers-color-scheme: light)&quot; srcset=&quot;./assets/stats-light.svg&quot;&gt;
+  &lt;source media=&quot;(prefers-color-scheme: dark)&quot; srcset=&quot;./assets/stats.svg&quot;&gt;
+  &lt;img src=&quot;./assets/stats.svg&quot; alt=&quot;priyankparan 365-day contribution statistics and weekly cadence&quot; width=&quot;100%&quot;&gt;
+&lt;/picture&gt;
+
+&lt;picture&gt;
+  &lt;source media=&quot;(prefers-color-scheme: light)&quot; srcset=&quot;./assets/languages-light.svg&quot;&gt;
+  &lt;source media=&quot;(prefers-color-scheme: dark)&quot; srcset=&quot;./assets/languages.svg&quot;&gt;
+  &lt;img src=&quot;./assets/languages.svg&quot; alt=&quot;priyankparan programming language breakdown&quot; width=&quot;100%&quot;&gt;
+&lt;/picture&gt;
+
+&lt;picture&gt;
+  &lt;source media=&quot;(prefers-color-scheme: light)&quot; srcset=&quot;./assets/heatmap-light.svg&quot;&gt;
+  &lt;source media=&quot;(prefers-color-scheme: dark)&quot; srcset=&quot;./assets/heatmap.svg&quot;&gt;
+  &lt;img src=&quot;./assets/heatmap.svg&quot; alt=&quot;priyankparan 365-day contribution heatmap&quot; width=&quot;100%&quot;&gt;
+&lt;/picture&gt;
+
+&lt;picture&gt;
+  &lt;source media=&quot;(prefers-color-scheme: light)&quot; srcset=&quot;./assets/timeline-light.svg&quot;&gt;
+  &lt;source media=&quot;(prefers-color-scheme: dark)&quot; srcset=&quot;./assets/timeline.svg&quot;&gt;
+  &lt;img src=&quot;./assets/timeline.svg&quot; alt=&quot;priyankparan recent GitHub activity timeline&quot; width=&quot;100%&quot;&gt;
+&lt;/picture&gt;
+
+&lt;details&gt;
+&lt;summary&gt;Accessible text breakdown (screen-reader &amp; search friendly)&lt;/summary&gt;
+
+- **365-day Contributions**: 955 (Commits: 744, PRs: 26, Issues: 14)
+- **Streak &amp; Level**: 9d current · 9d best · LV.39
+- **Skills**: ANALOG 86% (hybrid) · RTL 80% (hybrid) · PCB 90% (hybrid) · RF 72% (hybrid) · LINUX 98% (derived) · C / PY 88% (derived)
+
+&lt;/details&gt;
+
+---
+
+Built deterministically by **profile-os** from [`profile.yml`](./profile.yml). Health &amp; fingerprint log in [`STATUS.md`](./STATUS.md).
+</pre>
+        </div>
+
+        <div class="surface-panel" role="tabpanel" id="panel-readme-ja" aria-labelledby="tab-readme-ja" hidden>
+          <pre class="code-view">&lt;div align=&quot;center&quot;&gt;
+
+[English](./README.md) · **日本語** · [Status &amp; Health](./STATUS.md) · [profile.json](./assets/profile.json)
+
+&lt;picture&gt;
+  &lt;source media=&quot;(prefers-color-scheme: light)&quot; srcset=&quot;./assets/profile-light.svg&quot;&gt;
+  &lt;source media=&quot;(prefers-color-scheme: dark)&quot; srcset=&quot;./assets/profile.svg&quot;&gt;
+  &lt;img src=&quot;./assets/profile.svg&quot; alt=&quot;Priyank Paran (@priyankparan) retro profile card&quot; width=&quot;100%&quot;&gt;
+&lt;/picture&gt;
+
+&lt;/div&gt;
+
+## Priyank Paran (`@priyankparan`)
+
+&gt; **ECE Student / Hardware Tinkerer** — Building from the transistor up: analog front-ends, RTL, PCBs, and the low-level code that runs on them.
+
+- **現在のステータス**: `Compiling...`
+- **環境**: Arch Linux x86_64 (Hyprland) · エディタ: `neovim (btw)`
+- **技術スタック**: C · Python · SystemVerilog · Bash
+
+### 注力分野
+
+- **Analog design** — op-amps, small-signal
+- **RTL / FPGA** — SystemVerilog, RV32I
+- **PCB** — KiCad, ESP32
+- **RF &amp; security** — packet analysis, SDR
+- **Linux** — Arch, Hyprland, hardening
+
+### 注目のプロジェクト
+
+&lt;picture&gt;
+  &lt;source media=&quot;(prefers-color-scheme: light)&quot; srcset=&quot;./assets/projects-light.svg&quot;&gt;
+  &lt;source media=&quot;(prefers-color-scheme: dark)&quot; srcset=&quot;./assets/projects.svg&quot;&gt;
+  &lt;img src=&quot;./assets/projects.svg&quot; alt=&quot;priyankparan pinned and featured GitHub repositories&quot; width=&quot;100%&quot;&gt;
+&lt;/picture&gt;
+
+| リポジトリ | 概要 | 言語 | Stars |
+| :--- | :--- | :--- | ---: |
+| [System-Scripts](https://github.com/priyankparan/System-Scripts) `LINUX` | Transparent Arch Linux maintenance scripts for Pacman/AUR, Flatpak, Timeshift, and SSD TRIM. | Shell | 1 |
+| [PocketNet](https://github.com/priyankparan/PocketNet) `PCB` | ESP32 Pocket Net hardware schematics, PCB layout, and embedded firmware. | C | 0 |
+| [priyankparan](https://github.com/priyankparan/priyankparan) `ENGINE` | Living Profile Engine — deterministic profile-as-code generator with retro CRT cards. | Python | 0 |
+
+### 統計・言語・コントリビューション
+
+&lt;picture&gt;
+  &lt;source media=&quot;(prefers-color-scheme: light)&quot; srcset=&quot;./assets/stats-light.svg&quot;&gt;
+  &lt;source media=&quot;(prefers-color-scheme: dark)&quot; srcset=&quot;./assets/stats.svg&quot;&gt;
+  &lt;img src=&quot;./assets/stats.svg&quot; alt=&quot;priyankparan 365-day contribution statistics and weekly cadence&quot; width=&quot;100%&quot;&gt;
+&lt;/picture&gt;
+
+&lt;picture&gt;
+  &lt;source media=&quot;(prefers-color-scheme: light)&quot; srcset=&quot;./assets/languages-light.svg&quot;&gt;
+  &lt;source media=&quot;(prefers-color-scheme: dark)&quot; srcset=&quot;./assets/languages.svg&quot;&gt;
+  &lt;img src=&quot;./assets/languages.svg&quot; alt=&quot;priyankparan programming language breakdown&quot; width=&quot;100%&quot;&gt;
+&lt;/picture&gt;
+
+&lt;picture&gt;
+  &lt;source media=&quot;(prefers-color-scheme: light)&quot; srcset=&quot;./assets/heatmap-light.svg&quot;&gt;
+  &lt;source media=&quot;(prefers-color-scheme: dark)&quot; srcset=&quot;./assets/heatmap.svg&quot;&gt;
+  &lt;img src=&quot;./assets/heatmap.svg&quot; alt=&quot;priyankparan 365-day contribution heatmap&quot; width=&quot;100%&quot;&gt;
+&lt;/picture&gt;
+
+&lt;picture&gt;
+  &lt;source media=&quot;(prefers-color-scheme: light)&quot; srcset=&quot;./assets/timeline-light.svg&quot;&gt;
+  &lt;source media=&quot;(prefers-color-scheme: dark)&quot; srcset=&quot;./assets/timeline.svg&quot;&gt;
+  &lt;img src=&quot;./assets/timeline.svg&quot; alt=&quot;priyankparan recent GitHub activity timeline&quot; width=&quot;100%&quot;&gt;
+&lt;/picture&gt;
+
+&lt;details&gt;
+&lt;summary&gt;テキスト版データ（スクリーンリーダー / 検索用）&lt;/summary&gt;
+
+- **365-day Contributions**: 955 (Commits: 744, PRs: 26, Issues: 14)
+- **Streak &amp; Level**: 9d current · 9d best · LV.39
+- **Skills**: ANALOG 86% (hybrid) · RTL 80% (hybrid) · PCB 90% (hybrid) · RF 72% (hybrid) · LINUX 98% (derived) · C / PY 88% (derived)
+
+&lt;/details&gt;
+
+---
+
+Built deterministically by **profile-os** from [`profile.yml`](./profile.yml). Health &amp; fingerprint log in [`STATUS.md`](./STATUS.md).
+</pre>
+        </div>
+
+        <div class="surface-panel" role="tabpanel" id="panel-profile-json" aria-labelledby="tab-profile-json" hidden>
+          <pre class="code-view">{
+  &quot;about&quot;: {
+    &quot;long&quot;: &quot;I like breaking embedded and RF systems to understand how they work. Arch Linux and Hyprland daily driver, exploring analog design, SystemVerilog cores, custom ESP32 hardware, and clean system tooling.&quot;,
+    &quot;short&quot;: &quot;Building from the transistor up: analog front-ends, RTL, PCBs, and the low-level code that runs on them.&quot;
+  },
+  &quot;activity&quot;: [
+    {
+      &quot;date&quot;: &quot;2026-12-03&quot;,
+      &quot;kind&quot;: &quot;push&quot;,
+      &quot;repo&quot;: &quot;priyankparan&quot;,
+      &quot;title&quot;: &quot;Pushed updates to priyankparan&quot;,
+      &quot;url&quot;: &quot;https://github.com/priyankparan/priyankparan&quot;
+    },
+    {
+      &quot;date&quot;: &quot;2026-12-03&quot;,
+      &quot;kind&quot;: &quot;push&quot;,
+      &quot;repo&quot;: &quot;my-notes&quot;,
+      &quot;title&quot;: &quot;Pushed updates to my-notes&quot;,
+      &quot;url&quot;: &quot;https://github.com/priyankparan/my-notes&quot;
+    },
+    {
+      &quot;date&quot;: &quot;2026-12-03&quot;,
+      &quot;kind&quot;: &quot;push&quot;,
+      &quot;repo&quot;: &quot;PocketNet&quot;,
+      &quot;title&quot;: &quot;Pushed updates to PocketNet&quot;,
+      &quot;url&quot;: &quot;https://github.com/priyankparan/PocketNet&quot;
+    },
+    {
+      &quot;date&quot;: &quot;2026-12-02&quot;,
+      &quot;kind&quot;: &quot;push&quot;,
+      &quot;repo&quot;: &quot;priyankparan&quot;,
+      &quot;title&quot;: &quot;Pushed updates to priyankparan&quot;,
+      &quot;url&quot;: &quot;https://github.com/priyankparan/priyankparan&quot;
+    },
+    {
+      &quot;date&quot;: &quot;2026-12-02&quot;,
+      &quot;kind&quot;: &quot;push&quot;,
+      &quot;repo&quot;: &quot;my-notes&quot;,
+      &quot;title&quot;: &quot;Pushed updates to my-notes&quot;,
+      &quot;url&quot;: &quot;https://github.com/priyankparan/my-notes&quot;
+    },
+    {
+      &quot;date&quot;: &quot;2026-12-01&quot;,
+      &quot;kind&quot;: &quot;push&quot;,
+      &quot;repo&quot;: &quot;my-notes&quot;,
+      &quot;title&quot;: &quot;Pushed updates to my-notes&quot;,
+      &quot;url&quot;: &quot;https://github.com/priyankparan/my-notes&quot;
+    }
+  ],
+  &quot;data_source&quot;: &quot;hybrid-public-rest&quot;,
+  &quot;focus&quot;: [
+    {
+      &quot;name&quot;: &quot;Analog design&quot;,
+      &quot;tags&quot;: [
+        &quot;op-amps&quot;,
+        &quot;small-signal&quot;
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;RTL / FPGA&quot;,
+      &quot;tags&quot;: [
+        &quot;SystemVerilog&quot;,
+        &quot;RV32I&quot;
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;PCB&quot;,
+      &quot;tags&quot;: [
+        &quot;KiCad&quot;,
+        &quot;ESP32&quot;
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;RF &amp; security&quot;,
+      &quot;tags&quot;: [
+        &quot;packet analysis&quot;,
+        &quot;SDR&quot;
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;Linux&quot;,
+      &quot;tags&quot;: [
+        &quot;Arch&quot;,
+        &quot;Hyprland&quot;,
+        &quot;hardening&quot;
+      ]
+    }
+  ],
+  &quot;identity&quot;: {
+    &quot;avatar_url&quot;: &quot;https://avatars.githubusercontent.com/u/217852313?v=4&quot;,
+    &quot;bio&quot;: &quot;Building from the transistor up: analog front-ends, RTL, PCBs, and the low-level code that runs on them.&quot;,
+    &quot;class&quot;: &quot;ECE Student / Hardware Tinkerer&quot;,
+    &quot;display_name&quot;: &quot;Priyank Paran&quot;,
+    &quot;editor&quot;: &quot;neovim (btw)&quot;,
+    &quot;favorite&quot;: &quot;Ruan Mei&quot;,
+    &quot;languages&quot;: [
+      &quot;en&quot;,
+      &quot;ja&quot;
+    ],
+    &quot;location&quot;: &quot;&quot;,
+    &quot;os&quot;: &quot;Arch Linux x86_64 (Hyprland)&quot;,
+    &quot;pronouns&quot;: &quot;&quot;,
+    &quot;stack&quot;: &quot;C \u00b7 Python \u00b7 SystemVerilog \u00b7 Bash&quot;,
+    &quot;tagline&quot;: &quot;ECE \u00b7 SILICON \u00b7 SECURITY&quot;,
+    &quot;username&quot;: &quot;priyankparan&quot;,
+    &quot;website&quot;: &quot;&quot;
+  },
+  &quot;links&quot;: {
+    &quot;github&quot;: &quot;https://github.com/priyankparan&quot;
+  },
+  &quot;now&quot;: {
+    &quot;busy&quot;: false,
+    &quot;emoji&quot;: &quot;&quot;,
+    &quot;expires_at&quot;: null,
+    &quot;message&quot;: &quot;Compiling...&quot;,
+    &quot;source&quot;: &quot;github_status&quot;
+  },
+  &quot;projects&quot;: [
+    {
+      &quot;badge&quot;: &quot;LINUX&quot;,
+      &quot;forks&quot;: 0,
+      &quot;full_name&quot;: &quot;priyankparan/System-Scripts&quot;,
+      &quot;language&quot;: &quot;Shell&quot;,
+      &quot;name&quot;: &quot;System-Scripts&quot;,
+      &quot;pushed_at&quot;: &quot;2026-11-28T14:20:00Z&quot;,
+      &quot;stars&quot;: 1,
+      &quot;summary&quot;: &quot;Transparent Arch Linux maintenance scripts for Pacman/AUR, Flatpak, Timeshift, and SSD TRIM.&quot;,
+      &quot;topics&quot;: [
+        &quot;arch-linux&quot;,
+        &quot;bash&quot;,
+        &quot;flatpak&quot;,
+        &quot;pacman&quot;,
+        &quot;paru&quot;,
+        &quot;sysadmin&quot;,
+        &quot;timeshift&quot;
+      ],
+      &quot;url&quot;: &quot;https://github.com/priyankparan/System-Scripts&quot;
+    },
+    {
+      &quot;badge&quot;: &quot;PCB&quot;,
+      &quot;forks&quot;: 0,
+      &quot;full_name&quot;: &quot;priyankparan/PocketNet&quot;,
+      &quot;language&quot;: &quot;C&quot;,
+      &quot;name&quot;: &quot;PocketNet&quot;,
+      &quot;pushed_at&quot;: &quot;2026-11-19T09:42:00Z&quot;,
+      &quot;stars&quot;: 0,
+      &quot;summary&quot;: &quot;ESP32 Pocket Net hardware schematics, PCB layout, and embedded firmware.&quot;,
+      &quot;topics&quot;: [
+        &quot;embedded&quot;,
+        &quot;esp32&quot;,
+        &quot;hardware&quot;,
+        &quot;kicad&quot;,
+        &quot;pcb&quot;
+      ],
+      &quot;url&quot;: &quot;https://github.com/priyankparan/PocketNet&quot;
+    },
+    {
+      &quot;badge&quot;: &quot;ENGINE&quot;,
+      &quot;forks&quot;: 0,
+      &quot;full_name&quot;: &quot;priyankparan/priyankparan&quot;,
+      &quot;language&quot;: &quot;Python&quot;,
+      &quot;name&quot;: &quot;priyankparan&quot;,
+      &quot;pushed_at&quot;: &quot;2026-12-05T08:00:00Z&quot;,
+      &quot;stars&quot;: 0,
+      &quot;summary&quot;: &quot;Living Profile Engine \u2014 deterministic profile-as-code generator with retro CRT cards.&quot;,
+      &quot;topics&quot;: [
+        &quot;github-actions&quot;,
+        &quot;profile-readme&quot;,
+        &quot;python&quot;,
+        &quot;svg&quot;
+      ],
+      &quot;url&quot;: &quot;https://github.com/priyankparan/priyankparan&quot;
+    }
+  ],
+  &quot;schema_version&quot;: 1,
+  &quot;skills&quot;: [
+    {
+      &quot;evidence_summary&quot;: &quot;Configured override&quot;,
+      &quot;name&quot;: &quot;ANALOG&quot;,
+      &quot;score&quot;: 86,
+      &quot;source&quot;: &quot;hybrid&quot;
+    },
+    {
+      &quot;evidence_summary&quot;: &quot;Configured override&quot;,
+      &quot;name&quot;: &quot;RTL&quot;,
+      &quot;score&quot;: 80,
+      &quot;source&quot;: &quot;hybrid&quot;
+    },
+    {
+      &quot;evidence_summary&quot;: &quot;Configured override&quot;,
+      &quot;name&quot;: &quot;PCB&quot;,
+      &quot;score&quot;: 90,
+      &quot;source&quot;: &quot;hybrid&quot;
+    },
+    {
+      &quot;evidence_summary&quot;: &quot;Configured override&quot;,
+      &quot;name&quot;: &quot;RF&quot;,
+      &quot;score&quot;: 72,
+      &quot;source&quot;: &quot;hybrid&quot;
+    },
+    {
+      &quot;evidence_summary&quot;: &quot;73% code share, 2 repo topic matches&quot;,
+      &quot;name&quot;: &quot;LINUX&quot;,
+      &quot;score&quot;: 98,
+      &quot;source&quot;: &quot;derived&quot;
+    },
+    {
+      &quot;evidence_summary&quot;: &quot;27% code share&quot;,
+      &quot;name&quot;: &quot;C / PY&quot;,
+      &quot;score&quot;: 88,
+      &quot;source&quot;: &quot;derived&quot;
+    }
+  ],
+  &quot;stats&quot;: {
+    &quot;commits&quot;: 744,
+    &quot;contributions&quot;: 955,
+    &quot;current_streak&quot;: 9,
+    &quot;exp_in_level&quot;: 5,
+    &quot;exp_per_level&quot;: 25,
+    &quot;followers&quot;: 0,
+    &quot;issues&quot;: 14,
+    &quot;languages&quot;: {
+      &quot;C++&quot;: 80,
+      &quot;Python&quot;: 8047,
+      &quot;Shell&quot;: 21673
+    },
+    &quot;level&quot;: 39,
+    &quot;longest_streak&quot;: 9,
+    &quot;own_repos&quot;: 4,
+    &quot;prs&quot;: 26,
+    &quot;repos&quot;: 4,
+    &quot;reviews&quot;: 9,
+    &quot;stars&quot;: 1,
+    &quot;weekday_totals&quot;: [
+      125,
+      120,
+      128,
+      129,
+      160,
+      156,
+      137
+    ]
+  }
+}</pre>
+        </div>
+
+        <div class="surface-panel" role="tabpanel" id="panel-og" aria-labelledby="tab-og" hidden>
+          <img class="og-preview" src="/assets/og.png" alt="1200x630 Open Graph preview card for priyankparan" width="1200" height="630" referrerpolicy="no-referrer">
+          <div class="hero-actions">
+            <a class="btn-primary" href="/assets/og.png" download="priyankparan-og.png">Download OG PNG</a>
+            <a class="btn-secondary" href="/assets/resume.pdf" download="priyankparan-resume.pdf">Download PDF Résumé</a>
+            <a class="btn-secondary" href="/assets/profile.json" download="profile.json">Download profile.json</a>
+          </div>
+        </div>
+
+        <div class="surface-panel" role="tabpanel" id="panel-health" aria-labelledby="tab-health" hidden>
+          <div class="fingerprint-grid">
+            <div class="fp-item">
+              <div class="fp-label">Fast-Lane Fingerprint (identity · status · portrait)</div>
+              <div class="fp-hash">d0d0e79bbb11a0cbc72cdc21841352a75e9050822aed8e852e6d6e1821833f02</div>
+            </div>
+            <div class="fp-item">
+              <div class="fp-label">Slow-Lane Fingerprint (stats · heatmap · activity)</div>
+              <div class="fp-hash">79725346a9c9c4f5a045a6f0ee7a6d439485204f72760e91b4338e01d62981f8</div>
+            </div>
+          </div>
+          <table class="health-table">
+            <thead>
+              <tr>
+                <th>Artifact</th>
+                <th>Size</th>
+                <th>Budget</th>
+                <th>Validation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>profile.svg</td><td>270.9 KB</td><td>360 KB</td><td class="status-pass">PASS</td></tr><tr><td>profile-light.svg</td><td>270.4 KB</td><td>360 KB</td><td class="status-pass">PASS</td></tr><tr><td>stats.svg</td><td>8.1 KB</td><td>48 KB</td><td class="status-pass">PASS</td></tr><tr><td>stats-light.svg</td><td>7.7 KB</td><td>48 KB</td><td class="status-pass">PASS</td></tr><tr><td>languages.svg</td><td>3.5 KB</td><td>48 KB</td><td class="status-pass">PASS</td></tr><tr><td>languages-light.svg</td><td>3.0 KB</td><td>48 KB</td><td class="status-pass">PASS</td></tr><tr><td>heatmap.svg</td><td>29.1 KB</td><td>96 KB</td><td class="status-pass">PASS</td></tr><tr><td>heatmap-light.svg</td><td>28.7 KB</td><td>96 KB</td><td class="status-pass">PASS</td></tr><tr><td>projects.svg</td><td>5.6 KB</td><td>48 KB</td><td class="status-pass">PASS</td></tr><tr><td>projects-light.svg</td><td>5.1 KB</td><td>48 KB</td><td class="status-pass">PASS</td></tr><tr><td>timeline.svg</td><td>5.7 KB</td><td>48 KB</td><td class="status-pass">PASS</td></tr><tr><td>timeline-light.svg</td><td>5.3 KB</td><td>48 KB</td><td class="status-pass">PASS</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Compiled deterministically from profile.yml by profile-os</span>
+      <div class="footer-links">
+        <a href="https://github.com/priyankparan" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="/assets/profile.json">profile.json</a>
+        <a href="/assets/STATUS.json">STATUS.json</a>
+        <a href="/assets/resume.pdf">resume.pdf</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const state = {
+        theme: "retro-crt",
+        variant: "dark",
+        mode: "dot-matrix"
+      };
+
+      const heroImg = document.getElementById("hero-profile-card");
+      const metaLabel = document.getElementById("active-config-meta");
+      const cardImgs = Array.from(document.querySelectorAll("img[data-card]"));
+
+      function cardUrl(name) {
+        const isDefault = state.theme === "retro-crt" && state.mode === "dot-matrix";
+        if (isDefault && window.location.protocol !== "http:" && window.location.protocol !== "https:") {
+          const suffix = state.variant === "light" ? "-light" : "";
+          return "/assets/" + name + suffix + ".svg";
+        }
+        if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" || window.location.hostname.includes("run.app")) {
+          const qs = new URLSearchParams({
+            theme: state.theme,
+            variant: state.variant,
+            mode: state.mode
+          });
+          return "/api/card/" + encodeURIComponent(name) + "?" + qs.toString();
+        }
+        const suffix = state.variant === "light" ? "-light" : "";
+        return "/assets/" + name + suffix + ".svg";
+      }
+
+      function applyState() {
+        document.documentElement.setAttribute("data-variant", state.variant);
+        if (metaLabel) {
+          metaLabel.textContent = state.theme + " · " + state.variant + " · " + state.mode;
+        }
+        if (heroImg) {
+          heroImg.src = cardUrl("profile");
+        }
+        cardImgs.forEach(function (img) {
+          const name = img.getAttribute("data-card");
+          if (name) {
+            img.src = cardUrl(name);
+          }
+        });
+      }
+
+      document.querySelectorAll(".seg-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const key = btn.getAttribute("data-control");
+          const val = btn.getAttribute("data-value");
+          if (!key || !val) return;
+          state[key] = val;
+          document.querySelectorAll('.seg-btn[data-control="' + key + '"]').forEach(function (other) {
+            other.setAttribute("aria-pressed", other === btn ? "true" : "false");
+          });
+          applyState();
+        });
+      });
+
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          tabs.forEach(function (other) {
+            const selected = other === tab;
+            other.setAttribute("aria-selected", selected ? "true" : "false");
+            const panelId = other.getAttribute("aria-controls");
+            const panel = panelId ? document.getElementById(panelId) : null;
+            if (panel) panel.hidden = !selected;
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

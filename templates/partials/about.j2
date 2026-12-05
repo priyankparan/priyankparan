@@ -1,0 +1,15 @@
+## {{ profile.identity.display_name }} (`@{{ profile.identity.username }}`)
+
+> **{{ profile.identity.role_class }}** — {{ profile.about_short }}
+
+{{ profile.about_long }}
+
+- **Now**: `{{ profile.status.display_text }}`
+- **Environment**: {{ profile.identity.os_label }} · Editor: `{{ profile.identity.editor }}`
+- **Stack**: {{ profile.identity.stack }}
+
+### Focus Areas
+
+{% for area in profile.focus %}
+- **{{ area.name }}** — {{ area.tags | join(", ") }}
+{% endfor %}

@@ -1,5 +1,82 @@
 <div align="center">
 
-<img src="./assets/profile.svg" alt="priyankparan retro dot-matrix profile card" width="100%" />
+**English** · [日本語](./README.ja.md) · [Status & Health](./STATUS.md) · [profile.json](./assets/profile.json)
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile.svg">
+  <img src="./assets/profile.svg" alt="Priyank Paran (@priyankparan) retro profile card" width="100%">
+</picture>
 
 </div>
+
+## Priyank Paran (`@priyankparan`)
+
+> **ECE Student / Hardware Tinkerer** — Building from the transistor up: analog front-ends, RTL, PCBs, and the low-level code that runs on them.
+
+I like breaking embedded and RF systems to understand how they work. Arch Linux and Hyprland daily driver, exploring analog design, SystemVerilog cores, custom ESP32 hardware, and clean system tooling.
+
+- **Now**: `Compiling...`
+- **Environment**: Arch Linux x86_64 (Hyprland) · Editor: `neovim (btw)`
+- **Stack**: C · Python · SystemVerilog · Bash
+
+### Focus Areas
+
+- **Analog design** — op-amps, small-signal
+- **RTL / FPGA** — SystemVerilog, RV32I
+- **PCB** — KiCad, ESP32
+- **RF & security** — packet analysis, SDR
+- **Linux** — Arch, Hyprland, hardening
+
+### Featured Projects
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/projects-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/projects.svg">
+  <img src="./assets/projects.svg" alt="priyankparan pinned and featured GitHub repositories" width="100%">
+</picture>
+
+| Repository | Summary | Language | Stars |
+| :--- | :--- | :--- | ---: |
+| [System-Scripts](https://github.com/priyankparan/System-Scripts) `LINUX` | Transparent Arch Linux maintenance scripts for Pacman/AUR, Flatpak, Timeshift, and SSD TRIM. | Shell | 1 |
+| [PocketNet](https://github.com/priyankparan/PocketNet) `PCB` | ESP32 Pocket Net hardware schematics, PCB layout, and embedded firmware. | C | 0 |
+| [priyankparan](https://github.com/priyankparan/priyankparan) `ENGINE` | Living Profile Engine — deterministic profile-as-code generator with retro CRT cards. | Python | 0 |
+
+### Activity, Stats & Heatmap
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats.svg">
+  <img src="./assets/stats.svg" alt="priyankparan 365-day contribution statistics and weekly cadence" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/languages-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/languages.svg">
+  <img src="./assets/languages.svg" alt="priyankparan programming language breakdown" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/heatmap-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/heatmap.svg">
+  <img src="./assets/heatmap.svg" alt="priyankparan 365-day contribution heatmap" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/timeline-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/timeline.svg">
+  <img src="./assets/timeline.svg" alt="priyankparan recent GitHub activity timeline" width="100%">
+</picture>
+
+<details>
+<summary>Accessible text breakdown (screen-reader & search friendly)</summary>
+
+- **365-day Contributions**: 955 (Commits: 744, PRs: 26, Issues: 14)
+- **Streak & Level**: 9d current · 9d best · LV.39
+- **Skills**: ANALOG 86% (hybrid) · RTL 80% (hybrid) · PCB 90% (hybrid) · RF 72% (hybrid) · LINUX 98% (derived) · C / PY 88% (derived)
+
+</details>
+
+---
+
+Built deterministically by **profile-os** from [`profile.yml`](./profile.yml). Health & fingerprint log in [`STATUS.md`](./STATUS.md).

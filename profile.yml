@@ -1,0 +1,131 @@
+# profile.yml — Single source of truth for priyankparan/priyankparan
+# Validated by schema/profile.schema.json
+version: 1
+
+identity:
+  username: priyankparan
+  display_name: Priyank Paran
+  tagline: "ECE · SILICON · SECURITY"
+  class: "ECE Student / Hardware Tinkerer"
+  os: "Arch Linux x86_64 (Hyprland)"
+  editor: "neovim (btw)"
+  stack: "C · Python · SystemVerilog · Bash"
+  location: auto
+  pronouns: ""
+  languages: [en, ja]
+
+about:
+  short: "Building from the transistor up: analog front-ends, RTL, PCBs, and the low-level code that runs on them."
+  long_md: "I like breaking embedded and RF systems to understand how they work. Arch Linux and Hyprland daily driver, exploring analog design, SystemVerilog cores, custom ESP32 hardware, and clean system tooling."
+
+now:
+  source: github_status
+  fallback: "Compiling..."
+  show_expiry: true
+
+focus:
+  - name: Analog design
+    tags: [op-amps, small-signal]
+  - name: RTL / FPGA
+    tags: [SystemVerilog, RV32I]
+  - name: PCB
+    tags: [KiCad, ESP32]
+  - name: RF & security
+    tags: [packet analysis, SDR]
+  - name: Linux
+    tags: [Arch, Hyprland, hardening]
+
+skills:
+  mode: hybrid
+  overrides:
+    ANALOG: 86
+    RTL: 80
+    PCB: 90
+    RF: 72
+  evidence:
+    ANALOG:
+      languages: [SPICE, MATLAB]
+      topics: [analog, spice, electronics, hardware]
+    RTL:
+      languages: [Verilog, SystemVerilog, VHDL]
+      topics: [rtl, fpga, riscv, verilog]
+    PCB:
+      languages: [KiCad, Eagle]
+      topics: [kicad, pcb, hardware, esp32]
+    RF:
+      languages: [C, Python]
+      topics: [rf, sdr, wireless, security]
+    LINUX:
+      languages: [Shell, Bash]
+      topics: [linux, arch-linux, arch, dotfiles, sysadmin, hyprland]
+    "C / PY":
+      languages: [C, "C++", Python]
+      topics: [embedded, firmware, python, cli]
+
+projects:
+  source: pinned
+  max: 6
+  pin_overrides:
+    System-Scripts:
+      blurb: "Transparent Arch Linux maintenance scripts for Pacman/AUR, Flatpak, Timeshift, and SSD TRIM."
+      badge: "LINUX"
+    PocketNet:
+      blurb: "ESP32 Pocket Net hardware schematics, PCB layout, and embedded firmware."
+      badge: "PCB"
+    priyankparan:
+      blurb: "Living Profile Engine — deterministic profile-as-code generator with retro CRT cards."
+      badge: "ENGINE"
+  hide: [my-notes]
+
+links:
+  email: ""
+  website: auto
+  discord: ""
+  linkedin: ""
+
+portrait:
+  source: file
+  file: assets/portrait.png
+  crop: [0, 6, 334, 229]
+  mode: dot-matrix
+  grid:
+    cols: 84
+    rows: 56
+    pitch: 5
+  contrast:
+    low_pct: 8
+    high_pct: 97
+    gamma: 1.3
+  palette: source
+
+theme:
+  name: retro-crt
+  accent: "#5eead4"
+  accent2: "#f9a8d4"
+  scanlines: true
+  motion: auto
+  variants: [dark, light]
+
+favorite: "Ruan Mei"
+
+stats:
+  window_days: 365
+  include_private: false
+  level:
+    exp_per_level: 25
+
+automation:
+  fast_lane_cron: "7,37 * * * *"
+  slow_lane_cron: "17 4 * * *"
+  quiet_hours_utc: []
+  publish:
+    mode: generated_branch
+  failure_issue: true
+
+outputs:
+  readme: true
+  readme_ja: true
+  profile_json: true
+  og_image: true
+  resume_pdf: true
+  pages_site: true

@@ -1,0 +1,71 @@
+name: Issue-Ops (/status, /now, /refresh)
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  handle-command:
+    # Security: strictly restricted to repository owner
+    if: github.actor == github.repository_owner && (startsWith(github.event.issue.title, '/status ') || startsWith(github.event.issue.title, '/now ') || github.event.issue.title == '/refresh')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.lock
+          pip install --no-deps -e .
+
+      - name: Apply status update from issue title
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          GH_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+        run: |
+          python - << 'PY'
+          import os, re
+          from pathlib import Path
+
+          title = os.environ["ISSUE_TITLE"].strip()
+          if title.startswith("/status ") or title.startswith("/now "):
+              msg = title.split(" ", 1)[1].strip().replace('"', "'")[:100]
+              p = Path("profile.yml")
+              text = p.read_text(encoding="utf-8")
+              text = re.sub(r'(fallback:\s*)"[^"]*"', f'\\1"{msg}"', text, count=1)
+              p.write_text(text, encoding="utf-8")
+              print("Updated status fallback to:", msg)
+          PY
+          python -m profile_os build --lane fast
+          python -m profile_os doctor --strict
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile.yml assets README.md README.ja.md STATUS.md site/index.html
+          git diff --cached --quiet || (git commit -m "chore(issue-ops): apply ${{ github.event.issue.title }}" && git push)
+
+      - name: Confirm & close issue
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: "Applied command and rebuilt profile surfaces cleanly."
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: "closed"
+            });

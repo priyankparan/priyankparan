@@ -1,0 +1,17 @@
+name: Update Profile Status (/status)
+description: Update your profile "now" status line directly from GitHub mobile or web.
+title: "/status "
+labels: ["issue-ops"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Set the issue title to `/status <your message>` or `/refresh` and submit.
+        Only issues opened by the repository owner are executed.
+  - type: input
+    id: notes
+    attributes:
+      label: Optional notes
+      placeholder: "Additional context (not shown on profile card)"
+    validations:
+      required: false

@@ -4,10 +4,18 @@
 *.pem
 *.key
 
-# Python cache
+# Python & tooling caches
 __pycache__/
 *.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.cache/
+*.egg-info/
+dist/
+build/
 
-# OS / editor artifacts
+# Browser verification & OS artifacts
+.playwright-cli/
 .DS_Store
 *.swp
