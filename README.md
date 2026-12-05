@@ -1,7 +1,5 @@
 <div align="center">
 
-**English** · [日本語](./README.ja.md) · [Status & Health](./STATUS.md) · [profile.json](./assets/profile.json)
-
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile.svg">
