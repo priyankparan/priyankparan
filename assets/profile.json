@@ -22,6 +22,13 @@
       "date": "2026-12-05",
       "kind": "push",
       "repo": "priyankparan",
+      "title": "chore: harden workflows and update profile syncing",
+      "url": "https://github.com/priyankparan/priyankparan/commit/d29981dbbe76e253a6a129cedbb5690ef00c44f2"
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "push",
+      "repo": "priyankparan",
       "title": "New profile tryout",
       "url": "https://github.com/priyankparan/priyankparan/commit/4effe932f74b37716faf957f7280bebb3fa4b3d3"
     },
@@ -52,16 +59,9 @@
       "repo": "my-notes",
       "title": "fix remaining mermaid labels in ch07 and ch13",
       "url": "https://github.com/priyankparan/my-notes/commit/1ab4ec03f08a10ce9da86e6b7de7cbcbae18eb68"
-    },
-    {
-      "date": "2026-12-03",
-      "kind": "push",
-      "repo": "my-notes",
-      "title": "fix latex inside mermaid diagrams",
-      "url": "https://github.com/priyankparan/my-notes/commit/0b2a3c333503f62ff10d361ef4987aa7ac7df42f"
     }
   ],
-  "data_source": "live-public",
+  "data_source": "live-graphql",
   "focus": [
     {
       "name": "Analog design",
@@ -157,7 +157,7 @@
       "full_name": "priyankparan/priyankparan",
       "language": "Python",
       "name": "priyankparan",
-      "pushed_at": "2026-12-05T09:25:50Z",
+      "pushed_at": "2026-12-05T09:38:10Z",
       "stars": 0,
       "summary": "GitHub profile README for @priyankparan",
       "topics": [],
@@ -228,10 +228,10 @@
     }
   ],
   "stats": {
-    "commits": 122,
-    "contributions": 122,
+    "commits": 92,
+    "contributions": 123,
     "current_streak": 10,
-    "exp_in_level": 22,
+    "exp_in_level": 23,
     "exp_per_level": 25,
     "followers": 0,
     "issues": 0,
@@ -253,7 +253,7 @@
       18,
       44,
       19,
-      13,
+      14,
       12
     ]
   }
