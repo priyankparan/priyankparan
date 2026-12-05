@@ -2,9 +2,9 @@
   "data_source": "live-graphql",
   "fingerprints": {
     "fast": "0efd811e398aa834e0b11b785fd167334e025272d4ff95c6498a8cf8f22fa99d",
-    "slow": "379e85719be8d7a26d20d860b655a3192bd277c46e4e90e017061f8fc2fc90d4"
+    "slow": "b79e73ede9f33af059decbfaa825643027416edd8d69986a04c694f578fd254d"
   },
-  "generated_at": "2026-12-05 09:47 UTC",
+  "generated_at": "2026-12-05 09:48 UTC",
   "lane": "slow",
   "outputs": [
     "README.ja.md",

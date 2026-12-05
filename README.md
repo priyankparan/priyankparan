@@ -70,13 +70,12 @@ I like breaking embedded and RF systems to understand how they work. Arch Linux 
 </picture>
 
 <details>
-<summary>Accessible text breakdown (screen-reader & search friendly)</summary>
+<summary>Accessible text breakdown (screen-reader &amp; search friendly)</summary>
 
-- **365-day Contributions**: 123 (Commits: 92, PRs: 0, Issues: 0)
+- **365-day Contributions**: 124 (Commits: 93, PRs: 0, Issues: 0)
 - **Streak & Level**: 10d current · 10d best · LV.5
 
 </details>
-
 ---
 
-Built deterministically by **profile-os** from [`profile.yml`](./profile.yml). Health & fingerprint log in [`STATUS.md`](./STATUS.md).
+Built deterministically by **profile-os** from [`profile.yml`](./profile.yml). Health &amp; fingerprint log in [`STATUS.md`](./STATUS.md).
