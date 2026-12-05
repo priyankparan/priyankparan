@@ -84,6 +84,8 @@ class GitHubRestClient:
                     if retry_after and retry_after.isdigit() and attempt + 1 < self.max_retries:
                         time.sleep(min(int(retry_after), 10))
                         continue
+                    if cached is not None and "data" in cached:
+                        return cached["data"]
                     raise CollectorError(f"GitHub REST rate-limited ({exc.code}) on {path}") from exc
                 if 500 <= exc.code < 600 and attempt + 1 < self.max_retries:
                     last_err = exc
@@ -140,8 +142,23 @@ class GitHubRestClient:
 
     def fetch_latest_releases(self, repos: list[dict[str, Any]], limit: int = 6) -> list[dict[str, Any]]:
         releases: list[dict[str, Any]] = []
+        rel_cache_key = "__repo_releases_by_pushed_at__"
+        rel_cache: dict[str, dict[str, Any]] = self._cache.get(rel_cache_key, {})
+        dirty = False
+
         for repo in repos[:limit]:
-            rel = self.get(f"/repos/{repo['full_name']}/releases/latest", allow_404=True)
+            full_name = repo["full_name"]
+            pushed_at = repo.get("pushed_at", "")
+            cached = rel_cache.get(full_name)
+            if cached and cached.get("pushed_at") == pushed_at:
+                rel = cached.get("release")
+            else:
+                try:
+                    rel = self.get(f"/repos/{full_name}/releases/latest", allow_404=True)
+                    rel_cache[full_name] = {"pushed_at": pushed_at, "release": rel}
+                    dirty = True
+                except CollectorError:
+                    rel = cached.get("release") if cached else None
             if rel and isinstance(rel, dict) and rel.get("tag_name"):
                 releases.append(
                     {
@@ -152,6 +169,9 @@ class GitHubRestClient:
                         "html_url": rel.get("html_url", ""),
                     }
                 )
+        if dirty:
+            self._cache[rel_cache_key] = rel_cache
+            self._save_cache()
         return releases
 
     def fetch_public_events(self, username: str) -> list[dict[str, Any]]:
@@ -160,3 +180,62 @@ class GitHubRestClient:
             return events if isinstance(events, list) else []
         except CollectorError:
             return []
+
+    def fetch_recent_commits(
+        self,
+        repos: list[dict[str, Any]],
+        *,
+        per_repo: int = 8,
+        skip_bots: bool = True,
+    ) -> list[dict[str, Any]]:
+        """Fetch real commit messages and dates directly from each repository's git history."""
+        commits: list[dict[str, Any]] = []
+        cm_cache_key = "__repo_commits_by_pushed_at__"
+        cm_cache: dict[str, dict[str, Any]] = self._cache.get(cm_cache_key, {})
+        dirty = False
+
+        for repo in sorted(repos, key=lambda r: r.get("pushed_at") or "", reverse=True)[:8]:
+            full_name = repo["full_name"]
+            pushed_at = repo.get("pushed_at", "")
+            cached = cm_cache.get(full_name)
+            if cached and cached.get("pushed_at") == pushed_at:
+                batch = cached.get("commits")
+            else:
+                try:
+                    batch = self.get(f"/repos/{full_name}/commits?per_page={per_repo}", allow_404=True)
+                    cm_cache[full_name] = {"pushed_at": pushed_at, "commits": batch if isinstance(batch, list) else []}
+                    dirty = True
+                except CollectorError:
+                    batch = cached.get("commits") if cached else None
+            if not isinstance(batch, list):
+                continue
+            for item in batch:
+                commit_obj = item.get("commit") or {}
+                author_info = commit_obj.get("author") or {}
+                gh_author = item.get("author") or {}
+                author_name = str(author_info.get("name") or "")
+                author_login = str(gh_author.get("login") or "")
+                message_line = str(commit_obj.get("message") or "").splitlines()[0].strip()
+                if not message_line:
+                    continue
+                if skip_bots and (
+                    "[bot]" in author_name.lower()
+                    or "[bot]" in author_login.lower()
+                    or message_line.lower().startswith("chore(profile-os):")
+                    or message_line.lower() == "update profile svgs"
+                ):
+                    continue
+                commits.append(
+                    {
+                        "repo": repo["name"],
+                        "sha": str(item.get("sha") or "")[:7],
+                        "message": message_line,
+                        "date": str(author_info.get("date") or ""),
+                        "url": str(item.get("html_url") or repo.get("html_url") or ""),
+                    }
+                )
+        if dirty:
+            self._cache[cm_cache_key] = cm_cache
+            self._save_cache()
+        commits.sort(key=lambda c: c.get("date", ""), reverse=True)
+        return commits

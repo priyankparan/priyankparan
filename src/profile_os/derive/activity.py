@@ -15,6 +15,7 @@ def build_activity_timeline(
     releases: list[dict[str, Any]],
     events: list[dict[str, Any]],
     repos: list[Repo],
+    commits: list[dict[str, Any]] | None = None,
     max_items: int = 8,
 ) -> tuple[ActivityItem, ...]:
     items: list[ActivityItem] = []
@@ -37,6 +38,26 @@ def build_activity_timeline(
                 )
             )
 
+    # Authentic repository commit history (exact commit messages from GitHub)
+    for cm in commits or []:
+        repo_name = str(cm.get("repo", ""))
+        msg = str(cm.get("message", "")).strip()
+        date = _short_date(str(cm.get("date", "")))
+        if not msg:
+            continue
+        key = ("push", repo_name, msg)
+        if key not in seen:
+            seen.add(key)
+            items.append(
+                ActivityItem(
+                    kind="push",
+                    title=msg[:78],
+                    repo=repo_name,
+                    date=date,
+                    url=str(cm.get("url", "")),
+                )
+            )
+
     for ev in events:
         etype = ev.get("type", "")
         repo_full = (ev.get("repo") or {}).get("name", "")
@@ -55,34 +76,22 @@ def build_activity_timeline(
             kind = "repo"
             url = f"https://github.com/{repo_full}"
         elif etype == "PushEvent":
-            commits = payload.get("commits") or []
-            msg = commits[0].get("message", "").splitlines()[0] if commits else f"Pushed updates to {repo_short}"
-            title = msg[:76]
+            ev_commits = payload.get("commits") or []
+            if not ev_commits:
+                continue
+            msg = ev_commits[0].get("message", "").splitlines()[0].strip()
+            if not msg or msg.lower().startswith("chore(profile-os):") or msg.lower() == "update profile svgs":
+                continue
+            title = msg[:78]
             kind = "push"
             url = f"https://github.com/{repo_full}"
         else:
             continue
 
-        key = (kind, repo_short, date)
+        key = (kind, repo_short, title)
         if key not in seen:
             seen.add(key)
             items.append(ActivityItem(kind=kind, title=title, repo=repo_short, date=date, url=url))
-
-    if len(items) < 4:
-        for repo in sorted(repos, key=lambda r: r.pushed_at, reverse=True):
-            date = _short_date(repo.pushed_at)
-            key = ("push", repo.name, date)
-            if key not in seen:
-                seen.add(key)
-                items.append(
-                    ActivityItem(
-                        kind="push",
-                        title=f"Updated {repo.name} ({repo.primary_language or 'code'})",
-                        repo=repo.name,
-                        date=date,
-                        url=repo.url,
-                    )
-                )
 
     items.sort(key=lambda a: (a.date, a.repo, a.title), reverse=True)
     return tuple(items[:max_items])

@@ -5,7 +5,7 @@
   "description": "Living Profile Engine (profile-os) for priyankparan/priyankparan",
   "scripts": {
     "dev": "node site/preview-server.mjs",
-    "build": "PYTHONPATH=src python3 -m profile_os build --allow-sample && PYTHONPATH=src python3 -m unittest discover -s tests -v",
+    "build": "PYTHONPATH=src python3 -m profile_os build && PYTHONPATH=src python3 -m unittest discover -s tests -v",
     "lint": "PYTHONPATH=src python3 -m profile_os doctor --strict",
     "start": "node site/preview-server.mjs"
   }

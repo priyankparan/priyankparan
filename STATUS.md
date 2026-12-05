@@ -1,10 +1,10 @@
 # Living Profile Engine — Status & Health
 
 - **State**: `HEALTHY`
-- **Last build**: `2026-12-05 09:14 UTC`
-- **Active lane**: `slow` · **Theme**: `retro-crt` · **Data source**: `live`
-- **Fast fingerprint**: `8cc7527e67fa3179`
-- **Slow fingerprint**: `b5991f04d60507a3`
+- **Last build**: `2026-12-05 09:20 UTC`
+- **Active lane**: `slow` · **Theme**: `retro-crt` · **Data source**: `live-public`
+- **Fast fingerprint**: `8af46852fcb8ea93`
+- **Slow fingerprint**: `7bf6ba86b6d0c315`
 
 ## SVG Validation & Size Budgets
 
@@ -16,11 +16,11 @@
 | `stats-light.svg` | 7.7 KB | 48 KB | PASS |
 | `languages.svg` | 3.5 KB | 48 KB | PASS |
 | `languages-light.svg` | 3.0 KB | 48 KB | PASS |
-| `heatmap.svg` | 29.2 KB | 96 KB | PASS |
-| `heatmap-light.svg` | 28.7 KB | 96 KB | PASS |
-| `projects.svg` | 5.6 KB | 48 KB | PASS |
-| `projects-light.svg` | 5.1 KB | 48 KB | PASS |
-| `timeline.svg` | 5.7 KB | 48 KB | PASS |
+| `heatmap.svg` | 29.7 KB | 96 KB | PASS |
+| `heatmap-light.svg` | 29.2 KB | 96 KB | PASS |
+| `projects.svg` | 6.6 KB | 48 KB | PASS |
+| `projects-light.svg` | 6.1 KB | 48 KB | PASS |
+| `timeline.svg` | 5.8 KB | 48 KB | PASS |
 | `timeline-light.svg` | 5.3 KB | 48 KB | PASS |
 
 ## Generated Surfaces

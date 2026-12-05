@@ -5,49 +5,63 @@
   },
   "activity": [
     {
-      "date": "2026-12-03",
+      "date": "2026-12-05",
       "kind": "push",
       "repo": "priyankparan",
-      "title": "Pushed updates to priyankparan",
-      "url": "https://github.com/priyankparan/priyankparan"
+      "title": "update profile readme to retro card",
+      "url": "https://github.com/priyankparan/priyankparan/commit/941893e3e8f5eb74dfbf2d84897b715b2ad72209"
     },
     {
-      "date": "2026-12-03",
-      "kind": "push",
-      "repo": "my-notes",
-      "title": "Pushed updates to my-notes",
-      "url": "https://github.com/priyankparan/my-notes"
-    },
-    {
-      "date": "2026-12-03",
-      "kind": "push",
-      "repo": "PocketNet",
-      "title": "Pushed updates to PocketNet",
-      "url": "https://github.com/priyankparan/PocketNet"
-    },
-    {
-      "date": "2026-12-02",
+      "date": "2026-12-05",
       "kind": "push",
       "repo": "priyankparan",
-      "title": "Pushed updates to priyankparan",
-      "url": "https://github.com/priyankparan/priyankparan"
+      "title": "New profile tryout",
+      "url": "https://github.com/priyankparan/priyankparan/commit/4effe932f74b37716faf957f7280bebb3fa4b3d3"
     },
     {
-      "date": "2026-12-02",
+      "date": "2026-12-04",
       "kind": "push",
-      "repo": "my-notes",
-      "title": "Pushed updates to my-notes",
-      "url": "https://github.com/priyankparan/my-notes"
+      "repo": "priyankparan",
+      "title": "use arch logo in neofetch and remove arbitrary skill percentages",
+      "url": "https://github.com/priyankparan/priyankparan/commit/68e9aa45622119a772633e9734509e6faf5e4e70"
     },
     {
-      "date": "2026-12-01",
+      "date": "2026-12-04",
       "kind": "push",
       "repo": "my-notes",
-      "title": "Pushed updates to my-notes",
-      "url": "https://github.com/priyankparan/my-notes"
+      "title": "add signals figures and electromagnetics notes",
+      "url": "https://github.com/priyankparan/my-notes/commit/5a60ef46eca954f9d89a365a6a428f281266cb41"
+    },
+    {
+      "date": "2026-12-04",
+      "kind": "push",
+      "repo": "my-notes",
+      "title": "add electromagnetics figures and mark complete",
+      "url": "https://github.com/priyankparan/my-notes/commit/66bb50125be752f3dee1f31ef0bb986aada785c7"
+    },
+    {
+      "date": "2026-12-03",
+      "kind": "push",
+      "repo": "my-notes",
+      "title": "mark network theory figures complete",
+      "url": "https://github.com/priyankparan/my-notes/commit/7e413a7278f506ebb60c8c38827a18fc71f55666"
+    },
+    {
+      "date": "2026-12-03",
+      "kind": "push",
+      "repo": "my-notes",
+      "title": "fix remaining mermaid labels in ch07 and ch13",
+      "url": "https://github.com/priyankparan/my-notes/commit/1ab4ec03f08a10ce9da86e6b7de7cbcbae18eb68"
+    },
+    {
+      "date": "2026-12-03",
+      "kind": "push",
+      "repo": "my-notes",
+      "title": "fix latex inside mermaid diagrams",
+      "url": "https://github.com/priyankparan/my-notes/commit/0b2a3c333503f62ff10d361ef4987aa7ac7df42f"
     }
   ],
-  "data_source": "live",
+  "data_source": "live-public",
   "focus": [
     {
       "name": "Analog design",
@@ -124,7 +138,7 @@
       "name": "System-Scripts",
       "pushed_at": "2026-11-27T18:14:58Z",
       "stars": 1,
-      "summary": "Transparent Arch Linux maintenance scripts for Pacman/AUR, Flatpak, Timeshift, and SSD TRIM.",
+      "summary": "Transparent Arch Linux maintenance scripts for Pacman/AUR, Flatpak, Timeshift snapshots, and SSD TRIM",
       "topics": [
         "arch-linux",
         "bash",
@@ -138,28 +152,40 @@
       "url": "https://github.com/priyankparan/System-Scripts"
     },
     {
-      "badge": "PCB",
+      "badge": "PROFILE",
+      "forks": 0,
+      "full_name": "priyankparan/priyankparan",
+      "language": "Python",
+      "name": "priyankparan",
+      "pushed_at": "2026-12-05T09:15:00Z",
+      "stars": 0,
+      "summary": "GitHub profile README for @priyankparan",
+      "topics": [],
+      "url": "https://github.com/priyankparan/priyankparan"
+    },
+    {
+      "badge": "NOTES",
+      "forks": 0,
+      "full_name": "priyankparan/my-notes",
+      "language": "",
+      "name": "my-notes",
+      "pushed_at": "2026-12-04T10:00:48Z",
+      "stars": 0,
+      "summary": "Repository on GitHub",
+      "topics": [],
+      "url": "https://github.com/priyankparan/my-notes"
+    },
+    {
+      "badge": "HARDWARE",
       "forks": 0,
       "full_name": "priyankparan/PocketNet",
       "language": "Shell",
       "name": "PocketNet",
       "pushed_at": "2026-12-03T08:51:01Z",
       "stars": 0,
-      "summary": "ESP32 Pocket Net hardware schematics, PCB layout, and embedded firmware.",
+      "summary": "ESP32 Pocket Net hardware schematics and firmware",
       "topics": [],
       "url": "https://github.com/priyankparan/PocketNet"
-    },
-    {
-      "badge": "ENGINE",
-      "forks": 0,
-      "full_name": "priyankparan/priyankparan",
-      "language": "Python",
-      "name": "priyankparan",
-      "pushed_at": "2026-12-05T09:14:14Z",
-      "stars": 0,
-      "summary": "Living Profile Engine \u2014 deterministic profile-as-code generator with retro CRT cards.",
-      "topics": [],
-      "url": "https://github.com/priyankparan/priyankparan"
     }
   ],
   "schema_version": 1,
@@ -202,7 +228,7 @@
     }
   ],
   "stats": {
-    "commits": 90,
+    "commits": 121,
     "contributions": 121,
     "current_streak": 10,
     "exp_in_level": 21,

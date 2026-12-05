@@ -42,8 +42,9 @@ def render_heatmap_card(profile: Profile, theme: Theme, *, variant: str = "dark"
     for row_idx, lbl in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
         s.append(svg_text(28, y_start + row_idx * step + 10, lbl, fill=pal.muted, font=font, size=10))
 
-    # Month labels along top
+    # Month labels along top (prevent overlap on partial leading weeks)
     last_month = ""
+    last_label_w = -99
     s.append('<g shape-rendering="crispEdges">')
     for w_idx, week in enumerate(weeks):
         if week:
@@ -51,8 +52,12 @@ def render_heatmap_card(profile: Profile, theme: Theme, *, variant: str = "dark"
             if m_str != last_month and m_str.isdigit():
                 last_month = m_str
                 m_idx = int(m_str) - 1
-                if 0 <= m_idx < 12 and w_idx < 51:
+                next_changes_immediately = (
+                    w_idx == 0 and len(weeks) > 1 and bool(weeks[1]) and weeks[1][0].date[5:7] != m_str
+                )
+                if 0 <= m_idx < 12 and w_idx < 51 and not next_changes_immediately and (w_idx - last_label_w) >= 3:
                     s.append(svg_text(x_start + w_idx * step, y_start - 8, MONTHS[m_idx], fill=pal.muted, font=font, size=10))
+                    last_label_w = w_idx
         for day in week:
             row = day.weekday % 7
             if day.count <= 0:

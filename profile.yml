@@ -67,15 +67,14 @@ projects:
   max: 6
   pin_overrides:
     System-Scripts:
-      blurb: "Transparent Arch Linux maintenance scripts for Pacman/AUR, Flatpak, Timeshift, and SSD TRIM."
       badge: "LINUX"
     PocketNet:
-      blurb: "ESP32 Pocket Net hardware schematics, PCB layout, and embedded firmware."
-      badge: "PCB"
+      badge: "HARDWARE"
     priyankparan:
-      blurb: "Living Profile Engine — deterministic profile-as-code generator with retro CRT cards."
-      badge: "ENGINE"
-  hide: [my-notes]
+      badge: "PROFILE"
+    my-notes:
+      badge: "NOTES"
+  hide: []
 
 links:
   email: ""

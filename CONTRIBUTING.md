@@ -8,10 +8,10 @@ Edit `profile.yml` — it is the single source of truth for identity, focus area
 # Validate profile.yml, themes, and generated SVGs
 PYTHONPATH=src python3 -m profile_os doctor --strict
 
-# Build all surfaces locally using offline deterministic sample data
-PYTHONPATH=src python3 -m profile_os build --sample
+# Build all surfaces locally from live public GitHub data
+PYTHONPATH=src python3 -m profile_os build
 
-# Build using live GitHub data (set GH_TOKEN for GraphQL status, pinned repos, and heatmap)
+# Build with a token for GraphQL API access (optional, higher rate limits & private stats if enabled)
 GH_TOKEN=... PYTHONPATH=src python3 -m profile_os build
 
 # Run unit & snapshot tests
@@ -25,4 +25,4 @@ npm run dev
 
 1. Add a YAML palette file under `themes/<name>.yml` with both `dark` and `light` token maps (`bg`, `panel`, `border`, `track`, `accent`, `accent2`, `accent3`, `text`, `muted`, `heat`).
 2. Register the theme name in `schema/profile.schema.json`.
-3. Run `PYTHONPATH=src python3 -m profile_os build --sample --theme <name>` and `doctor --strict`.
+3. Run `PYTHONPATH=src python3 -m profile_os build --theme <name>` and `doctor --strict`.

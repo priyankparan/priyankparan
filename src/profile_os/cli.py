@@ -10,9 +10,9 @@ from pathlib import Path
 from typing import Any
 
 from .collectors.github_graphql import fetch_graphql_profile
+from .collectors.github_public import fetch_public_github_supplement
 from .collectors.github_rest import CollectorError, GitHubRestClient
 from .collectors.plugins import collect_lastfm, collect_wakatime
-from .collectors.sample import build_sample_raw_data
 from .config import ConfigError, find_repo_root, list_themes, load_config, load_theme
 from .fingerprint import compute_fast_fingerprint, compute_slow_fingerprint, sha256_file
 from .model import Profile, Theme
@@ -37,56 +37,45 @@ def collect_raw_data(
     cfg: dict[str, Any],
     *,
     root: Path,
-    use_sample: bool = False,
-    allow_sample: bool = False,
     lane: str = "slow",
 ) -> dict[str, Any]:
+    """Collect 100% authentic live GitHub data (fail-closed; never fabricates values)."""
     username = cfg["identity"]["username"]
-    if use_sample:
-        return build_sample_raw_data(username)
-
     token = os.environ.get("GH_TOKEN", "").strip() or os.environ.get("GITHUB_TOKEN", "").strip()
     cache_dir = root / ".cache" / "profile_os"
     rest = GitHubRestClient(token=token, cache_dir=cache_dir)
 
-    try:
-        user = rest.fetch_user(username)
-        repos = rest.fetch_repos(username)
-        languages, lang_by_repo = rest.fetch_languages(repos)
-        releases = rest.fetch_latest_releases(repos, limit=6) if lane == "slow" else []
-        events = rest.fetch_public_events(username) if lane == "slow" else []
+    user = rest.fetch_user(username)
+    repos = rest.fetch_repos(username)
+    languages, lang_by_repo = rest.fetch_languages(repos)
+    releases = rest.fetch_latest_releases(repos, limit=6) if lane == "slow" else []
+    events = rest.fetch_public_events(username) if lane == "slow" else []
+    commits = rest.fetch_recent_commits(repos, per_repo=8, skip_bots=True) if lane == "slow" else []
 
-        try:
-            gql = fetch_graphql_profile(username, token, window_days=int(cfg["stats"]["window_days"]))
-            data_source = "live"
-        except CollectorError:
-            if not allow_sample:
-                raise
-            # Hybrid live REST + deterministic calendar fallback when unauthenticated
-            sample = build_sample_raw_data(username)
-            gql = sample["graphql"]
-            data_source = "hybrid-public-rest"
+    if token:
+        gql = fetch_graphql_profile(username, token, window_days=int(cfg["stats"]["window_days"]))
+        data_source = "live-graphql"
+    else:
+        gql = fetch_public_github_supplement(username, rest, repos)
+        data_source = "live-public"
 
-        plugins: dict[str, Any] = {}
-        if lane == "slow":
-            plugins["wakatime"] = collect_wakatime()
-            plugins["lastfm"] = collect_lastfm()
+    plugins: dict[str, Any] = {}
+    if lane == "slow":
+        plugins["wakatime"] = collect_wakatime()
+        plugins["lastfm"] = collect_lastfm()
 
-        return {
-            "data_source": data_source,
-            "user": user,
-            "repos": repos,
-            "languages": languages,
-            "languages_by_repo": lang_by_repo,
-            "graphql": gql,
-            "releases": releases,
-            "events": events,
-            "plugins": plugins,
-        }
-    except CollectorError:
-        if allow_sample:
-            return build_sample_raw_data(username)
-        raise
+    return {
+        "data_source": data_source,
+        "user": user,
+        "repos": repos,
+        "languages": languages,
+        "languages_by_repo": lang_by_repo,
+        "graphql": gql,
+        "releases": releases,
+        "events": events,
+        "commits": commits,
+        "plugins": plugins,
+    }
 
 
 def _rel_label(path: Path, root: Path) -> str:
@@ -207,7 +196,7 @@ def cmd_detect(args: argparse.Namespace) -> int:
     root = find_repo_root()
     cfg = load_config(root)
     theme = load_theme(root, args.theme or cfg["theme"]["name"], cfg.get("theme"))
-    raw = collect_raw_data(cfg, root=root, use_sample=args.sample, allow_sample=args.allow_sample, lane=args.lane)
+    raw = collect_raw_data(cfg, root=root, lane=args.lane)
     profile = normalize_profile(cfg, raw)
     portrait_hash = sha256_file((root / cfg["portrait"].get("file", "assets/portrait.png")).resolve())
 
@@ -240,7 +229,7 @@ def cmd_build(args: argparse.Namespace) -> int:
     root = find_repo_root()
     cfg = load_config(root)
     theme = load_theme(root, args.theme or cfg["theme"]["name"], cfg.get("theme"))
-    raw = collect_raw_data(cfg, root=root, use_sample=args.sample, allow_sample=args.allow_sample, lane=args.lane)
+    raw = collect_raw_data(cfg, root=root, lane=args.lane)
     cache_dir = root / ".cache" / "profile_os"
     cache_dir.mkdir(parents=True, exist_ok=True)
     (cache_dir / "last_raw.json").write_text(json.dumps(raw, sort_keys=True), encoding="utf-8")
@@ -328,8 +317,6 @@ def build_parser() -> argparse.ArgumentParser:
     p_det = sub.add_parser("detect", help="Compute fast/slow lane fingerprint and check for changes")
     p_det.add_argument("--lane", choices=["fast", "slow"], default="fast")
     p_det.add_argument("--theme", default=None)
-    p_det.add_argument("--sample", action="store_true")
-    p_det.add_argument("--allow-sample", action="store_true")
     p_det.add_argument("--github-output", action="store_true")
     p_det.set_defaults(func=cmd_detect)
 
@@ -338,8 +325,6 @@ def build_parser() -> argparse.ArgumentParser:
     p_bld.add_argument("--theme", default=None)
     p_bld.add_argument("--portrait-mode", choices=["dot-matrix", "ascii", "pixel", "duotone"], default=None)
     p_bld.add_argument("--out", default="assets")
-    p_bld.add_argument("--sample", action="store_true")
-    p_bld.add_argument("--allow-sample", action="store_true")
     p_bld.set_defaults(func=cmd_build)
 
     p_pub = sub.add_parser("publish", help="Publish generated outputs to orphan generated branch")

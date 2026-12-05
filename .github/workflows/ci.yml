@@ -31,7 +31,6 @@ jobs:
         run: |
           PYTHONPATH=src python -m unittest discover -s tests -v
 
-      - name: Dry-run sample build and doctor check
+      - name: Validate config, themes, and SVG invariants
         run: |
-          PYTHONPATH=src python -m profile_os build --sample
           PYTHONPATH=src python -m profile_os doctor --strict

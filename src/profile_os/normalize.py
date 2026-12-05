@@ -169,7 +169,7 @@ def normalize_profile(cfg: dict[str, Any], raw: dict[str, Any]) -> Profile:
             )
             seen_names.add(name)
 
-    for repo in sorted(all_repos, key=lambda r: (-r.stars, r.pushed_at), reverse=False):
+    for repo in sorted(all_repos, key=lambda r: (r.stars, r.pushed_at), reverse=True):
         if len(featured) >= int(proj_cfg.get("max", 6)):
             break
         if repo.name in hidden or repo.name in seen_names:
@@ -201,7 +201,12 @@ def normalize_profile(cfg: dict[str, Any], raw: dict[str, Any]) -> Profile:
     )
 
     skills = derive_skills(cfg["skills"], languages, all_repos or featured, total_contribs)
-    activity = build_activity_timeline(raw.get("releases") or [], raw.get("events") or [], all_repos or featured)
+    activity = build_activity_timeline(
+        raw.get("releases") or [],
+        raw.get("events") or [],
+        all_repos or featured,
+        commits=raw.get("commits") or [],
+    )
     focus = tuple(FocusArea(name=f["name"], tags=tuple(f["tags"])) for f in cfg["focus"])
 
     return Profile(

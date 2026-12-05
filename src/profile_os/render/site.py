@@ -30,6 +30,8 @@ def render_portfolio_site(
     st = profile.stats
     default_theme = theme.name
     default_mode = (cfg.get("portrait") or {}).get("mode", "dot-matrix")
+    projects_h = 196 if len(profile.projects[:6]) <= 3 else 326
+    timeline_h = max(160, 82 + min(len(profile.activity), 5) * 28)
 
     readme_en = (root / "README.md").read_text(encoding="utf-8") if (root / "README.md").exists() else ""
     readme_ja = (root / "README.ja.md").read_text(encoding="utf-8") if (root / "README.ja.md").exists() else ""
@@ -258,7 +260,7 @@ def render_portfolio_site(
               <span class="card-caption-meta">projects.svg</span>
             </figcaption>
             <div class="svg-surface">
-              <img data-card="projects" src="/assets/projects.svg" alt="Featured projects card" width="900" height="196" referrerpolicy="no-referrer">
+              <img data-card="projects" src="/assets/projects.svg" alt="Featured projects card" width="900" height="{projects_h}" referrerpolicy="no-referrer">
             </div>
           </figure>
 
@@ -268,7 +270,7 @@ def render_portfolio_site(
               <span class="card-caption-meta">timeline.svg</span>
             </figcaption>
             <div class="svg-surface">
-              <img data-card="timeline" src="/assets/timeline.svg" alt="Recent activity timeline card" width="900" height="222" referrerpolicy="no-referrer">
+              <img data-card="timeline" src="/assets/timeline.svg" alt="Recent activity timeline card" width="900" height="{timeline_h}" referrerpolicy="no-referrer">
             </div>
           </figure>
         </div>
@@ -281,7 +283,7 @@ def render_portfolio_site(
           <div>
             <h2 class="section-title">Hardware, Silicon &amp; Linux Work</h2>
             <p class="section-desc">
-              Repositories automatically synchronized from GitHub pinned items with profile.yml metadata overrides.
+              Public repositories synchronized directly from GitHub with exact repository descriptions and language metadata.
             </p>
           </div>
         </div>

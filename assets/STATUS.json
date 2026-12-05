@@ -1,10 +1,10 @@
 {
-  "data_source": "live",
+  "data_source": "live-public",
   "fingerprints": {
-    "fast": "8cc7527e67fa3179de641cc517077595bb854248919028e685a5d3723383eaf2",
-    "slow": "b5991f04d60507a3754fe9b07e69fa10c34bf303a038ce9f87a6ea3cde6d95ca"
+    "fast": "8af46852fcb8ea930ebd1b7abec3e55ee26dd507fb9a111f18b4556f510de684",
+    "slow": "7bf6ba86b6d0c315a2bf60db53e5d53c5042c17ff91763b9df9628425a1ebe19"
   },
-  "generated_at": "2026-12-05 09:14 UTC",
+  "generated_at": "2026-12-05 09:20 UTC",
   "lane": "slow",
   "outputs": [
     "README.ja.md",
@@ -75,35 +75,35 @@
       "errors": [],
       "file": "heatmap.svg",
       "ok": true,
-      "size_kb": 29.2
+      "size_kb": 29.7
     },
     {
       "budget_kb": 96.0,
       "errors": [],
       "file": "heatmap-light.svg",
       "ok": true,
-      "size_kb": 28.7
+      "size_kb": 29.2
     },
     {
       "budget_kb": 48.0,
       "errors": [],
       "file": "projects.svg",
       "ok": true,
-      "size_kb": 5.6
+      "size_kb": 6.6
     },
     {
       "budget_kb": 48.0,
       "errors": [],
       "file": "projects-light.svg",
       "ok": true,
-      "size_kb": 5.1
+      "size_kb": 6.1
     },
     {
       "budget_kb": 48.0,
       "errors": [],
       "file": "timeline.svg",
       "ok": true,
-      "size_kb": 5.7
+      "size_kb": 5.8
     },
     {
       "budget_kb": 48.0,

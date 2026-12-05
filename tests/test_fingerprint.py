@@ -6,10 +6,10 @@ import copy
 import unittest
 from pathlib import Path
 
-from profile_os.collectors.sample import build_sample_raw_data
 from profile_os.config import find_repo_root, load_config, load_theme
 from profile_os.fingerprint import compute_fast_fingerprint, compute_slow_fingerprint
 from profile_os.normalize import normalize_profile
+from tests.fixtures import build_test_raw_data
 
 
 class TestFingerprinting(unittest.TestCase):
@@ -17,7 +17,7 @@ class TestFingerprinting(unittest.TestCase):
         self.root = find_repo_root(Path(__file__).resolve().parent)
         self.cfg = load_config(self.root)
         self.theme = load_theme(self.root, self.cfg["theme"]["name"], self.cfg["theme"])
-        self.raw = build_sample_raw_data("priyankparan")
+        self.raw = build_test_raw_data("priyankparan")
 
     def test_fingerprints_are_deterministic(self) -> None:
         p1 = normalize_profile(self.cfg, self.raw)

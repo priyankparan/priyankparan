@@ -7,7 +7,6 @@ import unittest
 from pathlib import Path
 
 from profile_os.cli import build_all
-from profile_os.collectors.sample import build_sample_raw_data
 from profile_os.config import find_repo_root, load_config, load_theme
 from profile_os.normalize import normalize_profile
 from profile_os.render.cards import (
@@ -19,6 +18,7 @@ from profile_os.render.cards import (
     render_timeline_card,
 )
 from profile_os.validate import validate_svg_content
+from tests.fixtures import build_test_raw_data
 
 
 class TestRenderSnapshots(unittest.TestCase):
@@ -26,7 +26,7 @@ class TestRenderSnapshots(unittest.TestCase):
         self.root = find_repo_root(Path(__file__).resolve().parent)
         self.cfg = load_config(self.root)
         self.theme = load_theme(self.root, self.cfg["theme"]["name"], self.cfg["theme"])
-        self.profile = normalize_profile(self.cfg, build_sample_raw_data("priyankparan"))
+        self.profile = normalize_profile(self.cfg, build_test_raw_data("priyankparan"))
 
     def test_all_six_cards_pass_validation_in_dark_and_light(self) -> None:
         builders = {
