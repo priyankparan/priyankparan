@@ -1,5 +1,7 @@
 <div align="center">
 
+**English** · [日本語](./README.ja.md) · [Status & Health](./STATUS.md) · [profile.json](./assets/profile.json)
+
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile.svg">
@@ -70,8 +72,8 @@ I like breaking embedded and RF systems to understand how they work. Arch Linux 
 <details>
 <summary>Accessible text breakdown (screen-reader &amp; search friendly)</summary>
 
-- **365-day Contributions**: 124 (Commits: 93, PRs: 0, Issues: 0)
-- **Streak & Level**: 10d current · 10d best · LV.5
+- **365-day Contributions**: 127 (Commits: 96, PRs: 0, Issues: 0)
+- **Streak & Level**: 10d current · 10d best · LV.6
 
 </details>
 ---

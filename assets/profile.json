@@ -29,8 +29,22 @@
       "date": "2026-12-05",
       "kind": "push",
       "repo": "priyankparan",
-      "title": "New profile tryout",
-      "url": "https://github.com/priyankparan/priyankparan/commit/4effe932f74b37716faf957f7280bebb3fa4b3d3"
+      "title": "Remove language and status links from README",
+      "url": "https://github.com/priyankparan/priyankparan/commit/929e6016ac1c8d0b511089fc7e427868f4a3a116"
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "push",
+      "repo": "my-notes",
+      "title": "refactor: clean up LaTeX markup and documentation",
+      "url": "https://github.com/priyankparan/my-notes/commit/1de31bc2fe0b806da1b0accac3e692a1ffab8966"
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "push",
+      "repo": "my-notes",
+      "title": "feat(control-systems): add full notes and documentation",
+      "url": "https://github.com/priyankparan/my-notes/commit/1136531ef5089df949761c7cc319ddc877b7a015"
     },
     {
       "date": "2026-12-04",
@@ -45,20 +59,6 @@
       "repo": "my-notes",
       "title": "add electromagnetics figures and mark complete",
       "url": "https://github.com/priyankparan/my-notes/commit/66bb50125be752f3dee1f31ef0bb986aada785c7"
-    },
-    {
-      "date": "2026-12-03",
-      "kind": "push",
-      "repo": "my-notes",
-      "title": "mark network theory figures complete",
-      "url": "https://github.com/priyankparan/my-notes/commit/7e413a7278f506ebb60c8c38827a18fc71f55666"
-    },
-    {
-      "date": "2026-12-03",
-      "kind": "push",
-      "repo": "my-notes",
-      "title": "fix remaining mermaid labels in ch07 and ch13",
-      "url": "https://github.com/priyankparan/my-notes/commit/1ab4ec03f08a10ce9da86e6b7de7cbcbae18eb68"
     }
   ],
   "data_source": "live-graphql",
@@ -157,7 +157,7 @@
       "full_name": "priyankparan/priyankparan",
       "language": "Python",
       "name": "priyankparan",
-      "pushed_at": "2026-12-05T09:48:08Z",
+      "pushed_at": "2026-12-05T11:48:58Z",
       "stars": 0,
       "summary": "GitHub profile README for @priyankparan",
       "topics": [],
@@ -169,7 +169,7 @@
       "full_name": "priyankparan/my-notes",
       "language": "",
       "name": "my-notes",
-      "pushed_at": "2026-12-04T10:00:48Z",
+      "pushed_at": "2026-12-05T11:33:22Z",
       "stars": 0,
       "summary": "Repository on GitHub",
       "topics": [],
@@ -215,32 +215,35 @@
       "source": "hybrid"
     },
     {
-      "evidence_summary": "73% code share, 2 repo topic matches",
+      "evidence_summary": "8% code share, 2 repo topic matches",
       "name": "LINUX",
-      "score": 98,
+      "score": 90,
       "source": "derived"
     },
     {
-      "evidence_summary": "27% code share",
+      "evidence_summary": "79% code share",
       "name": "C / PY",
-      "score": 84,
+      "score": 98,
       "source": "derived"
     }
   ],
   "stats": {
-    "commits": 93,
-    "contributions": 124,
+    "commits": 96,
+    "contributions": 127,
     "current_streak": 10,
-    "exp_in_level": 24,
+    "exp_in_level": 2,
     "exp_per_level": 25,
     "followers": 0,
     "issues": 0,
     "languages": {
       "C++": 80,
-      "Python": 8047,
+      "CSS": 13647,
+      "JavaScript": 16322,
+      "Jinja": 1529,
+      "Python": 203535,
       "Shell": 21673
     },
-    "level": 5,
+    "level": 6,
     "longest_streak": 10,
     "own_repos": 4,
     "prs": 0,
@@ -253,7 +256,7 @@
       18,
       44,
       19,
-      15,
+      18,
       12
     ]
   }

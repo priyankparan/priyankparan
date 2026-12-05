@@ -2,9 +2,9 @@
   "data_source": "live-graphql",
   "fingerprints": {
     "fast": "0efd811e398aa834e0b11b785fd167334e025272d4ff95c6498a8cf8f22fa99d",
-    "slow": "b79e73ede9f33af059decbfaa825643027416edd8d69986a04c694f578fd254d"
+    "slow": "113abb28551042abe51dc7113412aee11525e6450a399f8e7093d39eb330bd3d"
   },
-  "generated_at": "2026-12-05 09:48 UTC",
+  "generated_at": "2026-12-05 20:36 UTC",
   "lane": "slow",
   "outputs": [
     "README.ja.md",
@@ -61,14 +61,14 @@
       "errors": [],
       "file": "languages.svg",
       "ok": true,
-      "size_kb": 3.5
+      "size_kb": 4.8
     },
     {
       "budget_kb": 48.0,
       "errors": [],
       "file": "languages-light.svg",
       "ok": true,
-      "size_kb": 3.0
+      "size_kb": 4.4
     },
     {
       "budget_kb": 96.0,
@@ -110,7 +110,7 @@
       "errors": [],
       "file": "timeline-light.svg",
       "ok": true,
-      "size_kb": 5.3
+      "size_kb": 5.4
     }
   ],
   "theme": "retro-crt"
