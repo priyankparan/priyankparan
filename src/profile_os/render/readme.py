@@ -167,7 +167,6 @@ def _render_readme_fallback(ctx: dict[str, Any]) -> str:
             "",
             f"- **365-day Contributions**: {p.stats.contributions:,} (Commits: {p.stats.commits:,}, PRs: {p.stats.prs}, Issues: {p.stats.issues})",
             f"- **Streak & Level**: {p.stats.current_streak}d current · {p.stats.longest_streak}d best · LV.{p.stats.level}",
-            "- **Skills**: " + " · ".join(f"{s.name} {s.score}% ({s.source})" for s in p.skills),
             "",
             "</details>",
             "",

@@ -8,13 +8,6 @@
       "date": "2026-12-05",
       "kind": "push",
       "repo": "priyankparan",
-      "title": "update profile readme to retro card",
-      "url": "https://github.com/priyankparan/priyankparan/commit/941893e3e8f5eb74dfbf2d84897b715b2ad72209"
-    },
-    {
-      "date": "2026-12-05",
-      "kind": "push",
-      "repo": "priyankparan",
       "title": "feat: implement real-time GitHub activity tracking",
       "url": "https://github.com/priyankparan/priyankparan/commit/ea571f96050ee86332d80e1fe8ecaace12b88f9d"
     },
@@ -59,6 +52,13 @@
       "repo": "my-notes",
       "title": "fix remaining mermaid labels in ch07 and ch13",
       "url": "https://github.com/priyankparan/my-notes/commit/1ab4ec03f08a10ce9da86e6b7de7cbcbae18eb68"
+    },
+    {
+      "date": "2026-12-03",
+      "kind": "push",
+      "repo": "my-notes",
+      "title": "fix latex inside mermaid diagrams",
+      "url": "https://github.com/priyankparan/my-notes/commit/0b2a3c333503f62ff10d361ef4987aa7ac7df42f"
     }
   ],
   "data_source": "live-graphql",
@@ -157,7 +157,7 @@
       "full_name": "priyankparan/priyankparan",
       "language": "Python",
       "name": "priyankparan",
-      "pushed_at": "2026-12-05T09:38:10Z",
+      "pushed_at": "2026-12-05T09:40:06Z",
       "stars": 0,
       "summary": "GitHub profile README for @priyankparan",
       "topics": [],
