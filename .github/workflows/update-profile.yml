@@ -28,11 +28,14 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install dependencies
+        run: pip install pillow
+
       - name: Generate SVGs from live GitHub data
         env:
           # Optional: add a PAT secret named GH_PAT to include private-repo contributions
           GH_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
-        run: python scripts/generate.py
+        run: python scripts/retro.py
 
       - name: Commit changes
         run: |

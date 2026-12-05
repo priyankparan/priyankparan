@@ -1,5 +1,20 @@
 {
   "username": "priyankparan",
   "class": "ECE Student / Hardware Tinkerer",
-  "status": "Compiling..."
+  "status": "Compiling...",
+  "abilities": {
+    "ANALOG": 86,
+    "RTL": 80,
+    "PCB": 90,
+    "RF": 72,
+    "LINUX": 94,
+    "C / PY": 82
+  },
+  "portrait": "assets/portrait.png",
+  "portrait_crop": [
+    0,
+    6,
+    334,
+    229
+  ]
 }
