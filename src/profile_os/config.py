@@ -1,4 +1,4 @@
-"""Load and validate profile.yml and theme files."""
+"""Load and validate profile.yml with built-in monochrome theme and schema rules (zero external deps)."""
 
 from __future__ import annotations
 
@@ -10,40 +10,227 @@ from typing import Any
 from .model import Theme, ThemePalette
 from .yaml_loader import load_yaml
 
-try:
-    import jsonschema as _jsonschema  # type: ignore[import-not-found]
-except ImportError:
-    _jsonschema = None
-
 
 class ConfigError(ValueError):
     """Raised when profile.yml or theme configuration fails validation."""
 
 
+PROFILE_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["version", "identity", "about", "now", "focus", "projects", "theme", "stats"],
+    "properties": {
+        "version": {"type": "integer", "const": 1},
+        "identity": {
+            "type": "object",
+            "additionalProperties": False,
+            "required": ["username", "display_name", "tagline", "class"],
+            "properties": {
+                "username": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 39,
+                    "pattern": r"^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$",
+                },
+                "display_name": {"type": "string", "minLength": 1, "maxLength": 80},
+                "headline": {"type": "string", "maxLength": 120},
+                "tagline": {"type": "string", "maxLength": 120},
+                "class": {"type": "string", "maxLength": 80},
+                "stack": {"type": "string", "maxLength": 120},
+                "location": {"type": "string", "maxLength": 80},
+            },
+        },
+        "about": {
+            "type": "object",
+            "additionalProperties": False,
+            "required": ["short"],
+            "properties": {
+                "short": {"type": "string", "minLength": 1, "maxLength": 300},
+                "long_md": {"type": "string", "maxLength": 2000},
+            },
+        },
+        "now": {
+            "type": "object",
+            "additionalProperties": False,
+            "required": ["source", "fallback"],
+            "properties": {
+                "source": {"type": "string", "enum": ["github_status", "manual"]},
+                "fallback": {"type": "string", "maxLength": 120},
+            },
+        },
+        "focus": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["name", "tags"],
+                "properties": {
+                    "name": {"type": "string", "minLength": 1, "maxLength": 40},
+                    "tags": {
+                        "type": "array",
+                        "items": {"type": "string", "minLength": 1, "maxLength": 32},
+                        "maxItems": 6,
+                    },
+                },
+            },
+        },
+        "projects": {
+            "type": "object",
+            "additionalProperties": False,
+            "required": ["source", "max"],
+            "properties": {
+                "source": {"type": "string", "enum": ["pinned", "list", "topics"]},
+                "max": {"type": "integer", "minimum": 1, "maximum": 12},
+                "pin_overrides": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "object",
+                        "additionalProperties": False,
+                        "properties": {
+                            "blurb": {"type": "string", "maxLength": 160},
+                            "badge": {"type": "string", "maxLength": 20},
+                            "domain": {"type": "string", "maxLength": 40},
+                            "stack": {"type": "string", "maxLength": 80},
+                            "status": {"type": "string", "maxLength": 24},
+                        },
+                    },
+                },
+                "hide": {"type": "array", "items": {"type": "string"}},
+            },
+        },
+        "building": {
+            "type": "object",
+            "additionalProperties": False,
+            "properties": {
+                "project": {"type": "string", "maxLength": 60},
+                "repo": {"type": "string", "maxLength": 200},
+                "summary": {"type": "string", "maxLength": 200},
+                "status": {"type": "string", "maxLength": 200},
+                "next_step": {"type": "string", "maxLength": 200},
+                "ethics_note": {"type": "string", "maxLength": 240},
+            },
+        },
+        "skill_groups": {
+            "type": "array",
+            "maxItems": 6,
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["name", "items"],
+                "properties": {
+                    "name": {"type": "string", "minLength": 1, "maxLength": 40},
+                    "items": {
+                        "type": "array",
+                        "items": {"type": "string", "minLength": 1, "maxLength": 60},
+                        "maxItems": 10,
+                    },
+                },
+            },
+        },
+        "notes": {
+            "type": "object",
+            "additionalProperties": False,
+            "properties": {
+                "title": {"type": "string", "maxLength": 60},
+                "url": {"type": "string", "maxLength": 200},
+                "description": {"type": "string", "maxLength": 280},
+            },
+        },
+        "links": {
+            "type": "object",
+            "additionalProperties": False,
+            "properties": {
+                "email": {"type": "string"},
+                "website": {"type": "string"},
+                "linkedin": {"type": "string"},
+            },
+        },
+        "theme": {
+            "type": "object",
+            "additionalProperties": False,
+            "required": ["name"],
+            "properties": {
+                "name": {"type": "string", "enum": ["mono"]},
+                "accent": {"type": "string", "pattern": r"^#[0-9a-fA-F]{6}$"},
+                "accent2": {"type": "string", "pattern": r"^#[0-9a-fA-F]{6}$"},
+                "scanlines": {"type": "boolean"},
+                "motion": {"type": "string", "enum": ["auto", "reduced", "full"]},
+                "variants": {
+                    "type": "array",
+                    "items": {"type": "string", "enum": ["dark", "light"]},
+                    "minItems": 1,
+                    "uniqueItems": True,
+                },
+            },
+        },
+        "stats": {
+            "type": "object",
+            "additionalProperties": False,
+            "required": ["window_days"],
+            "properties": {
+                "window_days": {"type": "integer", "minimum": 7, "maximum": 365},
+                "level": {
+                    "type": "object",
+                    "additionalProperties": False,
+                    "properties": {"exp_per_level": {"type": "integer", "minimum": 5, "maximum": 500}},
+                },
+            },
+        },
+    },
+}
+
+BUILTIN_THEMES: dict[str, dict[str, Any]] = {
+    "mono": {
+        "name": "mono",
+        "label": "Monochrome Field Notebook",
+        "description": "Strictly black and white scholarly field-notebook contrast for GitHub dark and light modes.",
+        "scanlines": False,
+        "vignette": False,
+        "font_mono": "'JetBrains Mono','Fira Code','SF Mono',Consolas,'DejaVu Sans Mono',monospace",
+        "dark": {
+            "bg": "#000000",
+            "panel": "#0a0a0a",
+            "border": "#2e2e2e",
+            "track": "#1a1a1a",
+            "accent": "#ffffff",
+            "accent2": "#b0b0b0",
+            "accent3": "#d4d4d4",
+            "text": "#ffffff",
+            "muted": "#8a8a8a",
+            "heat": ["#1a1a1a", "#444444", "#777777", "#b0b0b0", "#ffffff"],
+        },
+        "light": {
+            "bg": "#ffffff",
+            "panel": "#fafafa",
+            "border": "#d4d4d4",
+            "track": "#f2f2f2",
+            "accent": "#000000",
+            "accent2": "#4a4a4a",
+            "accent3": "#262626",
+            "text": "#000000",
+            "muted": "#595959",
+            "heat": ["#f2f2f2", "#c4c4c4", "#8a8a8a", "#4a4a4a", "#000000"],
+        },
+    }
+}
+
+
 def find_repo_root(start: Path | None = None) -> Path:
     cur = (start or Path.cwd()).resolve()
     for candidate in (cur, *cur.parents):
-        if (candidate / "profile.yml").exists() or (candidate / "schema" / "profile.schema.json").exists():
+        if (candidate / "profile.yml").exists():
             return candidate
     return cur
 
 
-def load_schema(root: Path) -> dict[str, Any]:
-    schema_path = root / "schema" / "profile.schema.json"
-    if not schema_path.exists():
-        raise ConfigError(f"Missing schema file: {schema_path}")
-    return json.loads(schema_path.read_text(encoding="utf-8"))
+def load_schema(root: Path | None = None) -> dict[str, Any]:
+    del root
+    return PROFILE_SCHEMA
 
 
 def validate_against_schema(data: Any, schema: dict[str, Any], path: str = "$") -> list[str]:
     errors: list[str] = []
-    if _jsonschema is not None:
-        validator = _jsonschema.Draft202012Validator(schema)
-        for err in sorted(validator.iter_errors(data), key=lambda e: list(e.path)):
-            loc = "$" + "".join(f".{p}" if isinstance(p, str) else f"[{p}]" for p in err.path)
-            errors.append(f"{loc}: {err.message}")
-        return errors
-
     expected_type = schema.get("type")
     if expected_type == "object":
         if not isinstance(data, dict):
@@ -107,11 +294,12 @@ def validate_against_schema(data: Any, schema: dict[str, Any], path: str = "$") 
     return errors
 
 
-def validate_semantic_rules(cfg: dict[str, Any], root: Path) -> list[str]:
+def validate_semantic_rules(cfg: dict[str, Any], root: Path | None = None) -> list[str]:
+    del root
     errors: list[str] = []
     theme_name = (cfg.get("theme") or {}).get("name")
-    if theme_name and not (root / "themes" / f"{theme_name}.yml").exists():
-        errors.append(f"$.theme.name: theme '{theme_name}' not found in themes/")
+    if theme_name and theme_name not in BUILTIN_THEMES:
+        errors.append(f"$.theme.name: theme '{theme_name}' is not supported")
     return errors
 
 
@@ -122,8 +310,7 @@ def load_config(root: Path, config_path: Path | None = None) -> dict[str, Any]:
     raw = load_yaml(path.read_text(encoding="utf-8"))
     if not isinstance(raw, dict):
         raise ConfigError(f"{path} must parse to a YAML mapping")
-    schema = load_schema(root)
-    errors = validate_against_schema(raw, schema)
+    errors = validate_against_schema(raw, PROFILE_SCHEMA)
     if not errors:
         errors.extend(validate_semantic_rules(raw, root))
     if errors:
@@ -150,29 +337,26 @@ def _build_palette(raw: dict[str, Any], accent_override: str | None = None, acce
     )
 
 
-def list_themes(root: Path) -> list[str]:
-    themes_dir = root / "themes"
-    if not themes_dir.exists():
-        return []
-    return sorted(p.stem for p in themes_dir.glob("*.yml"))
+def list_themes(root: Path | None = None) -> list[str]:
+    del root
+    return sorted(BUILTIN_THEMES.keys())
 
 
-def load_theme(root: Path, theme_name: str, cfg_theme: dict[str, Any] | None = None) -> Theme:
-    themes_dir = root / "themes"
-    theme_file = themes_dir / f"{theme_name}.yml"
-    if not theme_file.exists():
-        raise ConfigError(f"Theme '{theme_name}' not found in {themes_dir}")
-    data = load_yaml(theme_file.read_text(encoding="utf-8"))
+def load_theme(root: Path | None, theme_name: str, cfg_theme: dict[str, Any] | None = None) -> Theme:
+    del root
+    data = BUILTIN_THEMES.get(theme_name)
+    if data is None:
+        raise ConfigError(f"Theme '{theme_name}' is not available")
     apply_overrides = cfg_theme is not None and cfg_theme.get("name") == theme_name
     accent = cfg_theme.get("accent") if apply_overrides else None
     accent2 = cfg_theme.get("accent2") if apply_overrides else None
-    scanlines = cfg_theme.get("scanlines", data.get("scanlines", True)) if apply_overrides else data.get("scanlines", True)
+    scanlines = cfg_theme.get("scanlines", data.get("scanlines", False)) if apply_overrides else data.get("scanlines", False)
     return Theme(
         name=data["name"],
         label=data.get("label", data["name"]),
         description=data.get("description", ""),
         scanlines=bool(scanlines),
-        vignette=bool(data.get("vignette", True)),
+        vignette=bool(data.get("vignette", False)),
         font_mono=data.get("font_mono", "'JetBrains Mono',Consolas,monospace"),
         dark=_build_palette(data["dark"], accent_override=accent, accent2_override=accent2),
         light=_build_palette(data["light"]),

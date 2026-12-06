@@ -45,7 +45,7 @@ class TestRenderSnapshots(unittest.TestCase):
                 self.assertTrue(res.ok, f"{name} ({variant}) failed validation: {res.errors}")
 
     def test_readme_follows_monochrome_scholarly_field_notebook_guide(self) -> None:
-        md = render_readme(self.profile, self.theme, self.cfg, self.root, lang="en")
+        md = render_readme(self.profile, self.theme, self.cfg, self.root)
         for marker in (
             "header.svg",
             "header-light.svg",
@@ -63,10 +63,11 @@ class TestRenderSnapshots(unittest.TestCase):
         ):
             self.assertIn(marker, md)
         self.assertNotIn("languages.svg", md)
-        self.assertNotIn("you@example.com", md)
-        self.assertNotIn("Ruan Mei", md)
+        self.assertNotIn("README.ja.md", md)
+        self.assertNotIn("STATUS.md", md)
+        self.assertNotIn("profile.json", md)
 
-    def test_build_all_writes_valid_profile_outputs_to_temp_dir(self) -> None:
+    def test_build_all_writes_only_minimal_profile_outputs(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             out_dir = Path(tmp) / "assets"
             validations, outputs, fast_fp, slow_fp = build_all(
@@ -76,15 +77,27 @@ class TestRenderSnapshots(unittest.TestCase):
                 theme=self.theme,
                 out_dir=out_dir,
                 write_readme=False,
-                write_status=False,
+                write_status=True,
             )
             self.assertEqual(len(validations), 10)  # 5 cards x dark/light
             self.assertTrue(all(v.ok for v in validations))
             self.assertEqual(len(fast_fp), 64)
             self.assertEqual(len(slow_fp), 64)
-            self.assertTrue((out_dir / "profile.json").exists())
+            self.assertTrue((out_dir / "STATUS.json").exists())
+            self.assertFalse((out_dir / "profile.json").exists())
             self.assertFalse((out_dir / "og.png").exists())
             self.assertFalse((out_dir / "resume.pdf").exists())
+
+    def test_preview_renderer_escapes_unsafe_html_and_preserves_pictures(self) -> None:
+        from profile_os.preview import render_markdown_to_html
+
+        md = render_readme(self.profile, self.theme, self.cfg, self.root) + "\n<script>alert(1)</script>\n"
+        rendered = render_markdown_to_html(md)
+        self.assertIn('data-dark="/assets/header.svg"', rendered)
+        self.assertIn('data-light="/assets/header-light.svg"', rendered)
+        self.assertIn('data-dark="/assets/snake.svg"', rendered)
+        self.assertNotIn("<script>alert(1)</script>", rendered)
+        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", rendered)
 
 
 if __name__ == "__main__":

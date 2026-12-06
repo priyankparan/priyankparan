@@ -87,7 +87,5 @@ def compute_slow_fingerprint(cfg: dict[str, Any], profile: Profile, theme: Theme
             "languages": dict(sorted(profile.stats.languages.items())),
             "calendar": [(d.date, d.count) for d in profile.stats.calendar],
         },
-        "skills": [(s.name, s.score, s.source) for s in profile.skills],
-        "activity": [(a.kind, a.title, a.repo, a.date) for a in profile.activity],
     }
     return sha256_text(canonical_json(payload))

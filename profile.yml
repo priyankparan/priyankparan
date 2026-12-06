@@ -1,5 +1,4 @@
 # profile.yml — Single source of truth for priyankparan/priyankparan
-# Validated by schema/profile.schema.json
 version: 1
 
 identity:
@@ -8,12 +7,8 @@ identity:
   headline: "Priyank | Electronics + Embedded Security"
   tagline: "ELECTRONICS · EMBEDDED · SECURITY"
   class: "EC Engineering · Embedded Security"
-  os: "Arch Linux x86_64 (Hyprland)"
-  editor: "neovim (btw)"
   stack: "C · Python · Verilog · Bash · KiCad"
   location: auto
-  pronouns: ""
-  languages: [en, ja]
 
 about:
   short: "Electronics engineering student building embedded and network-security tools on ESP32, from schematic to firmware."
@@ -22,7 +17,6 @@ about:
 now:
   source: github_status
   fallback: "Building PocketNet (ESP32-S3)"
-  show_expiry: true
 
 building:
   project: "PocketNet"
@@ -47,33 +41,6 @@ skill_groups:
     items: [C, Python, Bash, GNU Octave]
   - name: Security and systems
     items: [Linux hardening, packet analysis, wireless/RF protocol security]
-
-skills:
-  mode: hybrid
-  overrides:
-    ANALOG: 86
-    RTL: 80
-    PCB: 90
-    RF: 72
-  evidence:
-    ANALOG:
-      languages: [SPICE, MATLAB]
-      topics: [analog, spice, electronics, hardware]
-    RTL:
-      languages: [Verilog, SystemVerilog, VHDL]
-      topics: [rtl, fpga, riscv, verilog]
-    PCB:
-      languages: [KiCad, Eagle]
-      topics: [kicad, pcb, hardware, esp32]
-    RF:
-      languages: [C, Python]
-      topics: [rf, sdr, wireless, security]
-    LINUX:
-      languages: [Shell, Bash]
-      topics: [linux, arch-linux, arch, dotfiles, sysadmin, hyprland]
-    "C / PY":
-      languages: [C, "C++", Python]
-      topics: [embedded, firmware, python, cli]
 
 projects:
   source: pinned
@@ -106,7 +73,6 @@ notes:
 links:
   email: ""
   website: auto
-  discord: ""
   linkedin: ""
 
 theme:
@@ -119,20 +85,5 @@ theme:
 
 stats:
   window_days: 365
-  include_private: false
   level:
     exp_per_level: 25
-
-automation:
-  refresh_interval_hours: 6
-  fast_lane_cron: "17 */6 * * *"
-  slow_lane_cron: "17 */6 * * *"
-  quiet_hours_utc: []
-  publish:
-    mode: main
-  failure_issue: true
-
-outputs:
-  readme: true
-  readme_ja: true
-  profile_json: true

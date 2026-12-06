@@ -1,19 +1,12 @@
-"""YAML loader using PyYAML when available with a strict stdlib subset parser fallback."""
+"""Minimal pure-Python stdlib YAML subset loader (zero third-party dependencies)."""
 
 from __future__ import annotations
 
 import json
 from typing import Any
 
-try:
-    import yaml as _pyyaml  # type: ignore[import-not-found]
-except ImportError:
-    _pyyaml = None
-
 
 def load_yaml(text: str) -> Any:
-    if _pyyaml is not None:
-        return _pyyaml.safe_load(text)
     return _parse_yaml_subset(text)
 
 

@@ -1,11 +1,9 @@
-"""Normalize raw config + collected GitHub/plugin payloads into one typed Profile model."""
+"""Normalize raw config + collected GitHub payloads into one typed Profile model."""
 
 from __future__ import annotations
 
 from typing import Any
 
-from .derive.activity import build_activity_timeline
-from .derive.skills import derive_skills
 from .derive.streaks import compute_streaks_and_level
 from .model import (
     BuildingFocus,
@@ -19,19 +17,6 @@ from .model import (
     SkillGroup,
     Stats,
 )
-
-DEFAULT_LANG_COLORS = {
-    "C": "#555555",
-    "C++": "#f34b7d",
-    "Python": "#3572A5",
-    "Shell": "#89e051",
-    "Verilog": "#b2b7f8",
-    "SystemVerilog": "#dae1c2",
-    "Rust": "#dea584",
-    "HTML": "#e34c26",
-    "CSS": "#563d7c",
-    "Makefile": "#427819",
-}
 
 
 def normalize_profile(cfg: dict[str, Any], raw: dict[str, Any]) -> Profile:
@@ -54,19 +39,13 @@ def normalize_profile(cfg: dict[str, Any], raw: dict[str, Any]) -> Profile:
         headline=id_cfg.get("headline") or f"{display_name} (@{username})",
         tagline=id_cfg.get("tagline", ""),
         role_class=id_cfg.get("class", ""),
-        os_label=id_cfg.get("os", "Linux"),
-        editor=id_cfg.get("editor", "neovim"),
         stack=id_cfg.get("stack", ""),
         bio=user.get("bio") or gql.get("bio") or cfg["about"]["short"],
         location=location,
         website=website,
-        pronouns=id_cfg.get("pronouns", ""),
         avatar_url=user.get("avatar_url") or gql.get("avatarUrl") or "",
-        languages=tuple(id_cfg.get("languages") or ("en",)),
-        favorite=cfg.get("favorite", ""),
     )
 
-    # Resolve status ("now" line)
     now_cfg = cfg["now"]
     gql_status = gql.get("status") or {}
     if now_cfg.get("source") == "github_status" and gql_status.get("message"):
@@ -80,11 +59,10 @@ def normalize_profile(cfg: dict[str, Any], raw: dict[str, Any]) -> Profile:
     else:
         status = GitHubStatus(
             emoji="",
-            message=str(now_cfg.get("fallback") or "Compiling..."),
+            message=str(now_cfg.get("fallback") or "Building..."),
             source=now_cfg.get("source", "fallback"),
         )
 
-    # Parse contribution calendar
     cc = gql.get("contributionsCollection") or {}
     cal_data = cc.get("contributionCalendar") or {}
     days: list[ContributionDay] = []
@@ -103,7 +81,6 @@ def normalize_profile(cfg: dict[str, Any], raw: dict[str, Any]) -> Profile:
     exp_per_level = int((cfg.get("stats") or {}).get("level", {}).get("exp_per_level", 25))
     streak_info = compute_streaks_and_level(days, total_contribs, exp_per_level=exp_per_level)
 
-    # Build repositories & pinned list
     proj_cfg = cfg["projects"]
     hidden = set(proj_cfg.get("hide") or [])
     overrides = proj_cfg.get("pin_overrides") or {}
@@ -124,7 +101,6 @@ def normalize_profile(cfg: dict[str, Any], raw: dict[str, Any]) -> Profile:
                 stars=int(r.get("stargazers_count", 0)),
                 forks=int(r.get("forks_count", 0)),
                 primary_language=lang,
-                primary_language_color=DEFAULT_LANG_COLORS.get(lang, "#5eead4"),
                 pushed_at=r.get("pushed_at") or "",
                 topics=tuple(sorted(r.get("topics") or ())),
                 pinned=False,
@@ -165,7 +141,6 @@ def normalize_profile(cfg: dict[str, Any], raw: dict[str, Any]) -> Profile:
                     stars=int(node.get("stargazerCount", 0)),
                     forks=int(node.get("forkCount", 0)),
                     primary_language=pl.get("name") or "",
-                    primary_language_color=pl.get("color") or DEFAULT_LANG_COLORS.get(pl.get("name") or "", "#5eead4"),
                     pushed_at=node.get("pushedAt") or "",
                     topics=topics,
                     pinned=True,
@@ -179,7 +154,6 @@ def normalize_profile(cfg: dict[str, Any], raw: dict[str, Any]) -> Profile:
             )
             seen_names.add(name)
 
-    # Order featured projects with configured pin_overrides order first (e.g. flagship PocketNet -> my-notes -> System-Scripts)
     override_order = {name: idx for idx, name in enumerate(overrides.keys())}
     for repo in sorted(all_repos, key=lambda r: (override_order.get(r.name, 999), -r.stars, r.name)):
         if len(featured) >= int(proj_cfg.get("max", 6)):
@@ -213,13 +187,6 @@ def normalize_profile(cfg: dict[str, Any], raw: dict[str, Any]) -> Profile:
         calendar=tuple(days),
     )
 
-    skills = derive_skills(cfg["skills"], languages, all_repos or featured, total_contribs)
-    activity = build_activity_timeline(
-        raw.get("releases") or [],
-        raw.get("events") or [],
-        all_repos or featured,
-        commits=raw.get("commits") or [],
-    )
     focus = tuple(FocusArea(name=f["name"], tags=tuple(f["tags"])) for f in cfg["focus"])
 
     bld_cfg = cfg.get("building") or {}
@@ -258,14 +225,11 @@ def normalize_profile(cfg: dict[str, Any], raw: dict[str, Any]) -> Profile:
         about_long=cfg["about"].get("long_md") or cfg["about"]["short"],
         status=status,
         focus=focus,
-        skills=skills,
         projects=tuple(featured),
         stats=stats,
-        activity=activity,
         links=links_cfg,
         building=building,
         skill_groups=skill_groups,
         notes=notes,
-        plugins=raw.get("plugins") or {},
         data_source=str(raw.get("data_source", "live")),
     )

@@ -35,11 +35,11 @@ class TestConfigValidation(unittest.TestCase):
         errs = validate_against_schema(bad, self.schema)
         self.assertTrue(any("typo_key" in e for e in errs))
 
-    def test_skill_override_out_of_range_rejected(self) -> None:
+    def test_window_days_out_of_range_rejected(self) -> None:
         bad = copy.deepcopy(self.cfg)
-        bad["skills"]["overrides"]["ANALOG"] = 140
+        bad["stats"]["window_days"] = 999
         errs = validate_against_schema(bad, self.schema)
-        self.assertTrue(any("maximum 100" in e or "140" in e for e in errs))
+        self.assertTrue(any("maximum 365" in e or "999" in e for e in errs))
 
     def test_missing_theme_rejected(self) -> None:
         bad = copy.deepcopy(self.cfg)

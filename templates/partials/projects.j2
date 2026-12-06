@@ -1,9 +1,0 @@
-### III. S P E C I M E N S
-
-| No. | Specimen | What it is | Domain | Stack | Status |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-{% for repo in profile.projects %}
-| {{ "%02d" | format(loop.index) }} | [{{ repo.name }}]({{ repo.url }}) | {{ repo.summary }} | {{ repo.display_domain }} | {{ repo.display_stack }} | {{ repo.display_status }} |
-{% endfor %}
-
-{{ divider }}
