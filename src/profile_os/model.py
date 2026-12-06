@@ -119,7 +119,7 @@ class Repo:
 
     @property
     def display_status(self) -> str:
-        return self.status or "Active"
+        return self.status or "In Progress"
 
 
 @dataclass(frozen=True)

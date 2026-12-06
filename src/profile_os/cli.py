@@ -19,7 +19,6 @@ from .model import Profile, Theme
 from .normalize import normalize_profile
 from .render.cards import (
     render_activity_graph_card,
-    render_architecture_card,
     render_header_card,
     render_snake_card,
     render_stats_card,
@@ -128,7 +127,6 @@ def build_all(
     motion = (cfg.get("theme") or {}).get("motion", "auto")
     card_builders = {
         "header": lambda v: render_header_card(profile, theme, variant=v, motion=motion),
-        "architecture": lambda v: render_architecture_card(profile, theme, variant=v),
         "stats": lambda v: render_stats_card(profile, theme, variant=v),
         "activity-graph": lambda v: render_activity_graph_card(profile, theme, variant=v),
         "snake": lambda v: render_snake_card(profile, theme, variant=v, motion=motion),

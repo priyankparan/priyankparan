@@ -73,6 +73,25 @@ def render_header_card(
             ".crt-accent{filter:drop-shadow(0 0 3px rgba(57,255,20,0.48))}"
             ".crt-scanlines{pointer-events:none}"
         )
+        if motion != "reduced":
+            crt_css += (
+                "@keyframes crt-glow-flicker{"
+                "0%,41%,43%,45%,83%,85%,100%{filter:drop-shadow(0 0 4px rgba(57,255,20,0.42)) drop-shadow(0 0 10px rgba(57,255,20,0.18));opacity:1}"
+                "42%{filter:drop-shadow(0 0 2px rgba(57,255,20,0.22)) drop-shadow(0 0 5px rgba(57,255,20,0.08));opacity:0.95}"
+                "44%{filter:drop-shadow(0 0 5px rgba(57,255,20,0.52)) drop-shadow(0 0 12px rgba(57,255,20,0.24));opacity:1}"
+                "84%{filter:drop-shadow(0 0 2.5px rgba(57,255,20,0.26)) drop-shadow(0 0 6px rgba(57,255,20,0.10));opacity:0.96}"
+                "}"
+                "@keyframes crt-glow-flicker-soft{"
+                "0%,41%,43%,83%,85%,100%{filter:drop-shadow(0 0 3px rgba(57,255,20,0.34)) drop-shadow(0 0 7px rgba(57,255,20,0.14));opacity:1}"
+                "42%{filter:drop-shadow(0 0 1.5px rgba(57,255,20,0.18)) drop-shadow(0 0 4px rgba(57,255,20,0.06));opacity:0.94}"
+                "84%{filter:drop-shadow(0 0 2px rgba(57,255,20,0.22)) drop-shadow(0 0 5px rgba(57,255,20,0.08));opacity:0.96}"
+                "}"
+                ".crt-title,.crt-accent{animation:crt-glow-flicker 9s linear infinite}"
+                ".crt-text{animation:crt-glow-flicker-soft 9s linear infinite}"
+                "@media (prefers-reduced-motion: reduce){"
+                ".crt-title,.crt-text,.crt-accent{animation:none}"
+                "}"
+            )
 
     # Double hairline notebook frame with subtle green-phosphor inner rim in dark CRT mode
     inner_stroke = "#39ff14" if is_dark else pal.border

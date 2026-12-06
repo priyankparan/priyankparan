@@ -16,15 +16,7 @@ about:
 
 now:
   source: github_status
-  fallback: "Building PocketNet (ESP32-S3)"
-
-building:
-  project: "PocketNet"
-  repo: ""
-  summary: "ESP32-S3 portable network-discovery and embedded-electronics diagnostics tool"
-  status: "Early setup — project structure, documentation, and roadmap are live; no hardware features are claimed as working yet."
-  next_step: "Finalize ESP32-S3 board and display selection, then first working firmware milestone."
-  ethics_note: "All network and RF diagnostics tools are built strictly for authorized testing, lab validation, and learning."
+  fallback: "Electronics & embedded security"
 
 focus:
   - name: Hardware

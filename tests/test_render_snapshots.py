@@ -11,7 +11,6 @@ from profile_os.config import find_repo_root, load_config, load_theme
 from profile_os.normalize import normalize_profile
 from profile_os.render.cards import (
     render_activity_graph_card,
-    render_architecture_card,
     render_header_card,
     render_snake_card,
     render_stats_card,
@@ -28,10 +27,9 @@ class TestRenderSnapshots(unittest.TestCase):
         self.theme = load_theme(self.root, self.cfg["theme"]["name"], self.cfg["theme"])
         self.profile = normalize_profile(self.cfg, build_test_raw_data("priyankparan"))
 
-    def test_all_five_profile_cards_pass_validation_in_dark_and_light(self) -> None:
+    def test_all_four_profile_cards_pass_validation_in_dark_and_light(self) -> None:
         builders = {
             "header": lambda v: render_header_card(self.profile, self.theme, variant=v),
-            "architecture": lambda v: render_architecture_card(self.profile, self.theme, variant=v),
             "stats": lambda v: render_stats_card(self.profile, self.theme, variant=v),
             "activity-graph": lambda v: render_activity_graph_card(self.profile, self.theme, variant=v),
             "snake": lambda v: render_snake_card(self.profile, self.theme, variant=v),
@@ -46,30 +44,30 @@ class TestRenderSnapshots(unittest.TestCase):
 
     def test_readme_follows_monochrome_scholarly_field_notebook_guide(self) -> None:
         self.assertEqual(self.profile.projects, ())
+        self.assertIsNone(self.profile.building)
         self.assertIsNone(self.profile.notes)
         md = render_readme(self.profile, self.theme, self.cfg, self.root)
         for marker in (
             "header.svg",
             "header-light.svg",
             "### I. A B S T R A C T",
-            "### II. C U R R E N T",
-            "architecture.svg",
-            "### III. S P E C I M E N S",
-            "No public specimen repositories catalogued yet",
-            "### IV. I N S T R U M E N T S",
-            "### V. F I E L D",
+            "### II. I N S T R U M E N T S",
+            "### III. F I E L D",
             "stats.svg",
             "activity-graph.svg",
             "snake.svg",
-            "### VI. N O T E S",
-            "[GitHub (@priyankparan)](https://github.com/priyankparan)",
         ):
             self.assertIn(marker, md)
         for forbidden in (
-            "| No. | Specimen |",
-            "https://github.com/priyankparan/PocketNet",
-            "https://github.com/priyankparan/my-notes",
-            "https://github.com/priyankparan/System-Scripts",
+            "architecture.svg",
+            "architecture-light.svg",
+            "PocketNet",
+            "C U R R E N T",
+            "S P E C I M E N S",
+            "I N &nbsp; P R O G R E S S",
+            "| No. |",
+            "N O T E S",
+            "Contact:",
             "Study vault:",
             "LinkedIn",
             "mailto:",
@@ -85,6 +83,21 @@ class TestRenderSnapshots(unittest.TestCase):
         self.assertIn("active days in window", stats_svg)
         self.assertNotIn("EXP)", stats_svg)
 
+    def test_future_in_progress_projects_render_clickable_links_without_completed_default(self) -> None:
+        import copy
+
+        cfg_with_projects = copy.deepcopy(self.cfg)
+        cfg_with_projects["projects"] = {"source": "pinned", "max": 2, "hide": ["priyankparan"]}
+        prof = normalize_profile(cfg_with_projects, build_test_raw_data("priyankparan"))
+        self.assertTrue(len(prof.projects) > 0)
+        md = render_readme(prof, self.theme, cfg_with_projects, self.root)
+        self.assertIn("### II. I N &nbsp; P R O G R E S S", md)
+        self.assertIn("### III. I N S T R U M E N T S", md)
+        self.assertIn("### IV. F I E L D", md)
+        self.assertIn("| In Progress |", md)
+        self.assertIn("](https://github.com/priyankparan/", md)
+        self.assertNotIn("| Complete |", md)
+
     def test_build_all_writes_only_minimal_profile_outputs(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             out_dir = Path(tmp) / "assets"
@@ -97,17 +110,20 @@ class TestRenderSnapshots(unittest.TestCase):
                 write_readme=False,
                 write_status=True,
             )
-            self.assertEqual(len(validations), 10)  # 5 cards x dark/light
+            self.assertEqual(len(validations), 8)  # 4 cards x dark/light
             self.assertTrue(all(v.ok for v in validations))
             self.assertEqual(len(fast_fp), 64)
             self.assertEqual(len(slow_fp), 64)
             self.assertTrue((out_dir / "STATUS.json").exists())
+            self.assertFalse((out_dir / "architecture.svg").exists())
+            self.assertFalse((out_dir / "architecture-light.svg").exists())
             self.assertFalse((out_dir / "profile.json").exists())
             self.assertFalse((out_dir / "og.png").exists())
             self.assertFalse((out_dir / "resume.pdf").exists())
 
     def test_header_crt_effect_applies_in_dark_mode_and_omits_light_mode(self) -> None:
         dark_svg = render_header_card(self.profile, self.theme, variant="dark")
+        dark_reduced_svg = render_header_card(self.profile, self.theme, variant="dark", motion="reduced")
         light_svg = render_header_card(self.profile, self.theme, variant="light")
 
         for marker in (
@@ -115,14 +131,21 @@ class TestRenderSnapshots(unittest.TestCase):
             'id="crt-scanlines"',
             'class="crt-scanlines"',
             ".crt-title{filter:drop-shadow(",
+            "@keyframes crt-glow-flicker{",
+            "animation:crt-glow-flicker 9s linear infinite",
+            ".crt-title,.crt-text,.crt-accent{animation:none}",
             "rgba(57,255,20,",
             'fill="#ffffff"',
         ):
             self.assertIn(marker, dark_svg)
 
+        self.assertIn('class="crt-screen"', dark_reduced_svg)
+        self.assertNotIn("@keyframes crt-glow-flicker", dark_reduced_svg)
+
         for forbidden in (
             "crt-screen",
             "crt-scanlines",
+            "crt-glow-flicker",
             "rgba(57,255,20,",
             "#39ff14",
         ):
