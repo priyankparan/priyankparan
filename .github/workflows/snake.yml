@@ -29,7 +29,7 @@ jobs:
             dist/snake-light.svg?color_snake=#000000&color_dots=#f2f2f2,#c4c4c4,#8a8a8a,#4a4a4a,#000000
 
       - name: Push SVGs to the output branch
-        uses: crazy-max/ghaction-github-pages@v3.1.0
+        uses: crazy-max/ghaction-github-pages@v5.0.0
         with:
           target_branch: output
           build_dir: dist
