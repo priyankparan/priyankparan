@@ -9,14 +9,14 @@ from ..model import Profile, Theme
 from ..security import sanitize_http_url
 
 
-def _picture_block(card: str, alt: str, asset_base: str) -> str:
+def _picture_block(card: str, alt: str, asset_base: str, *, width: str = "100%") -> str:
     dark_src = f"{asset_base}/{card}.svg"
     light_src = f"{asset_base}/{card}-light.svg"
     return (
         "<picture>\n"
         f'  <source media="(prefers-color-scheme: light)" srcset="{light_src}">\n'
         f'  <source media="(prefers-color-scheme: dark)" srcset="{dark_src}">\n'
-        f'  <img src="{dark_src}" alt="{alt}" width="100%">\n'
+        f'  <img src="{dark_src}" alt="{alt}" width="{width}">\n'
         "</picture>"
     )
 
@@ -45,8 +45,15 @@ def render_readme(
         ),
         "github_stats": _picture_block(
             "github-stats",
-            f"{profile.identity.username} monochrome GitHub Readme Stats showing commits, PRs, and top languages",
+            f"{profile.identity.username} monochrome GitHub Readme Stats showing commits, PRs, issues, stars, and activity grade",
             base,
+            width="424",
+        ),
+        "languages_d3": _picture_block(
+            "languages-d3",
+            f"{profile.identity.username} monochrome D3 programming language percentage distribution across repositories",
+            base,
+            width="424",
         ),
         "heatmap": _picture_block(
             "heatmap",
@@ -66,6 +73,11 @@ def render_readme(
         "snake": _picture_block(
             "snake",
             f"{profile.identity.username} animated monochrome contribution snake over 365-day GitHub calendar",
+            base,
+        ),
+        "skills": _picture_block(
+            "skills",
+            f"{profile.identity.username} monochrome skill badges for primary programming languages and tools",
             base,
         ),
     }
@@ -96,11 +108,20 @@ def render_readme(
         )
     )
 
+    paired_stats_block = "\n".join(
+        [
+            '<p align="center">',
+            pics["github_stats"],
+            pics["languages_d3"],
+            "</p>",
+        ]
+    )
+
     sections.append(
         (
             "F I E L D &nbsp; L O G &nbsp; &amp; &nbsp; M E T R I C S",
             [
-                pics["github_stats"],
+                paired_stats_block,
                 "",
                 pics["heatmap"],
                 "",
@@ -109,6 +130,15 @@ def render_readme(
                 pics["activity_graph"],
                 "",
                 pics["snake"],
+            ],
+        )
+    )
+
+    sections.append(
+        (
+            "T O O L C H A I N &nbsp; &amp; &nbsp; S K I L L S",
+            [
+                pics["skills"],
             ],
         )
     )

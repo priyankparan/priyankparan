@@ -11,10 +11,12 @@ DEFAULT_BUDGETS_KB: dict[str, int] = {
     "header": 32,
     "architecture": 48,
     "github-stats": 48,
+    "languages-d3": 64,
     "heatmap": 96,
     "stats": 48,
     "activity-graph": 48,
     "snake": 96,
+    "skills": 48,
 }
 
 EXTERNAL_URL_RE = re.compile(r"""(?:href|src)\s*=\s*["']https?://""", re.IGNORECASE)

@@ -22,6 +22,8 @@ from .render.cards import (
     render_github_stats_card,
     render_header_card,
     render_heatmap_card,
+    render_languages_d3_card,
+    render_skills_card,
     render_snake_card,
     render_stats_card,
 )
@@ -130,10 +132,12 @@ def build_all(
     card_builders = {
         "header": lambda v: render_header_card(profile, theme, variant=v, motion=motion),
         "github-stats": lambda v: render_github_stats_card(profile, theme, variant=v),
+        "languages-d3": lambda v: render_languages_d3_card(profile, theme, variant=v),
         "heatmap": lambda v: render_heatmap_card(profile, theme, variant=v),
         "stats": lambda v: render_stats_card(profile, theme, variant=v),
         "activity-graph": lambda v: render_activity_graph_card(profile, theme, variant=v),
         "snake": lambda v: render_snake_card(profile, theme, variant=v, motion=motion),
+        "skills": lambda v: render_skills_card(profile, theme, variant=v),
     }
 
     for card_name, builder in card_builders.items():

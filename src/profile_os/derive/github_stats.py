@@ -53,6 +53,23 @@ def compute_top_languages(
     return tuple(shares)
 
 
+def format_language_pct(percentage: float) -> str:
+    """Format a language percentage cleanly, preserving trace <0.1% shares."""
+    if percentage < 0.1:
+        return "<0.1%"
+    return f"{percentage:.1f}%"
+
+
+def format_byte_size(bytes_count: int) -> str:
+    """Format byte volume as deterministic B / KB / MB units."""
+    val = max(0, int(bytes_count))
+    if val >= 1024 * 1024:
+        return f"{val / (1024 * 1024):.1f} MB"
+    if val >= 1024:
+        return f"{val / 1024:.1f} KB"
+    return f"{val} B"
+
+
 def compute_activity_rank(stats: Stats) -> ActivityRank:
     """Compute a deterministic activity grade and circular ring ratio from live stats."""
     score = (

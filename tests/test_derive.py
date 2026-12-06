@@ -4,10 +4,16 @@ from __future__ import annotations
 
 import unittest
 
-from profile_os.derive.github_stats import compute_activity_rank, compute_top_languages
+from profile_os.derive.github_stats import (
+    compute_activity_rank,
+    compute_top_languages,
+    format_byte_size,
+    format_language_pct,
+)
 from profile_os.derive.heatmap import build_contribution_heatmap
+from profile_os.derive.skills import extract_primary_skills
 from profile_os.derive.streaks import compute_streaks_and_level
-from profile_os.model import ContributionDay, Stats
+from profile_os.model import ContributionDay, FocusArea, GitHubStatus, Identity, Profile, SkillGroup, Stats
 
 
 class TestDeriveMetrics(unittest.TestCase):
@@ -87,6 +93,55 @@ class TestDeriveMetrics(unittest.TestCase):
         self.assertEqual(grid.recent_30d_contributions, grid.total_contributions)
         peak_cell = next(c for c in grid.cells if c.date == "2026-11-20")
         self.assertEqual(peak_cell.level, 4)
+
+    def test_language_percentage_and_byte_size_formatting(self) -> None:
+        self.assertEqual(format_language_pct(0.0), "<0.1%")
+        self.assertEqual(format_language_pct(0.04), "<0.1%")
+        self.assertEqual(format_language_pct(88.1), "88.1%")
+        self.assertEqual(format_byte_size(80), "80 B")
+        self.assertEqual(format_byte_size(161666), "157.9 KB")
+        self.assertEqual(format_byte_size(2 * 1024 * 1024), "2.0 MB")
+
+    def test_extract_primary_skills_deduplicates_and_prioritizes_stack(self) -> None:
+        st = Stats(
+            contributions=10, commits=5, prs=0, issues=0, reviews=0,
+            repos=2, own_repos=2, stars=0, followers=0, current_streak=1,
+            longest_streak=1, level=1, exp_in_level=10, exp_per_level=25,
+            weekday_totals=(0, 0, 0, 0, 0, 0, 0),
+            languages={"Python": 9000, "Shell": 4000, "C++": 120},
+            calendar=(),
+        )
+        prof = Profile(
+            identity=Identity(
+                username="priyankparan",
+                display_name="Priyank",
+                tagline="",
+                role_class="",
+                stack="C · Python · Verilog · Bash · KiCad",
+                bio="",
+                location="",
+                website="",
+                avatar_url="",
+            ),
+            about_short="",
+            about_long="",
+            status=GitHubStatus(),
+            focus=(FocusArea("Hardware", ("KiCad", "ESP32")),),
+            projects=(),
+            stats=st,
+            links={},
+            skill_groups=(
+                SkillGroup("Hardware", ("KiCad", "FPGA / Verilog", "ESP32", "analog and power electronics")),
+                SkillGroup("Security", ("Linux hardening", "wireless/RF protocol security")),
+            ),
+        )
+        badges = extract_primary_skills(prof, max_items=8)
+        self.assertEqual(
+            [b.label for b in badges],
+            ["C", "Python", "Verilog", "Bash", "KiCad", "C++", "ESP32", "Linux"],
+        )
+        self.assertEqual([b.key for b in badges], ["c", "python", "verilog", "bash", "kicad", "cpp", "esp32", "linux"])
+        self.assertEqual(extract_primary_skills(prof, max_items=0), ())
 
 
 if __name__ == "__main__":
