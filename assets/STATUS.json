@@ -1,10 +1,10 @@
 {
-  "data_source": "live-public",
+  "data_source": "live-graphql",
   "fingerprints": {
     "fast": "ac23141bda4bb6b6c5f28ff392b841cef4a9fc9a404f302340fc9e8a6f826058",
-    "slow": "42bf9d977b9976942309d6965e4658433ae89a091c7e7fc0186e0d997ff06544"
+    "slow": "5a06c0d0ff92967988e218c2a7f5f8dd8e05ef35e7511da71cd4dc3ff4571899"
   },
-  "generated_at": "2026-12-06 08:10 UTC",
+  "generated_at": "2026-12-06 08:18 UTC",
   "lane": "slow",
   "outputs": [
     "README.ja.md",
@@ -77,14 +77,14 @@
       "errors": [],
       "file": "languages.svg",
       "ok": true,
-      "size_kb": 3.5
+      "size_kb": 4.8
     },
     {
       "budget_kb": 48.0,
       "errors": [],
       "file": "languages-light.svg",
       "ok": true,
-      "size_kb": 3.0
+      "size_kb": 4.4
     },
     {
       "budget_kb": 96.0,
@@ -119,14 +119,14 @@
       "errors": [],
       "file": "timeline.svg",
       "ok": true,
-      "size_kb": 2.1
+      "size_kb": 5.8
     },
     {
       "budget_kb": 48.0,
       "errors": [],
       "file": "timeline-light.svg",
       "ok": true,
-      "size_kb": 1.6
+      "size_kb": 5.4
     }
   ],
   "theme": "retro-crt"

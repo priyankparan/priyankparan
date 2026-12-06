@@ -41,7 +41,7 @@ I study electronics and communication engineering and build hardware you can tes
 
 ## Notes
 
-Obsidian study vault for Electronics and Communication (EC) engineering with chapter notes, LaTeX derivations, Mermaid diagrams, and 1,000+ figures across Signals, Analog/Digital Electronics, EDC, Network Theory, Electromagnetics, Communications, and Control Systems.: [my-notes](https://github.com/priyankparan/my-notes)
+Obsidian study vault for Electronics and Communication (EC) engineering with chapter notes, LaTeX derivations, Mermaid diagrams, and 1,000+ figures across Signals, Analog/Digital Electronics, EDC, Network Theory, Electromagnetics, Communications, and Control Systems: [my-notes](https://github.com/priyankparan/my-notes)
 
 ## Contact
 

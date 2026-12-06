@@ -3,7 +3,64 @@
     "long": "I study electronics and communication engineering and build hardware you can test and trust. I work across circuit design, FPGA/RTL, firmware, and Linux-based security tooling. Open to internships and open-source collaboration.",
     "short": "Electronics engineering student building embedded and network-security tools on ESP32, from schematic to firmware."
   },
-  "activity": [],
+  "activity": [
+    {
+      "date": "2026-12-06",
+      "kind": "push",
+      "repo": "priyankparan",
+      "title": "feat: update profile and add architecture assets",
+      "url": "https://github.com/priyankparan/priyankparan/commit/59791c33e8d970805f3a74733557ee6c08df03b4"
+    },
+    {
+      "date": "2026-12-06",
+      "kind": "push",
+      "repo": "my-notes",
+      "title": "feat(communications): add initial notes for communications",
+      "url": "https://github.com/priyankparan/my-notes/commit/0f536fb5bc4279be3036e894af8645fe7c23f9c0"
+    },
+    {
+      "date": "2026-12-06",
+      "kind": "push",
+      "repo": "my-notes",
+      "title": "Delete public/assets directory",
+      "url": "https://github.com/priyankparan/my-notes/commit/61e48c083168bd6ce773b0e05fd56d271bf6d668"
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "push",
+      "repo": "priyankparan",
+      "title": "remove old config and scripts and drop skill percentages from readme",
+      "url": "https://github.com/priyankparan/priyankparan/commit/b137e3917b577d47068d8e89cc0d465d72963ed5"
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "push",
+      "repo": "priyankparan",
+      "title": "chore: harden workflows and update profile syncing",
+      "url": "https://github.com/priyankparan/priyankparan/commit/d29981dbbe76e253a6a129cedbb5690ef00c44f2"
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "push",
+      "repo": "priyankparan",
+      "title": "Remove language and status links from README",
+      "url": "https://github.com/priyankparan/priyankparan/commit/929e6016ac1c8d0b511089fc7e427868f4a3a116"
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "push",
+      "repo": "my-notes",
+      "title": "refactor: clean up LaTeX markup and documentation",
+      "url": "https://github.com/priyankparan/my-notes/commit/1de31bc2fe0b806da1b0accac3e692a1ffab8966"
+    },
+    {
+      "date": "2026-12-05",
+      "kind": "push",
+      "repo": "my-notes",
+      "title": "feat(control-systems): add full notes and documentation",
+      "url": "https://github.com/priyankparan/my-notes/commit/1136531ef5089df949761c7cc319ddc877b7a015"
+    }
+  ],
   "building": {
     "ethics_note": "All network and RF diagnostics tools are built strictly for authorized testing, lab validation, and learning.",
     "next_step": "Finalize ESP32-S3 board and display selection, then first working firmware milestone.",
@@ -12,7 +69,7 @@
     "status": "Early setup \u2014 project structure, documentation, and roadmap are live; no hardware features are claimed as working yet.",
     "summary": "ESP32-S3 portable network-discovery and embedded-electronics diagnostics tool"
   },
-  "data_source": "live-public",
+  "data_source": "live-graphql",
   "focus": [
     {
       "name": "Hardware",
@@ -186,29 +243,32 @@
       "source": "hybrid"
     },
     {
-      "evidence_summary": "73% code share, 2 repo topic matches",
+      "evidence_summary": "8% code share, 2 repo topic matches",
       "name": "LINUX",
-      "score": 98,
+      "score": 90,
       "source": "derived"
     },
     {
-      "evidence_summary": "27% code share",
+      "evidence_summary": "79% code share",
       "name": "C / PY",
-      "score": 84,
+      "score": 98,
       "source": "derived"
     }
   ],
   "stats": {
-    "commits": 129,
-    "contributions": 129,
+    "commits": 99,
+    "contributions": 130,
     "current_streak": 11,
-    "exp_in_level": 4,
+    "exp_in_level": 5,
     "exp_per_level": 25,
     "followers": 0,
     "issues": 0,
     "languages": {
       "C++": 80,
-      "Python": 8047,
+      "CSS": 13647,
+      "JavaScript": 16322,
+      "Jinja": 1529,
+      "Python": 203535,
       "Shell": 21673
     },
     "level": 6,
@@ -225,7 +285,7 @@
       44,
       19,
       18,
-      14
+      15
     ]
   }
 }
