@@ -106,16 +106,44 @@ class TestRenderSnapshots(unittest.TestCase):
             self.assertFalse((out_dir / "og.png").exists())
             self.assertFalse((out_dir / "resume.pdf").exists())
 
+    def test_header_crt_effect_applies_in_dark_mode_and_omits_light_mode(self) -> None:
+        dark_svg = render_header_card(self.profile, self.theme, variant="dark")
+        light_svg = render_header_card(self.profile, self.theme, variant="light")
+
+        for marker in (
+            'class="crt-screen"',
+            'id="crt-scanlines"',
+            'class="crt-scanlines"',
+            ".crt-title{filter:drop-shadow(",
+            "rgba(57,255,20,",
+            'fill="#ffffff"',
+        ):
+            self.assertIn(marker, dark_svg)
+
+        for forbidden in (
+            "crt-screen",
+            "crt-scanlines",
+            "rgba(57,255,20,",
+            "#39ff14",
+        ):
+            self.assertNotIn(forbidden, light_svg)
+
     def test_preview_renderer_escapes_unsafe_html_and_preserves_pictures(self) -> None:
-        from profile_os.preview import render_markdown_to_html
+        from profile_os.preview import render_markdown_to_html, render_preview_page
 
         md = render_readme(self.profile, self.theme, self.cfg, self.root) + "\n<script>alert(1)</script>\n"
         rendered = render_markdown_to_html(md)
+        self.assertEqual(rendered.count('<div class="crt-screen-wrapper">'), 1)
+        self.assertIn('<div class="crt-screen-wrapper"><figure class="card-figure"><img class="card-img" src="/assets/header.svg"', rendered)
         self.assertIn('data-dark="/assets/header.svg"', rendered)
         self.assertIn('data-light="/assets/header-light.svg"', rendered)
         self.assertIn('data-dark="/assets/snake.svg"', rendered)
         self.assertNotIn("<script>alert(1)</script>", rendered)
         self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", rendered)
+
+        page = render_preview_page(self.root, username="priyankparan")
+        self.assertIn('html[data-mode="dark"] .crt-screen-wrapper::after', page)
+        self.assertIn('html[data-mode="light"] .crt-screen-wrapper::after', page)
 
 
 if __name__ == "__main__":

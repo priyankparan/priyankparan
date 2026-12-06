@@ -69,11 +69,14 @@ def render_markdown_to_html(markdown_text: str) -> str:
         if not dark_src or not light_src:
             return ""
         key = f"@@PIC_{len(placeholders)}@@"
-        placeholders[key] = (
+        figure_html = (
             f'<figure class="card-figure">'
             f'<img class="card-img" src="{dark_src}" data-dark="{dark_src}" data-light="{light_src}" alt="{alt}">'
             f"</figure>"
         )
+        if dark_src == "/assets/header.svg":
+            figure_html = f'<div class="crt-screen-wrapper">{figure_html}</div>'
+        placeholders[key] = figure_html
         return f"\n{key}\n"
 
     processed = PICTURE_BLOCK_RE.sub(_stash_picture, markdown_text)
@@ -234,6 +237,46 @@ def render_preview_page(root: Path, username: str = "priyankparan") -> str:
       display: block;
       width: 100%;
       height: auto;
+    }}
+    .crt-screen-wrapper {{
+      position: relative;
+      margin: 0 0 18px;
+      border-radius: 7px;
+      overflow: hidden;
+    }}
+    .crt-screen-wrapper .card-figure {{
+      margin: 0;
+    }}
+    html[data-mode="dark"] .crt-screen-wrapper {{
+      box-shadow: 0 0 0 1px rgba(57, 255, 20, 0.16), 0 0 18px rgba(57, 255, 20, 0.08);
+    }}
+    html[data-mode="dark"] .crt-screen-wrapper .card-img {{
+      filter: drop-shadow(0 0 6px rgba(57, 255, 20, 0.12));
+    }}
+    html[data-mode="dark"] .crt-screen-wrapper::after {{
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0.2) 0px,
+          rgba(0, 0, 0, 0.2) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        radial-gradient(ellipse at center, transparent 65%, rgba(57, 255, 20, 0.04) 100%);
+    }}
+    html[data-mode="light"] .crt-screen-wrapper {{
+      box-shadow: none;
+    }}
+    html[data-mode="light"] .crt-screen-wrapper .card-img {{
+      filter: none;
+    }}
+    html[data-mode="light"] .crt-screen-wrapper::after {{
+      display: none;
     }}
     h3 {{
       font-size: 14px;
