@@ -27,7 +27,7 @@ def render_header_card(
         profile.about_short or "Building embedded and security hardware from schematic to firmware.",
         120,
     )
-    footer_line = f"SPECIMENS  ·  {idn.stack.upper()}"
+    footer_line = f"INSTRUMENTS  ·  {idn.stack.upper()}"
 
     # Estimate centered epigraph span (~6.35px avg per char at 13px italic Georgia)
     est_w = min(800, max(260, int(round(len(typing_line) * 6.35))))

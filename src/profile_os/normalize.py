@@ -116,55 +116,59 @@ def normalize_profile(cfg: dict[str, Any], raw: dict[str, Any]) -> Profile:
     pinned_nodes = (gql.get("pinnedItems") or {}).get("nodes") or []
     featured: list[Repo] = []
     seen_names: set[str] = set()
-    if proj_cfg.get("source", "pinned") == "pinned" and pinned_nodes:
-        for node in pinned_nodes:
-            if not node or not node.get("name"):
-                continue
-            name = node["name"]
-            if name in hidden:
-                continue
-            ov = overrides.get(name) or {}
-            pl = node.get("primaryLanguage") or {}
-            topics = tuple(
-                sorted(
-                    t["topic"]["name"]
-                    for t in ((node.get("repositoryTopics") or {}).get("nodes") or [])
-                    if t and t.get("topic")
-                )
-            )
-            featured.append(
-                Repo(
-                    name=name,
-                    full_name=node.get("nameWithOwner") or f"{username}/{name}",
-                    description=node.get("description") or "",
-                    url=node.get("url") or f"https://github.com/{username}/{name}",
-                    stars=int(node.get("stargazerCount", 0)),
-                    forks=int(node.get("forkCount", 0)),
-                    primary_language=pl.get("name") or "",
-                    pushed_at=node.get("pushedAt") or "",
-                    topics=topics,
-                    pinned=True,
-                    badge=str(ov.get("badge", "")),
-                    blurb=str(ov.get("blurb", "")),
-                    domain=str(ov.get("domain", "")),
-                    stack=str(ov.get("stack", "")),
-                    status=str(ov.get("status", "")),
-                    languages=lang_by_repo.get(node.get("nameWithOwner") or f"{username}/{name}", {}),
-                )
-            )
-            seen_names.add(name)
+    proj_source = proj_cfg.get("source", "pinned")
+    max_projects = int(proj_cfg.get("max", 6))
 
-    override_order = {name: idx for idx, name in enumerate(overrides.keys())}
-    for repo in sorted(all_repos, key=lambda r: (override_order.get(r.name, 999), -r.stars, r.name)):
-        if len(featured) >= int(proj_cfg.get("max", 6)):
-            break
-        if repo.name in hidden or repo.name in seen_names:
-            continue
-        featured.append(repo)
-        seen_names.add(repo.name)
+    if proj_source != "none" and max_projects > 0:
+        if proj_source == "pinned" and pinned_nodes:
+            for node in pinned_nodes:
+                if not node or not node.get("name"):
+                    continue
+                name = node["name"]
+                if name in hidden:
+                    continue
+                ov = overrides.get(name) or {}
+                pl = node.get("primaryLanguage") or {}
+                topics = tuple(
+                    sorted(
+                        t["topic"]["name"]
+                        for t in ((node.get("repositoryTopics") or {}).get("nodes") or [])
+                        if t and t.get("topic")
+                    )
+                )
+                featured.append(
+                    Repo(
+                        name=name,
+                        full_name=node.get("nameWithOwner") or f"{username}/{name}",
+                        description=node.get("description") or "",
+                        url=node.get("url") or f"https://github.com/{username}/{name}",
+                        stars=int(node.get("stargazerCount", 0)),
+                        forks=int(node.get("forkCount", 0)),
+                        primary_language=pl.get("name") or "",
+                        pushed_at=node.get("pushedAt") or "",
+                        topics=topics,
+                        pinned=True,
+                        badge=str(ov.get("badge", "")),
+                        blurb=str(ov.get("blurb", "")),
+                        domain=str(ov.get("domain", "")),
+                        stack=str(ov.get("stack", "")),
+                        status=str(ov.get("status", "")),
+                        languages=lang_by_repo.get(node.get("nameWithOwner") or f"{username}/{name}", {}),
+                    )
+                )
+                seen_names.add(name)
 
-    featured.sort(key=lambda r: (override_order.get(r.name, 999), -r.stars, r.name))
-    featured = featured[: int(proj_cfg.get("max", 6))]
+        override_order = {name: idx for idx, name in enumerate(overrides.keys())}
+        for repo in sorted(all_repos, key=lambda r: (override_order.get(r.name, 999), -r.stars, r.name)):
+            if len(featured) >= max_projects:
+                break
+            if repo.name in hidden or repo.name in seen_names:
+                continue
+            featured.append(repo)
+            seen_names.add(repo.name)
+
+        featured.sort(key=lambda r: (override_order.get(r.name, 999), -r.stars, r.name))
+        featured = featured[:max_projects]
 
     languages = dict(raw.get("languages") or {})
     stats = Stats(

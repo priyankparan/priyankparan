@@ -45,6 +45,8 @@ class TestRenderSnapshots(unittest.TestCase):
                 self.assertTrue(res.ok, f"{name} ({variant}) failed validation: {res.errors}")
 
     def test_readme_follows_monochrome_scholarly_field_notebook_guide(self) -> None:
+        self.assertEqual(self.profile.projects, ())
+        self.assertIsNone(self.profile.notes)
         md = render_readme(self.profile, self.theme, self.cfg, self.root)
         for marker in (
             "header.svg",
@@ -53,19 +55,35 @@ class TestRenderSnapshots(unittest.TestCase):
             "### II. C U R R E N T",
             "architecture.svg",
             "### III. S P E C I M E N S",
-            "| No. | Specimen | What it is | Domain | Stack | Status |",
+            "No public specimen repositories catalogued yet",
             "### IV. I N S T R U M E N T S",
             "### V. F I E L D",
             "stats.svg",
             "activity-graph.svg",
             "snake.svg",
             "### VI. N O T E S",
+            "[GitHub (@priyankparan)](https://github.com/priyankparan)",
         ):
             self.assertIn(marker, md)
-        self.assertNotIn("languages.svg", md)
-        self.assertNotIn("README.ja.md", md)
-        self.assertNotIn("STATUS.md", md)
-        self.assertNotIn("profile.json", md)
+        for forbidden in (
+            "| No. | Specimen |",
+            "https://github.com/priyankparan/PocketNet",
+            "https://github.com/priyankparan/my-notes",
+            "https://github.com/priyankparan/System-Scripts",
+            "Study vault:",
+            "LinkedIn",
+            "mailto:",
+            "languages.svg",
+            "README.ja.md",
+            "STATUS.md",
+            "profile.json",
+        ):
+            self.assertNotIn(forbidden, md)
+
+        stats_svg = render_stats_card(self.profile, self.theme, variant="dark")
+        self.assertIn("FIELD METRICS &amp; STREAK", stats_svg)
+        self.assertIn("active days in window", stats_svg)
+        self.assertNotIn("EXP)", stats_svg)
 
     def test_build_all_writes_only_minimal_profile_outputs(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

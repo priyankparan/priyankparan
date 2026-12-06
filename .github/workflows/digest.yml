@@ -22,5 +22,21 @@ jobs:
         with:
           script: |
             const fs = require("fs");
-            const status = fs.existsSync("STATUS.md") ? fs.readFileSync("STATUS.md", "utf8") : "STATUS.md not generated yet.";
-            core.summary.addRaw(status).write();
+            const statusPath = "assets/STATUS.json";
+            if (!fs.existsSync(statusPath)) {
+              await core.summary.addRaw("assets/STATUS.json not generated yet.").write();
+              return;
+            }
+            const data = JSON.parse(fs.readFileSync(statusPath, "utf8"));
+            const md = [
+              "### Weekly Profile Health Summary",
+              "",
+              "| Field | Value |",
+              "| :--- | :--- |",
+              `| Status | ${data.status || "unknown"} |`,
+              `| Theme | ${data.theme || "unknown"} |`,
+              `| Data Source | ${data.data_source || "unknown"} |`,
+              `| Lane | ${data.lane || "unknown"} |`,
+              `| Generated At | ${data.generated_at || "unknown"} |`,
+            ].join("\n");
+            await core.summary.addRaw(md).write();

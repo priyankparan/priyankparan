@@ -99,12 +99,17 @@ def render_readme(
 
     if profile.building:
         b = profile.building
-        repo_url = sanitize_http_url(b.repo, fallback=f"https://github.com/{profile.identity.username}")
+        repo_url = sanitize_http_url(b.repo) if b.repo else ""
+        summary_line = (
+            f"- **{b.project}**: {b.summary} ([repo]({repo_url}))."
+            if repo_url
+            else f"- **{b.project}**: {b.summary}."
+        )
         lines.extend(
             [
                 "### II. C U R R E N T &nbsp; O B S E R V A T I O N",
                 "",
-                f"- **{b.project}**: {b.summary} ([repo]({repo_url})).",
+                summary_line,
                 f"- **Status**: {b.status}",
             ]
         )
@@ -118,14 +123,23 @@ def render_readme(
         [
             "### III. S P E C I M E N S",
             "",
-            "| No. | Specimen | What it is | Domain | Stack | Status |",
-            "| :--- | :--- | :--- | :--- | :--- | :--- |",
         ]
     )
-    for idx, repo in enumerate(profile.projects, start=1):
-        safe_url = sanitize_http_url(repo.url, fallback=f"https://github.com/{profile.identity.username}")
+    if profile.projects:
+        lines.extend(
+            [
+                "| No. | Specimen | What it is | Domain | Stack | Status |",
+                "| :--- | :--- | :--- | :--- | :--- | :--- |",
+            ]
+        )
+        for idx, repo in enumerate(profile.projects, start=1):
+            safe_url = sanitize_http_url(repo.url, fallback=f"https://github.com/{profile.identity.username}")
+            lines.append(
+                f"| {idx:02d} | [{repo.name}]({safe_url}) | {repo.summary} | {repo.display_domain} | {repo.display_stack} | {repo.display_status} |"
+            )
+    else:
         lines.append(
-            f"| {idx:02d} | [{repo.name}]({safe_url}) | {repo.summary} | {repo.display_domain} | {repo.display_stack} | {repo.display_status} |"
+            "_No public specimen repositories catalogued yet — entries will be indexed as hardware milestones mature._"
         )
 
     lines.extend(

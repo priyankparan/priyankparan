@@ -23,13 +23,9 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install dependencies
-        run: |
-          pip install -r requirements.lock
-          pip install --no-deps -e .
-
       - name: Apply status update from issue title
         env:
+          PYTHONPATH: src
           ISSUE_TITLE: ${{ github.event.issue.title }}
           GH_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
         run: |
@@ -57,7 +53,7 @@ jobs:
           python -m profile_os doctor --strict
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile.yml assets README.md README.ja.md STATUS.md
+          git add profile.yml assets README.md
           git diff --cached --quiet || (git commit -m "chore(issue-ops): update profile status" && git push)
 
       - name: Confirm & close issue

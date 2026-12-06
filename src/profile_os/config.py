@@ -80,8 +80,8 @@ PROFILE_SCHEMA: dict[str, Any] = {
             "additionalProperties": False,
             "required": ["source", "max"],
             "properties": {
-                "source": {"type": "string", "enum": ["pinned", "list", "topics"]},
-                "max": {"type": "integer", "minimum": 1, "maximum": 12},
+                "source": {"type": "string", "enum": ["pinned", "list", "topics", "none"]},
+                "max": {"type": "integer", "minimum": 0, "maximum": 12},
                 "pin_overrides": {
                     "type": "object",
                     "additionalProperties": {

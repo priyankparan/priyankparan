@@ -1,4 +1,4 @@
-"""Retro stats & weekly contribution rhythm card."""
+"""Monochrome scholarly field-metrics, streak & weekday cadence card."""
 
 from __future__ import annotations
 
@@ -11,15 +11,16 @@ def render_stats_card(profile: Profile, theme: Theme, *, variant: str = "dark") 
     pal = theme.palette(variant)
     font = theme.font_mono
     st = profile.stats
+    active_days = sum(1 for d in st.calendar if d.count > 0)
 
     s: list[str] = []
-    s.append(svg_text(28, 40, "TELEMETRY & RHYTHM", fill=pal.accent, font=font, size=13, weight=700, letter_spacing="2.5"))
+    s.append(svg_text(28, 40, "FIELD METRICS & STREAK", fill=pal.accent, font=font, size=13, weight=700, letter_spacing="2.4"))
     s.append(svg_text(w - 28, 40, "365-DAY WINDOW", fill=pal.muted, font=font, size=11, anchor="end"))
     s.append(f'<line x1="28" x2="{w - 28}" y1="52" y2="52" stroke="{pal.border}"/>')
 
     # Left 2x2 metric grid
     metrics = [
-        ("CONTRIBUTIONS", fmt_int(st.contributions), f"LV.{st.level} ({st.exp_in_level}/{st.exp_per_level} EXP)"),
+        ("CONTRIBUTIONS", fmt_int(st.contributions), f"{active_days} active days in window"),
         ("COMMITS", fmt_int(st.commits), f"{st.prs} PRs · {st.issues} issues · {st.reviews} reviews"),
         ("STREAK", f"{st.current_streak}d current", f"{st.longest_streak}d longest run"),
         ("REPOSITORIES", f"{st.repos} public", f"{st.stars} stars · {st.followers} followers"),

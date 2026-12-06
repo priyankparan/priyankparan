@@ -22,11 +22,6 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install dependencies
-        run: |
-          pip install -r requirements.lock
-          pip install --no-deps -e .
-
       - name: Run unit & deterministic snapshot tests
         run: |
           PYTHONPATH=src python -m unittest discover -s tests -v
