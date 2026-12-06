@@ -5,6 +5,20 @@
   },
   "activity": [
     {
+      "date": "2026-12-06",
+      "kind": "push",
+      "repo": "my-notes",
+      "title": "feat(communications): add initial notes for communications",
+      "url": "https://github.com/priyankparan/my-notes/commit/0f536fb5bc4279be3036e894af8645fe7c23f9c0"
+    },
+    {
+      "date": "2026-12-06",
+      "kind": "push",
+      "repo": "my-notes",
+      "title": "Delete public/assets directory",
+      "url": "https://github.com/priyankparan/my-notes/commit/61e48c083168bd6ce773b0e05fd56d271bf6d668"
+    },
+    {
       "date": "2026-12-05",
       "kind": "push",
       "repo": "priyankparan",
@@ -45,20 +59,6 @@
       "repo": "my-notes",
       "title": "feat(control-systems): add full notes and documentation",
       "url": "https://github.com/priyankparan/my-notes/commit/1136531ef5089df949761c7cc319ddc877b7a015"
-    },
-    {
-      "date": "2026-12-04",
-      "kind": "push",
-      "repo": "my-notes",
-      "title": "add signals figures and electromagnetics notes",
-      "url": "https://github.com/priyankparan/my-notes/commit/5a60ef46eca954f9d89a365a6a428f281266cb41"
-    },
-    {
-      "date": "2026-12-04",
-      "kind": "push",
-      "repo": "my-notes",
-      "title": "add electromagnetics figures and mark complete",
-      "url": "https://github.com/priyankparan/my-notes/commit/66bb50125be752f3dee1f31ef0bb986aada785c7"
     }
   ],
   "data_source": "live-graphql",
@@ -152,28 +152,28 @@
       "url": "https://github.com/priyankparan/System-Scripts"
     },
     {
-      "badge": "PROFILE",
-      "forks": 0,
-      "full_name": "priyankparan/priyankparan",
-      "language": "Python",
-      "name": "priyankparan",
-      "pushed_at": "2026-12-05T11:48:58Z",
-      "stars": 0,
-      "summary": "GitHub profile README for @priyankparan",
-      "topics": [],
-      "url": "https://github.com/priyankparan/priyankparan"
-    },
-    {
       "badge": "NOTES",
       "forks": 0,
       "full_name": "priyankparan/my-notes",
       "language": "",
       "name": "my-notes",
-      "pushed_at": "2026-12-05T11:33:22Z",
+      "pushed_at": "2026-12-06T05:35:13Z",
       "stars": 0,
       "summary": "Repository on GitHub",
       "topics": [],
       "url": "https://github.com/priyankparan/my-notes"
+    },
+    {
+      "badge": "PROFILE",
+      "forks": 0,
+      "full_name": "priyankparan/priyankparan",
+      "language": "Python",
+      "name": "priyankparan",
+      "pushed_at": "2026-12-05T20:36:20Z",
+      "stars": 0,
+      "summary": "GitHub profile README for @priyankparan",
+      "topics": [],
+      "url": "https://github.com/priyankparan/priyankparan"
     },
     {
       "badge": "HARDWARE",
@@ -228,10 +228,10 @@
     }
   ],
   "stats": {
-    "commits": 96,
-    "contributions": 127,
-    "current_streak": 10,
-    "exp_in_level": 2,
+    "commits": 98,
+    "contributions": 129,
+    "current_streak": 11,
+    "exp_in_level": 4,
     "exp_per_level": 25,
     "followers": 0,
     "issues": 0,
@@ -244,7 +244,7 @@
       "Shell": 21673
     },
     "level": 6,
-    "longest_streak": 10,
+    "longest_streak": 11,
     "own_repos": 4,
     "prs": 0,
     "repos": 4,
@@ -257,7 +257,7 @@
       44,
       19,
       18,
-      12
+      14
     ]
   }
 }

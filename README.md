@@ -39,8 +39,8 @@ I like breaking embedded and RF systems to understand how they work. Arch Linux 
 | Repository | Summary | Language | Stars |
 | :--- | :--- | :--- | ---: |
 | [System-Scripts](https://github.com/priyankparan/System-Scripts) `LINUX` | Transparent Arch Linux maintenance scripts for Pacman/AUR, Flatpak, Timeshift snapshots, and SSD TRIM | Shell | 1 |
-| [priyankparan](https://github.com/priyankparan/priyankparan) `PROFILE` | GitHub profile README for @priyankparan | Python | 0 |
 | [my-notes](https://github.com/priyankparan/my-notes) `NOTES` | Repository on GitHub | — | 0 |
+| [priyankparan](https://github.com/priyankparan/priyankparan) `PROFILE` | GitHub profile README for @priyankparan | Python | 0 |
 | [PocketNet](https://github.com/priyankparan/PocketNet) `HARDWARE` | ESP32 Pocket Net hardware schematics and firmware | Shell | 0 |
 
 ### Activity, Stats & Heatmap
@@ -72,8 +72,8 @@ I like breaking embedded and RF systems to understand how they work. Arch Linux 
 <details>
 <summary>Accessible text breakdown (screen-reader &amp; search friendly)</summary>
 
-- **365-day Contributions**: 127 (Commits: 96, PRs: 0, Issues: 0)
-- **Streak & Level**: 10d current · 10d best · LV.6
+- **365-day Contributions**: 129 (Commits: 98, PRs: 0, Issues: 0)
+- **Streak & Level**: 11d current · 11d best · LV.6
 
 </details>
 ---

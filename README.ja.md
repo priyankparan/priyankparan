@@ -37,8 +37,8 @@
 | リポジトリ | 概要 | 言語 | Stars |
 | :--- | :--- | :--- | ---: |
 | [System-Scripts](https://github.com/priyankparan/System-Scripts) `LINUX` | Transparent Arch Linux maintenance scripts for Pacman/AUR, Flatpak, Timeshift snapshots, and SSD TRIM | Shell | 1 |
-| [priyankparan](https://github.com/priyankparan/priyankparan) `PROFILE` | GitHub profile README for @priyankparan | Python | 0 |
 | [my-notes](https://github.com/priyankparan/my-notes) `NOTES` | Repository on GitHub | — | 0 |
+| [priyankparan](https://github.com/priyankparan/priyankparan) `PROFILE` | GitHub profile README for @priyankparan | Python | 0 |
 | [PocketNet](https://github.com/priyankparan/PocketNet) `HARDWARE` | ESP32 Pocket Net hardware schematics and firmware | Shell | 0 |
 
 ### 統計・言語・コントリビューション
@@ -70,8 +70,8 @@
 <details>
 <summary>テキスト版データ（スクリーンリーダー / 検索用）</summary>
 
-- **365日間のコントリビューション**: 127 (Commits: 96, PRs: 0, Issues: 0)
-- **連続日数・レベル**: 現在 10日 · 最長 10日 · LV.6
+- **365日間のコントリビューション**: 129 (Commits: 98, PRs: 0, Issues: 0)
+- **連続日数・レベル**: 現在 11日 · 最長 11日 · LV.6
 
 </details>
 
