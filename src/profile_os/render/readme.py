@@ -43,6 +43,16 @@ def render_readme(
             f"{profile.identity.headline} — monochrome scholarly field-notebook header",
             base,
         ),
+        "github_stats": _picture_block(
+            "github-stats",
+            f"{profile.identity.username} monochrome GitHub Readme Stats showing commits, PRs, and top languages",
+            base,
+        ),
+        "heatmap": _picture_block(
+            "heatmap",
+            f"{profile.identity.username} monochrome 365-day contribution activity calendar heatmap",
+            base,
+        ),
         "stats": _picture_block(
             "stats",
             f"{profile.identity.username} monochrome 365-day contribution statistics, streak, and weekday cadence",
@@ -90,6 +100,10 @@ def render_readme(
         (
             "F I E L D &nbsp; L O G &nbsp; &amp; &nbsp; M E T R I C S",
             [
+                pics["github_stats"],
+                "",
+                pics["heatmap"],
+                "",
                 pics["stats"],
                 "",
                 pics["activity_graph"],

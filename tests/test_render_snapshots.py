@@ -11,7 +11,9 @@ from profile_os.config import find_repo_root, load_config, load_theme
 from profile_os.normalize import normalize_profile
 from profile_os.render.cards import (
     render_activity_graph_card,
+    render_github_stats_card,
     render_header_card,
+    render_heatmap_card,
     render_snake_card,
     render_stats_card,
 )
@@ -27,9 +29,11 @@ class TestRenderSnapshots(unittest.TestCase):
         self.theme = load_theme(self.root, self.cfg["theme"]["name"], self.cfg["theme"])
         self.profile = normalize_profile(self.cfg, build_test_raw_data("priyankparan"))
 
-    def test_all_four_profile_cards_pass_validation_in_dark_and_light(self) -> None:
+    def test_all_six_profile_cards_pass_validation_in_dark_and_light(self) -> None:
         builders = {
             "header": lambda v: render_header_card(self.profile, self.theme, variant=v),
+            "github-stats": lambda v: render_github_stats_card(self.profile, self.theme, variant=v),
+            "heatmap": lambda v: render_heatmap_card(self.profile, self.theme, variant=v),
             "stats": lambda v: render_stats_card(self.profile, self.theme, variant=v),
             "activity-graph": lambda v: render_activity_graph_card(self.profile, self.theme, variant=v),
             "snake": lambda v: render_snake_card(self.profile, self.theme, variant=v),
@@ -53,11 +57,17 @@ class TestRenderSnapshots(unittest.TestCase):
             "### I. A B S T R A C T",
             "### II. I N S T R U M E N T S",
             "### III. F I E L D",
+            "github-stats.svg",
+            "github-stats-light.svg",
+            "heatmap.svg",
+            "heatmap-light.svg",
             "stats.svg",
             "activity-graph.svg",
             "snake.svg",
         ):
             self.assertIn(marker, md)
+        self.assertLess(md.index("./assets/github-stats.svg"), md.index("./assets/heatmap.svg"))
+        self.assertLess(md.index("./assets/heatmap.svg"), md.index("./assets/stats.svg"))
         for forbidden in (
             "architecture.svg",
             "architecture-light.svg",
@@ -82,6 +92,57 @@ class TestRenderSnapshots(unittest.TestCase):
         self.assertIn("FIELD METRICS &amp; STREAK", stats_svg)
         self.assertIn("active days in window", stats_svg)
         self.assertNotIn("EXP)", stats_svg)
+
+        gh_stats_svg = render_github_stats_card(self.profile, self.theme, variant="dark")
+        for marker in (
+            "GITHUB README STATS",
+            "Total Commits (365d):",
+            "Total PRs:",
+            "TOP LANGUAGES USED",
+            "Shell",
+            "Python",
+            "73.0%",
+            "27.0%",
+            "ACTIVITY GRADE",
+        ):
+            self.assertIn(marker, gh_stats_svg)
+
+    def test_github_stats_handles_empty_languages_gracefully(self) -> None:
+        raw_no_langs = build_test_raw_data("priyankparan")
+        raw_no_langs["languages"] = {}
+        prof = normalize_profile(self.cfg, raw_no_langs)
+        svg = render_github_stats_card(prof, self.theme, variant="light")
+        res = validate_svg_content(svg, "github-stats-light")
+        self.assertTrue(res.ok, res.errors)
+        self.assertIn("No public language metrics available yet.", svg)
+
+        raw_trace = build_test_raw_data("priyankparan")
+        raw_trace["languages"] = {"Python": 50000, "C++": 10}
+        prof_trace = normalize_profile(self.cfg, raw_trace)
+        svg_trace = render_github_stats_card(prof_trace, self.theme, variant="dark")
+        res_trace = validate_svg_content(svg_trace, "github-stats")
+        self.assertTrue(res_trace.ok, res_trace.errors)
+        self.assertIn("&lt;0.1%", svg_trace)
+        self.assertNotIn(">0.0%<", svg_trace)
+
+        heatmap_svg = render_heatmap_card(self.profile, self.theme, variant="dark")
+        for marker in (
+            "CONTRIBUTION CALENDAR HEATMAP",
+            "LAST 30D",
+            "active days",
+            "Peak:",
+            "Less",
+            "More",
+        ):
+            self.assertIn(marker, heatmap_svg)
+
+        raw_empty_cal = build_test_raw_data("priyankparan")
+        raw_empty_cal["graphql"]["contributionsCollection"]["contributionCalendar"]["weeks"] = []
+        raw_empty_cal["graphql"]["contributionsCollection"]["contributionCalendar"]["totalContributions"] = 0
+        prof_empty = normalize_profile(self.cfg, raw_empty_cal)
+        empty_hm = render_heatmap_card(prof_empty, self.theme, variant="light")
+        self.assertTrue(validate_svg_content(empty_hm, "heatmap-light").ok)
+        self.assertIn("No public contribution calendar data available yet.", empty_hm)
 
     def test_future_in_progress_projects_render_clickable_links_without_completed_default(self) -> None:
         import copy
@@ -110,10 +171,14 @@ class TestRenderSnapshots(unittest.TestCase):
                 write_readme=False,
                 write_status=True,
             )
-            self.assertEqual(len(validations), 8)  # 4 cards x dark/light
+            self.assertEqual(len(validations), 12)  # 6 cards x dark/light
             self.assertTrue(all(v.ok for v in validations))
             self.assertEqual(len(fast_fp), 64)
             self.assertEqual(len(slow_fp), 64)
+            self.assertTrue((out_dir / "github-stats.svg").exists())
+            self.assertTrue((out_dir / "github-stats-light.svg").exists())
+            self.assertTrue((out_dir / "heatmap.svg").exists())
+            self.assertTrue((out_dir / "heatmap-light.svg").exists())
             self.assertTrue((out_dir / "STATUS.json").exists())
             self.assertFalse((out_dir / "architecture.svg").exists())
             self.assertFalse((out_dir / "architecture-light.svg").exists())
@@ -130,24 +195,25 @@ class TestRenderSnapshots(unittest.TestCase):
             'class="crt-screen"',
             'id="crt-scanlines"',
             'class="crt-scanlines"',
-            ".crt-title{filter:drop-shadow(",
-            "@keyframes crt-glow-flicker{",
-            "animation:crt-glow-flicker 9s linear infinite",
-            ".crt-title,.crt-text,.crt-accent{animation:none}",
-            "rgba(57,255,20,",
             'fill="#ffffff"',
         ):
             self.assertIn(marker, dark_svg)
 
         self.assertIn('class="crt-screen"', dark_reduced_svg)
-        self.assertNotIn("@keyframes crt-glow-flicker", dark_reduced_svg)
+
+        for green_token in (
+            "crt-glow-flicker",
+            "rgba(57,255,20,",
+            "#39ff14",
+            "drop-shadow(",
+        ):
+            self.assertNotIn(green_token, dark_svg)
+            self.assertNotIn(green_token, dark_reduced_svg)
+            self.assertNotIn(green_token, light_svg)
 
         for forbidden in (
             "crt-screen",
             "crt-scanlines",
-            "crt-glow-flicker",
-            "rgba(57,255,20,",
-            "#39ff14",
         ):
             self.assertNotIn(forbidden, light_svg)
 
@@ -167,6 +233,7 @@ class TestRenderSnapshots(unittest.TestCase):
         page = render_preview_page(self.root, username="priyankparan")
         self.assertIn('html[data-mode="dark"] .crt-screen-wrapper::after', page)
         self.assertIn('html[data-mode="light"] .crt-screen-wrapper::after', page)
+        self.assertNotIn("57, 255, 20", page)
 
 
 if __name__ == "__main__":

@@ -247,12 +247,6 @@ def render_preview_page(root: Path, username: str = "priyankparan") -> str:
     .crt-screen-wrapper .card-figure {{
       margin: 0;
     }}
-    html[data-mode="dark"] .crt-screen-wrapper {{
-      box-shadow: 0 0 0 1px rgba(57, 255, 20, 0.16), 0 0 18px rgba(57, 255, 20, 0.08);
-    }}
-    html[data-mode="dark"] .crt-screen-wrapper .card-img {{
-      filter: drop-shadow(0 0 6px rgba(57, 255, 20, 0.12));
-    }}
     html[data-mode="dark"] .crt-screen-wrapper::after {{
       content: "";
       position: absolute;
@@ -266,14 +260,7 @@ def render_preview_page(root: Path, username: str = "priyankparan") -> str:
           rgba(0, 0, 0, 0.2) 1px,
           transparent 1px,
           transparent 3px
-        ),
-        radial-gradient(ellipse at center, transparent 65%, rgba(57, 255, 20, 0.04) 100%);
-    }}
-    html[data-mode="light"] .crt-screen-wrapper {{
-      box-shadow: none;
-    }}
-    html[data-mode="light"] .crt-screen-wrapper .card-img {{
-      filter: none;
+        );
     }}
     html[data-mode="light"] .crt-screen-wrapper::after {{
       display: none;

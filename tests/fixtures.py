@@ -78,6 +78,7 @@ def build_test_raw_data(username: str = "priyankparan") -> dict[str, Any]:
             "followers": 0,
         },
         "repos": repos,
+        "languages": {"Shell": 24600, "Python": 9100},
         "languages_by_repo": {
             f"{username}/System-Scripts": {"Shell": 18200},
             f"{username}/PocketNet": {"Shell": 6400},
