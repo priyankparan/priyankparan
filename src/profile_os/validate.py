@@ -8,13 +8,11 @@ from dataclasses import dataclass
 from pathlib import Path
 
 DEFAULT_BUDGETS_KB: dict[str, int] = {
-    "profile": 360,
+    "header": 32,
     "architecture": 48,
     "stats": 48,
-    "languages": 48,
-    "heatmap": 96,
-    "projects": 48,
-    "timeline": 48,
+    "activity-graph": 48,
+    "snake": 96,
 }
 
 EXTERNAL_URL_RE = re.compile(r"""(?:href|src)\s*=\s*["']https?://""", re.IGNORECASE)
@@ -80,8 +78,6 @@ def validate_svg_content(content: str, card_key: str, path: Path | None = None) 
 def validate_svg_directory(assets_dir: Path) -> list[ValidationResult]:
     results: list[ValidationResult] = []
     for svg_path in sorted(assets_dir.glob("*.svg")):
-        if svg_path.name == "favicon-pixel.svg":
-            continue
         content = svg_path.read_text(encoding="utf-8")
         results.append(validate_svg_content(content, svg_path.stem, svg_path))
     return results

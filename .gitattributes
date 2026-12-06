@@ -1,10 +1,5 @@
-# Mark generated artifacts so GitHub Linguist and PR diffs stay focused on human code
+# Mark generated GitHub profile assets so GitHub Linguist excludes them from repository language stats
 assets/*.svg linguist-generated=true
 assets/profile.json linguist-generated=true
 assets/STATUS.json linguist-generated=true
-assets/og.png linguist-generated=true
-assets/resume.pdf linguist-generated=true
-README.md linguist-generated=true
-README.ja.md linguist-generated=true
 STATUS.md linguist-generated=true
-site/index.html linguist-generated=true

@@ -1,4 +1,4 @@
-"""Accessible README.md and README.ja.md renderer (Jinja2 when available + pure-Python fallback)."""
+"""Accessible monochrome field-notebook README.md and README.ja.md renderer."""
 
 from __future__ import annotations
 
@@ -70,40 +70,31 @@ def render_readme(
         "asset_base": base,
         "lang": lang,
         "contact_line": _build_contact_line(profile),
+        "divider": '<p align="center">───────── ✦ ─────────</p>',
         "pictures": {
-            "profile": _picture_block(
-                "profile",
-                f"{profile.identity.display_name} (@{profile.identity.username}) profile card",
+            "header": _picture_block(
+                "header",
+                f"{profile.identity.headline} — monochrome scholarly field-notebook header",
                 base,
             ),
             "architecture": _picture_block(
                 "architecture",
-                f"{proj_name} v1 system block diagram showing USB-C power, ESP32-S3 core, Wi-Fi/BLE passive discovery, UART/I2C/GPIO diagnostics, display interface, and optional Python companion",
+                f"{proj_name} v1 monochrome system block diagram showing USB-C power, ESP32-S3 core, Wi-Fi/BLE passive discovery, UART/I2C/GPIO diagnostics, display interface, and optional Python companion",
                 base,
             ),
             "stats": _picture_block(
                 "stats",
-                f"{profile.identity.username} 365-day contribution statistics and weekly cadence",
+                f"{profile.identity.username} monochrome 365-day contribution statistics, streak, and weekday cadence",
                 base,
             ),
-            "languages": _picture_block(
-                "languages",
-                f"{profile.identity.username} top repository languages breakdown",
+            "activity_graph": _picture_block(
+                "activity-graph",
+                f"{profile.identity.username} monochrome 26-week contribution activity graph",
                 base,
             ),
-            "heatmap": _picture_block(
-                "heatmap",
-                f"{profile.identity.username} 365-day contribution heatmap",
-                base,
-            ),
-            "projects": _picture_block(
-                "projects",
-                f"{profile.identity.username} featured GitHub repositories",
-                base,
-            ),
-            "timeline": _picture_block(
-                "timeline",
-                f"{profile.identity.username} recent GitHub commit activity",
+            "snake": _picture_block(
+                "snake",
+                f"{profile.identity.username} animated monochrome contribution snake over 365-day GitHub calendar",
                 base,
             ),
         },
@@ -125,23 +116,28 @@ def _render_readme_fallback(ctx: dict[str, Any]) -> str:
     p: Profile = ctx["profile"]
     pics: dict[str, str] = ctx["pictures"]
     contact_line: str = ctx["contact_line"]
+    divider: str = ctx["divider"]
     is_ja = ctx["lang"] == "ja"
 
     lines: list[str] = [
-        f"# {p.identity.headline}",
+        pics["header"],
         "",
-        p.about_short,
-        "",
-        "## プロフィール" if is_ja else "## About",
+        "### I. A B S T R A C T &nbsp;·&nbsp; 概要" if is_ja else "### I. A B S T R A C T",
         "",
         p.about_long,
+        "",
+        divider,
         "",
     ]
 
     if p.building:
         b = p.building
         repo_url = sanitize_http_url(b.repo, fallback=f"https://github.com/{p.identity.username}")
-        lines.append("## 現在開発中" if is_ja else "## Currently building")
+        lines.append(
+            "### II. C U R R E N T &nbsp; O B S E R V A T I O N &nbsp;·&nbsp; 現在開発中"
+            if is_ja
+            else "### II. C U R R E N T &nbsp; O B S E R V A T I O N"
+        )
         lines.append("")
         if is_ja:
             lines.append(f"- **{b.project}**: {b.summary}（[リポジトリ]({repo_url})）")
@@ -157,56 +153,77 @@ def _render_readme_fallback(ctx: dict[str, Any]) -> str:
                 lines.append(f"- **Next**: {b.next_step}")
             if b.ethics_note:
                 lines.append(f"- **Scope**: {b.ethics_note}")
-        lines.extend(["", pics["architecture"], ""])
+        lines.extend(["", pics["architecture"], "", divider, ""])
 
-    lines.append("## 注目のプロジェクト" if is_ja else "## Featured projects")
+    lines.append(
+        "### III. S P E C I M E N S &nbsp;·&nbsp; プロジェクト"
+        if is_ja
+        else "### III. S P E C I M E N S"
+    )
     lines.append("")
     lines.append(
-        "| Project | 概要 | Domain | Stack | Status |"
+        "| No. | Specimen | 概要 | Domain | Stack | Status |"
         if is_ja
-        else "| Project | What it is | Domain | Stack | Status |"
+        else "| No. | Specimen | What it is | Domain | Stack | Status |"
     )
-    lines.append("| :--- | :--- | :--- | :--- | :--- |")
-    for repo in p.projects:
+    lines.append("| :--- | :--- | :--- | :--- | :--- | :--- |")
+    for idx, repo in enumerate(p.projects, start=1):
         safe_url = sanitize_http_url(repo.url, fallback=f"https://github.com/{p.identity.username}")
         lines.append(
-            f"| [{repo.name}]({safe_url}) | {repo.summary} | {repo.display_domain} | {repo.display_stack} | {repo.display_status} |"
+            f"| {idx:02d} | [{repo.name}]({safe_url}) | {repo.summary} | {repo.display_domain} | {repo.display_stack} | {repo.display_status} |"
         )
 
-    lines.extend(["", "## スキル" if is_ja else "## Skills", ""])
+    lines.extend(
+        [
+            "",
+            divider,
+            "",
+            "### IV. I N S T R U M E N T S &nbsp; &amp; &nbsp; M E T H O D S &nbsp;·&nbsp; 技術"
+            if is_ja
+            else "### IV. I N S T R U M E N T S &nbsp; &amp; &nbsp; M E T H O D S",
+            "",
+        ]
+    )
     groups = p.skill_groups or tuple(
         type("G", (), {"name": area.name, "items": area.tags})() for area in p.focus
     )
     for group in groups:
         lines.append(f"- **{group.name}:** {', '.join(group.items)}")
 
-    lines.extend(["", pics["languages"], ""])
+    lines.extend(
+        [
+            "",
+            divider,
+            "",
+            "### V. F I E L D &nbsp; L O G &nbsp; &amp; &nbsp; M E T R I C S &nbsp;·&nbsp; 活動記録"
+            if is_ja
+            else "### V. F I E L D &nbsp; L O G &nbsp; &amp; &nbsp; M E T R I C S",
+            "",
+            pics["stats"],
+            "",
+            pics["activity_graph"],
+            "",
+            pics["snake"],
+            "",
+            divider,
+            "",
+            "### VI. N O T E S &nbsp; &amp; &nbsp; C O R R E S P O N D E N C E &nbsp;·&nbsp; ノートと連絡先"
+            if is_ja
+            else "### VI. N O T E S &nbsp; &amp; &nbsp; C O R R E S P O N D E N C E",
+            "",
+        ]
+    )
 
     if p.notes:
         notes_url = sanitize_http_url(p.notes.url, fallback=f"https://github.com/{p.identity.username}")
-        lines.extend(
-            [
-                "## ノート" if is_ja else "## Notes",
-                "",
-                f"{p.notes.description.strip().rstrip('.')}: [{p.notes.title}]({notes_url})",
-                "",
-            ]
-        )
+        lines.append(f"- **Study vault:** {p.notes.description.strip().rstrip('.')}: [{p.notes.title}]({notes_url})")
+
+    lines.append(f"- **Contact:** {contact_line}")
 
     lang_nav = (
         "[English](./README.md) · **日本語** · [Status](./STATUS.md) · [profile.json](./assets/profile.json)"
         if is_ja
         else "**English** · [日本語](./README.ja.md) · [Status](./STATUS.md) · [profile.json](./assets/profile.json)"
     )
-    lines.extend(
-        [
-            "## 連絡先" if is_ja else "## Contact",
-            "",
-            contact_line,
-            "",
-            "---",
-            "",
-            lang_nav,
-        ]
-    )
+    lines.extend(["", "---", "", lang_nav])
     return "\n".join(lines).strip() + "\n"

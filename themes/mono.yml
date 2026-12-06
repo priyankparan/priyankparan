@@ -1,30 +1,30 @@
 name: mono
-label: "High-Contrast Mono"
-description: "Crisp monochrome contrast without scanlines, tuned for accessibility."
+label: "Monochrome Field Notebook"
+description: "Strictly black and white scholarly field-notebook contrast for GitHub dark and light modes."
 scanlines: false
 vignette: false
-font_mono: "'Fira Code','JetBrains Mono','SF Mono',Consolas,'DejaVu Sans Mono',monospace"
+font_mono: "'JetBrains Mono','Fira Code','SF Mono',Consolas,'DejaVu Sans Mono',monospace"
 
 dark:
-  bg: "#0a0c0e"
-  panel: "#121518"
-  border: "#2c3238"
-  track: "#1f2429"
-  accent: "#f4f7f9"
-  accent2: "#b4c0c9"
-  accent3: "#d4dde4"
-  text: "#f0f4f7"
-  muted: "#95a2ad"
-  heat: ["#1b1f24", "#3d4650", "#697685", "#a9b5c2", "#f4f7f9"]
+  bg: "#000000"
+  panel: "#0a0a0a"
+  border: "#2e2e2e"
+  track: "#1a1a1a"
+  accent: "#ffffff"
+  accent2: "#b0b0b0"
+  accent3: "#d4d4d4"
+  text: "#ffffff"
+  muted: "#8a8a8a"
+  heat: ["#1a1a1a", "#444444", "#777777", "#b0b0b0", "#ffffff"]
 
 light:
   bg: "#ffffff"
-  panel: "#f7f8f9"
-  border: "#cdd4db"
-  track: "#e4e8ec"
-  accent: "#11161b"
-  accent2: "#3b4652"
-  accent3: "#222b33"
-  text: "#0d1115"
-  muted: "#4d5863"
-  heat: ["#e9edf0", "#c2cbd4", "#8a97a6", "#4b5763", "#11161b"]
+  panel: "#fafafa"
+  border: "#d4d4d4"
+  track: "#f2f2f2"
+  accent: "#000000"
+  accent2: "#4a4a4a"
+  accent3: "#262626"
+  text: "#000000"
+  muted: "#595959"
+  heat: ["#f2f2f2", "#c4c4c4", "#8a8a8a", "#4a4a4a", "#000000"]

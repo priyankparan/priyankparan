@@ -25,8 +25,6 @@ on:
       - "themes/**"
       - "templates/**"
       - "schema/**"
-      - "site/**"
-      - "assets/portrait.*"
 
 permissions:
   contents: write
@@ -73,13 +71,10 @@ jobs:
         run: |
           python -m profile_os detect --lane "${{ steps.lane.outputs.lane }}" --github-output
 
-      - name: Build deterministic profile surfaces
+      - name: Build deterministic profile assets
         if: steps.detect.outputs.changed == 'true' || github.event_name == 'push' || inputs.force == true
         env:
           GH_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
-          WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
-          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
-          LASTFM_USER: ${{ secrets.LASTFM_USER }}
         run: |
           python -m profile_os build --lane "${{ steps.lane.outputs.lane }}"
           python -m profile_os doctor --strict
@@ -89,7 +84,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets README.md README.ja.md STATUS.md site/index.html
+          git add assets README.md README.ja.md STATUS.md
           git diff --cached --quiet || (git commit -m "chore(profile-os): sync ${{ steps.lane.outputs.lane }} lane" && git push)
 
       - name: Auto-open issue on failure

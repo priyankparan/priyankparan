@@ -1,4 +1,4 @@
-"""Tests for profile.yml loading, JSON Schema validation, and theme loading."""
+"""Tests for profile.yml loading, JSON Schema validation, and monochrome theme loading."""
 
 from __future__ import annotations
 
@@ -41,21 +41,18 @@ class TestConfigValidation(unittest.TestCase):
         errs = validate_against_schema(bad, self.schema)
         self.assertTrue(any("maximum 100" in e or "140" in e for e in errs))
 
-    def test_invalid_crop_rejected(self) -> None:
+    def test_missing_theme_rejected(self) -> None:
         bad = copy.deepcopy(self.cfg)
-        bad["portrait"]["crop"] = [100, 100, 50, 200]
+        bad["theme"]["name"] = "nonexistent-theme"
         errs = validate_semantic_rules(bad, self.root)
-        self.assertTrue(any("crop" in e for e in errs))
+        self.assertTrue(any("nonexistent-theme" in e for e in errs))
 
-    def test_all_bundled_themes_load_with_dark_and_light(self) -> None:
+    def test_monochrome_theme_loads_with_dark_and_light(self) -> None:
         names = list_themes(self.root)
-        self.assertIn("retro-crt", names)
-        self.assertIn("ruan-mei", names)
-        self.assertIn("mono", names)
-        for name in names:
-            theme = load_theme(self.root, name, self.cfg.get("theme"))
-            self.assertEqual(len(theme.dark.heat), 5)
-            self.assertEqual(len(theme.light.heat), 5)
+        self.assertEqual(names, ["mono"])
+        theme = load_theme(self.root, "mono", self.cfg.get("theme"))
+        self.assertEqual(len(theme.dark.heat), 5)
+        self.assertEqual(len(theme.light.heat), 5)
 
 
 if __name__ == "__main__":

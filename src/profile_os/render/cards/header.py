@@ -1,0 +1,151 @@
+"""Monochrome scholarly field-notebook serif typing masthead card."""
+
+from __future__ import annotations
+
+from ...model import Profile, Theme
+from ..svg import esc, svg_text, truncate
+
+SERIF_STACK = "Georgia,'Times New Roman',Garamond,Baskerville,serif"
+
+
+def render_header_card(
+    profile: Profile,
+    theme: Theme,
+    *,
+    variant: str = "dark",
+    motion: str = "auto",
+) -> str:
+    """Render a calm, scholarly monochrome serif typing header with ornamental dividers."""
+    w, h = 900, 168
+    pal = theme.palette(variant)
+    mono = theme.font_mono
+    idn = profile.identity
+
+    kicker = f"FIELD NOTEBOOK  ·  {idn.tagline}  ·  @{idn.username.upper()}"
+    display_title = idn.headline or idn.display_name
+    typing_line = truncate(
+        profile.about_short or "Building embedded and security hardware from schematic to firmware.",
+        120,
+    )
+    footer_line = f"SPECIMENS  ·  {idn.stack.upper()}"
+
+    # Estimate centered epigraph span (~6.35px avg per char at 13px italic Georgia)
+    est_w = min(800, max(260, int(round(len(typing_line) * 6.35))))
+    start_x = int(round((w - est_w) / 2))
+    end_x = start_x + est_w + 5
+
+    # Pure CSS clip-path typing reveal + synced caret travel (zero JavaScript, respects prefers-reduced-motion)
+    if motion == "reduced":
+        anim_css = (
+            f".type-clip{{width:{est_w + 16}px;}}"
+            ".caret{opacity:0;}"
+        )
+    else:
+        anim_css = (
+            "@keyframes reveal{"
+            "0%,6%{width:0px}"
+            f"48%,86%{{width:{est_w + 16}px}}"
+            "95%,100%{width:0px}"
+            "}"
+            "@keyframes caret-move{"
+            f"0%,6%{{transform:translateX({start_x}px)}}"
+            f"48%,86%{{transform:translateX({end_x}px)}}"
+            f"95%,100%{{transform:translateX({start_x}px)}}"
+            "}"
+            "@keyframes caret-blink{0%,49%{opacity:1}50%,100%{opacity:0}}"
+            ".type-clip{animation:reveal 10s steps(56,end) infinite}"
+            ".caret-track{animation:caret-move 10s steps(56,end) infinite}"
+            ".caret{animation:caret-blink 0.9s steps(1,end) infinite}"
+            "@media (prefers-reduced-motion: reduce){"
+            f".type-clip{{animation:none;width:{est_w + 16}px}}"
+            ".caret-track{animation:none}"
+            ".caret{animation:none;opacity:0}"
+            "}"
+        )
+
+    # Double hairline notebook frame with delicate corner ticks
+    frame = (
+        f'<rect width="{w}" height="{h}" rx="6" fill="{pal.bg}"/>'
+        f'<rect x="6.5" y="6.5" width="{w - 13}" height="{h - 13}" rx="4" fill="none" stroke="{pal.border}" stroke-width="1"/>'
+        f'<rect x="11.5" y="11.5" width="{w - 23}" height="{h - 23}" rx="2" fill="none" stroke="{pal.border}" stroke-opacity="0.45" stroke-width="0.75"/>'
+    )
+
+    # Thin ornamental rule with center diamond
+    rule_y = 128
+    ornament = (
+        f'<line x1="160" y1="{rule_y}" x2="432" y2="{rule_y}" stroke="{pal.border}" stroke-width="1"/>'
+        f'<polygon points="450,{rule_y - 4.5} 455.5,{rule_y} 450,{rule_y + 4.5} 444.5,{rule_y}" '
+        f'fill="none" stroke="{pal.accent}" stroke-width="1.1"/>'
+        f'<circle cx="450" cy="{rule_y}" r="1.4" fill="{pal.accent}"/>'
+        f'<line x1="468" y1="{rule_y}" x2="740" y2="{rule_y}" stroke="{pal.border}" stroke-width="1"/>'
+    )
+
+    body_parts = [
+        frame,
+        svg_text(
+            w / 2,
+            35,
+            kicker,
+            fill=pal.muted,
+            font=mono,
+            size=10,
+            weight=600,
+            anchor="middle",
+            letter_spacing="2.4",
+        ),
+        svg_text(
+            w / 2,
+            74,
+            display_title,
+            fill=pal.text,
+            font=SERIF_STACK,
+            size=29,
+            weight=400,
+            anchor="middle",
+            letter_spacing="0.8",
+        ),
+        # Animated serif typing epigraph inside clipPath
+        '<g clip-path="url(#typing-mask)">'
+        + svg_text(
+            w / 2,
+            106,
+            typing_line,
+            fill=pal.accent2,
+            font=SERIF_STACK,
+            size=13,
+            anchor="middle",
+            extra='font-style="italic"',
+        )
+        + "</g>",
+        # Subtle serif blinking cursor traveling directly with the typing reveal
+        f'<g class="caret-track" transform="translate({end_x},0)">'
+        f'<rect class="caret" x="0" y="94" width="1.5" height="15" fill="{pal.accent}"/>'
+        "</g>",
+        ornament,
+        svg_text(
+            w / 2,
+            148,
+            footer_line,
+            fill=pal.muted,
+            font=mono,
+            size=9,
+            anchor="middle",
+            letter_spacing="2.0",
+        ),
+    ]
+
+    defs = (
+        '<clipPath id="typing-mask">'
+        f'<rect class="type-clip" x="{max(24, start_x - 8)}" y="86" width="{est_w + 16}" height="30"/>'
+        "</clipPath>"
+    )
+
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
+        f'role="img" aria-label="{esc(display_title)} — {esc(typing_line)}">'
+        f"<title>{esc(display_title)} field-notebook header</title>"
+        f"<defs>{defs}</defs>"
+        f"<style>{anim_css}</style>"
+        f"{''.join(body_parts)}</svg>"
+    )

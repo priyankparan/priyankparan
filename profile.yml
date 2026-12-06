@@ -109,30 +109,13 @@ links:
   discord: ""
   linkedin: ""
 
-portrait:
-  source: file
-  file: assets/portrait.png
-  crop: [0, 6, 334, 229]
-  mode: dot-matrix
-  grid:
-    cols: 84
-    rows: 56
-    pitch: 5
-  contrast:
-    low_pct: 8
-    high_pct: 97
-    gamma: 1.3
-  palette: source
-
 theme:
-  name: retro-crt
-  accent: "#5eead4"
-  accent2: "#f9a8d4"
-  scanlines: true
+  name: mono
+  accent: "#ffffff"
+  accent2: "#b0b0b0"
+  scanlines: false
   motion: auto
   variants: [dark, light]
-
-favorite: "Ruan Mei"
 
 stats:
   window_days: 365
@@ -146,13 +129,10 @@ automation:
   slow_lane_cron: "17 */6 * * *"
   quiet_hours_utc: []
   publish:
-    mode: generated_branch
+    mode: main
   failure_issue: true
 
 outputs:
   readme: true
   readme_ja: true
   profile_json: true
-  og_image: true
-  resume_pdf: true
-  pages_site: true

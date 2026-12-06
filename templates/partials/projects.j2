@@ -1,7 +1,9 @@
-## Featured projects
+### III. S P E C I M E N S
 
-| Project | What it is | Domain | Stack | Status |
-| :--- | :--- | :--- | :--- | :--- |
+| No. | Specimen | What it is | Domain | Stack | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
 {% for repo in profile.projects %}
-| [{{ repo.name }}]({{ repo.url }}) | {{ repo.summary }} | {{ repo.display_domain }} | {{ repo.display_stack }} | {{ repo.display_status }} |
+| {{ "%02d" | format(loop.index) }} | [{{ repo.name }}]({{ repo.url }}) | {{ repo.summary }} | {{ repo.display_domain }} | {{ repo.display_stack }} | {{ repo.display_status }} |
 {% endfor %}
+
+{{ divider }}

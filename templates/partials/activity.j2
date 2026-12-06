@@ -1,13 +1,17 @@
-## Skills
+### IV. I N S T R U M E N T S &nbsp; &amp; &nbsp; M E T H O D S
 
 {% for group in profile.skill_groups %}
 - **{{ group.name }}:** {{ group.items | join(", ") }}
 {% endfor %}
 
-{{ pictures.languages }}
+{{ divider }}
 
-{% if profile.notes %}
-## Notes
+### V. F I E L D &nbsp; L O G &nbsp; &amp; &nbsp; M E T R I C S
 
-{{ profile.notes.description.strip().rstrip('.') }}: [{{ profile.notes.title }}]({{ profile.notes.url }})
-{% endif %}
+{{ pictures.stats }}
+
+{{ pictures.activity_graph }}
+
+{{ pictures.snake }}
+
+{{ divider }}

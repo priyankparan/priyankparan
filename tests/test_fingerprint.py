@@ -23,12 +23,12 @@ class TestFingerprinting(unittest.TestCase):
         p1 = normalize_profile(self.cfg, self.raw)
         p2 = normalize_profile(self.cfg, copy.deepcopy(self.raw))
         self.assertEqual(
-            compute_fast_fingerprint(self.cfg, p1, self.theme, "abc"),
-            compute_fast_fingerprint(self.cfg, p2, self.theme, "abc"),
+            compute_fast_fingerprint(self.cfg, p1, self.theme),
+            compute_fast_fingerprint(self.cfg, p2, self.theme),
         )
         self.assertEqual(
-            compute_slow_fingerprint(self.cfg, p1, self.theme, "abc"),
-            compute_slow_fingerprint(self.cfg, p2, self.theme, "abc"),
+            compute_slow_fingerprint(self.cfg, p1, self.theme),
+            compute_slow_fingerprint(self.cfg, p2, self.theme),
         )
 
     def test_status_change_triggers_fast_and_slow_lanes(self) -> None:
@@ -37,8 +37,8 @@ class TestFingerprinting(unittest.TestCase):
         raw2["graphql"]["status"]["message"] = "Taping out PCB v2"
         p2 = normalize_profile(self.cfg, raw2)
         self.assertNotEqual(
-            compute_fast_fingerprint(self.cfg, p1, self.theme, "abc"),
-            compute_fast_fingerprint(self.cfg, p2, self.theme, "abc"),
+            compute_fast_fingerprint(self.cfg, p1, self.theme),
+            compute_fast_fingerprint(self.cfg, p2, self.theme),
         )
 
     def test_commit_count_only_changes_slow_lane(self) -> None:
@@ -47,12 +47,12 @@ class TestFingerprinting(unittest.TestCase):
         raw2["graphql"]["contributionsCollection"]["totalCommitContributions"] += 5
         p2 = normalize_profile(self.cfg, raw2)
         self.assertEqual(
-            compute_fast_fingerprint(self.cfg, p1, self.theme, "abc"),
-            compute_fast_fingerprint(self.cfg, p2, self.theme, "abc"),
+            compute_fast_fingerprint(self.cfg, p1, self.theme),
+            compute_fast_fingerprint(self.cfg, p2, self.theme),
         )
         self.assertNotEqual(
-            compute_slow_fingerprint(self.cfg, p1, self.theme, "abc"),
-            compute_slow_fingerprint(self.cfg, p2, self.theme, "abc"),
+            compute_slow_fingerprint(self.cfg, p1, self.theme),
+            compute_slow_fingerprint(self.cfg, p2, self.theme),
         )
 
 

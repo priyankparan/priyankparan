@@ -109,30 +109,9 @@ def validate_against_schema(data: Any, schema: dict[str, Any], path: str = "$") 
 
 def validate_semantic_rules(cfg: dict[str, Any], root: Path) -> list[str]:
     errors: list[str] = []
-    portrait = cfg.get("portrait", {})
-    crop = portrait.get("crop")
-    if crop:
-        x0, y0, x1, y1 = crop
-        if x1 <= x0 or y1 <= y0:
-            errors.append(f"$.portrait.crop: invalid crop box {crop} (x1 must be > x0 and y1 > y0)")
-    if portrait.get("source") == "file":
-        rel = portrait.get("file")
-        if not rel:
-            errors.append("$.portrait.file: required when portrait.source is 'file'")
-        else:
-            p = (root / rel).resolve()
-            if p.exists() and crop:
-                try:
-                    from .render.png_codec import read_png_dimensions
-
-                    w, h = read_png_dimensions(p)
-                    if crop[2] > w or crop[3] > h:
-                        errors.append(f"$.portrait.crop: box {crop} exceeds image bounds ({w}x{h}) for {rel}")
-                except Exception:
-                    pass
-    contrast = portrait.get("contrast", {})
-    if contrast and contrast.get("low_pct", 0) >= contrast.get("high_pct", 100):
-        errors.append("$.portrait.contrast: low_pct must be smaller than high_pct")
+    theme_name = (cfg.get("theme") or {}).get("name")
+    if theme_name and not (root / "themes" / f"{theme_name}.yml").exists():
+        errors.append(f"$.theme.name: theme '{theme_name}' not found in themes/")
     return errors
 
 

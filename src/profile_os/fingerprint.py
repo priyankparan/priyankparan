@@ -28,7 +28,7 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def compute_fast_fingerprint(cfg: dict[str, Any], profile: Profile, theme: Theme, portrait_hash: str) -> str:
+def compute_fast_fingerprint(cfg: dict[str, Any], profile: Profile, theme: Theme) -> str:
     payload = {
         "lane": "fast",
         "config": cfg,
@@ -38,7 +38,6 @@ def compute_fast_fingerprint(cfg: dict[str, Any], profile: Profile, theme: Theme
             "dark": theme.dark.__dict__,
             "light": theme.light.__dict__,
         },
-        "portrait_hash": portrait_hash,
         "identity": {
             "username": profile.identity.username,
             "display_name": profile.identity.display_name,
@@ -67,8 +66,8 @@ def compute_fast_fingerprint(cfg: dict[str, Any], profile: Profile, theme: Theme
     return sha256_text(canonical_json(payload))
 
 
-def compute_slow_fingerprint(cfg: dict[str, Any], profile: Profile, theme: Theme, portrait_hash: str) -> str:
-    fast = compute_fast_fingerprint(cfg, profile, theme, portrait_hash)
+def compute_slow_fingerprint(cfg: dict[str, Any], profile: Profile, theme: Theme) -> str:
+    fast = compute_fast_fingerprint(cfg, profile, theme)
     payload = {
         "lane": "slow",
         "fast": fast,

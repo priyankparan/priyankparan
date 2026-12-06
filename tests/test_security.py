@@ -20,7 +20,7 @@ from profile_os.validate import validate_svg_content
 class TestSecuritySafeguards(unittest.TestCase):
     def test_resolve_confined_path_blocks_traversal_and_null_bytes(self) -> None:
         root = Path(__file__).resolve().parent.parent
-        ok = resolve_confined_path(root, "assets/portrait.png")
+        ok = resolve_confined_path(root, "profile.yml")
         self.assertTrue(str(ok).startswith(str(root.resolve())))
 
         with self.assertRaises(SecurityError):
@@ -28,7 +28,7 @@ class TestSecuritySafeguards(unittest.TestCase):
         with self.assertRaises(SecurityError):
             resolve_confined_path(root, "/etc/passwd")
         with self.assertRaises(SecurityError):
-            resolve_confined_path(root, "assets/portrait.png\x00.txt")
+            resolve_confined_path(root, "profile.yml\x00.txt")
 
     def test_validate_safe_https_url_blocks_ssrf_and_non_https(self) -> None:
         blocked_urls = [

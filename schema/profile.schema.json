@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/priyankparan/priyankparan/schema/profile.schema.json",
-  "title": "Living Profile Engine Configuration",
-  "description": "Schema for profile.yml — single source of truth for profile-os.",
+  "title": "GitHub Profile Configuration",
+  "description": "Schema for profile.yml — single source of truth for the GitHub profile generator.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "identity", "about", "now", "focus", "skills", "projects", "portrait", "theme", "stats", "automation", "outputs"],
+  "required": ["version", "identity", "about", "now", "focus", "skills", "projects", "theme", "stats", "automation", "outputs"],
   "properties": {
     "version": { "type": "integer", "const": 1 },
     "identity": {
@@ -151,43 +151,12 @@
         "linkedin": { "type": "string" }
       }
     },
-    "portrait": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["source", "mode"],
-      "properties": {
-        "source": { "type": "string", "enum": ["file", "avatar", "url"] },
-        "file": { "type": "string" },
-        "url": { "type": "string" },
-        "crop": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "minItems": 4, "maxItems": 4 },
-        "mode": { "type": "string", "enum": ["dot-matrix", "ascii", "pixel", "duotone"] },
-        "grid": {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "cols": { "type": "integer", "minimum": 16, "maximum": 128 },
-            "rows": { "type": "integer", "minimum": 12, "maximum": 96 },
-            "pitch": { "type": "integer", "minimum": 2, "maximum": 16 }
-          }
-        },
-        "contrast": {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "low_pct": { "type": "number", "minimum": 0, "maximum": 40 },
-            "high_pct": { "type": "number", "minimum": 60, "maximum": 100 },
-            "gamma": { "type": "number", "minimum": 0.4, "maximum": 3.0 }
-          }
-        },
-        "palette": { "type": "string", "enum": ["theme", "source"] }
-      }
-    },
     "theme": {
       "type": "object",
       "additionalProperties": false,
       "required": ["name"],
       "properties": {
-        "name": { "type": "string", "enum": ["retro-crt", "ruan-mei", "mono", "custom"] },
+        "name": { "type": "string", "enum": ["mono"] },
         "accent": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
         "accent2": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
         "scanlines": { "type": "boolean" },
@@ -200,7 +169,6 @@
         }
       }
     },
-    "favorite": { "type": "string", "maxLength": 60 },
     "stats": {
       "type": "object",
       "additionalProperties": false,
@@ -237,10 +205,7 @@
       "properties": {
         "readme": { "type": "boolean" },
         "readme_ja": { "type": "boolean" },
-        "profile_json": { "type": "boolean" },
-        "og_image": { "type": "boolean" },
-        "resume_pdf": { "type": "boolean" },
-        "pages_site": { "type": "boolean" }
+        "profile_json": { "type": "boolean" }
       }
     }
   }

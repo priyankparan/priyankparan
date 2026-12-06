@@ -1,4 +1,4 @@
-"""CLI orchestrator for Living Profile Engine: detect | build | publish | doctor | init."""
+"""CLI orchestrator for the GitHub profile generator: detect | build | publish | doctor."""
 
 from __future__ import annotations
 
@@ -16,25 +16,19 @@ from .collectors.github_public import (
     fetch_public_user_and_repos,
 )
 from .collectors.github_rest import CollectorError, GitHubRestClient
-from .collectors.plugins import collect_lastfm, collect_wakatime
 from .config import ConfigError, find_repo_root, list_themes, load_config, load_theme
-from .fingerprint import compute_fast_fingerprint, compute_slow_fingerprint, sha256_file
+from .fingerprint import compute_fast_fingerprint, compute_slow_fingerprint
 from .model import Profile, Theme
 from .normalize import normalize_profile
 from .publish import publish_generated_branch, write_status_reports
 from .render.cards import (
+    render_activity_graph_card,
     render_architecture_card,
-    render_heatmap_card,
-    render_languages_card,
-    render_profile_card,
-    render_projects_card,
+    render_header_card,
+    render_snake_card,
     render_stats_card,
-    render_timeline_card,
 )
-from .render.og import render_og_png
 from .render.readme import render_readme
-from .render.resume import render_resume_pdf
-from .render.site import render_portfolio_site
 from .validate import ValidationResult, validate_svg_content, validate_svg_directory
 
 
@@ -63,7 +57,6 @@ def collect_raw_data(
     except CollectorError:
         if token:
             raise
-        # Preserve authentic byte totals from previous live profile.json if available, else count primary languages
         languages = {}
         lang_by_repo = {}
         prev_pj = root / "assets" / "profile.json"
@@ -95,11 +88,6 @@ def collect_raw_data(
         gql = fetch_public_github_supplement(username, rest, repos)
         data_source = "live-public"
 
-    plugins: dict[str, Any] = {}
-    if lane == "slow":
-        plugins["wakatime"] = collect_wakatime()
-        plugins["lastfm"] = collect_lastfm()
-
     return {
         "data_source": data_source,
         "user": user,
@@ -110,7 +98,7 @@ def collect_raw_data(
         "releases": releases,
         "events": events,
         "commits": commits,
-        "plugins": plugins,
+        "plugins": {},
     }
 
 
@@ -129,33 +117,25 @@ def build_all(
     theme: Theme,
     out_dir: Path,
     lane: str = "slow",
-    portrait_mode: str | None = None,
     write_readme: bool = True,
-    write_site: bool = True,
     write_status: bool = True,
 ) -> tuple[list[ValidationResult], list[str], str, str]:
     out_dir.mkdir(parents=True, exist_ok=True)
-    cache_dir = root / ".cache" / "profile_os"
 
-    portrait_rel = (cfg.get("portrait") or {}).get("file", "assets/portrait.png")
-    portrait_hash = sha256_file((root / portrait_rel).resolve())
-    fast_fp = compute_fast_fingerprint(cfg, profile, theme, portrait_hash)
-    slow_fp = compute_slow_fingerprint(cfg, profile, theme, portrait_hash)
+    fast_fp = compute_fast_fingerprint(cfg, profile, theme)
+    slow_fp = compute_slow_fingerprint(cfg, profile, theme)
 
     variants = list((cfg.get("theme") or {}).get("variants") or ["dark", "light"])
     validations: list[ValidationResult] = []
     outputs: list[str] = []
 
+    motion = (cfg.get("theme") or {}).get("motion", "auto")
     card_builders = {
-        "profile": lambda v: render_profile_card(
-            profile, theme, cfg, root, variant=v, mode_override=portrait_mode, cache_dir=cache_dir
-        ),
+        "header": lambda v: render_header_card(profile, theme, variant=v, motion=motion),
         "architecture": lambda v: render_architecture_card(profile, theme, variant=v),
         "stats": lambda v: render_stats_card(profile, theme, variant=v),
-        "languages": lambda v: render_languages_card(profile, theme, variant=v),
-        "heatmap": lambda v: render_heatmap_card(profile, theme, variant=v),
-        "projects": lambda v: render_projects_card(profile, theme, variant=v),
-        "timeline": lambda v: render_timeline_card(profile, theme, variant=v),
+        "activity-graph": lambda v: render_activity_graph_card(profile, theme, variant=v),
+        "snake": lambda v: render_snake_card(profile, theme, variant=v, motion=motion),
     }
 
     for card_name, builder in card_builders.items():
@@ -187,16 +167,6 @@ def build_all(
         (root / "README.ja.md").write_text(readme_ja, encoding="utf-8")
         outputs.append("README.ja.md")
 
-    if out_cfg.get("og_image", False):
-        og_path = out_dir / "og.png"
-        render_og_png(profile, theme, cfg, root, og_path)
-        outputs.append(_rel_label(og_path, root))
-
-    if out_cfg.get("resume_pdf", False):
-        pdf_path = out_dir / "resume.pdf"
-        render_resume_pdf(profile, pdf_path)
-        outputs.append(_rel_label(pdf_path, root))
-
     if write_status:
         sj, sm = write_status_reports(
             root,
@@ -211,21 +181,6 @@ def build_all(
         )
         outputs.extend([_rel_label(sj, root), _rel_label(sm, root)])
 
-    if write_site and out_cfg.get("pages_site", True):
-        site_html = render_portfolio_site(
-            profile,
-            theme,
-            cfg,
-            root,
-            fast_fp=fast_fp,
-            slow_fp=slow_fp,
-            validations=validations,
-        )
-        site_path = root / "site" / "index.html"
-        site_path.parent.mkdir(parents=True, exist_ok=True)
-        site_path.write_text(site_html, encoding="utf-8")
-        outputs.append("site/index.html")
-
     return validations, outputs, fast_fp, slow_fp
 
 
@@ -235,12 +190,11 @@ def cmd_detect(args: argparse.Namespace) -> int:
     theme = load_theme(root, args.theme or cfg["theme"]["name"], cfg.get("theme"))
     raw = collect_raw_data(cfg, root=root, lane=args.lane)
     profile = normalize_profile(cfg, raw)
-    portrait_hash = sha256_file((root / cfg["portrait"].get("file", "assets/portrait.png")).resolve())
 
     fp = (
-        compute_fast_fingerprint(cfg, profile, theme, portrait_hash)
+        compute_fast_fingerprint(cfg, profile, theme)
         if args.lane == "fast"
-        else compute_slow_fingerprint(cfg, profile, theme, portrait_hash)
+        else compute_slow_fingerprint(cfg, profile, theme)
     )
 
     prev_fp = ""
@@ -267,9 +221,6 @@ def cmd_build(args: argparse.Namespace) -> int:
     cfg = load_config(root)
     theme = load_theme(root, args.theme or cfg["theme"]["name"], cfg.get("theme"))
     raw = collect_raw_data(cfg, root=root, lane=args.lane)
-    cache_dir = root / ".cache" / "profile_os"
-    cache_dir.mkdir(parents=True, exist_ok=True)
-    (cache_dir / "last_raw.json").write_text(json.dumps(raw, sort_keys=True), encoding="utf-8")
     profile = normalize_profile(cfg, raw)
     out_dir = (root / args.out).resolve() if args.out else (root / "assets")
 
@@ -280,7 +231,6 @@ def cmd_build(args: argparse.Namespace) -> int:
         theme=theme,
         out_dir=out_dir,
         lane=args.lane,
-        portrait_mode=args.portrait_mode,
     )
     print(
         f"profile-os build ok · theme={theme.name} · source={profile.data_source} · "
@@ -292,7 +242,7 @@ def cmd_build(args: argparse.Namespace) -> int:
 def cmd_publish(args: argparse.Namespace) -> int:
     root = find_repo_root()
     cfg = load_config(root)
-    mode = args.mode or ((cfg.get("automation") or {}).get("publish") or {}).get("mode", "generated_branch")
+    mode = args.mode or ((cfg.get("automation") or {}).get("publish") or {}).get("mode", "main")
     if mode == "main":
         print("publish mode is 'main'; commit generated files directly in workflow step.")
         return 0
@@ -320,7 +270,7 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     else:
         for t in themes:
             load_theme(root, t, cfg.get("theme") if cfg else None)
-        print(f"[ok] {len(themes)} themes validated: {', '.join(themes)}")
+        print(f"[ok] {len(themes)} theme validated: {', '.join(themes)}")
 
     assets_dir = root / "assets"
     if assets_dir.exists():
@@ -337,18 +287,8 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     return 0
 
 
-def cmd_init(args: argparse.Namespace) -> int:
-    root = find_repo_root()
-    target = root / "profile.yml"
-    if target.exists() and not args.force:
-        print(f"{target} already exists (use --force to overwrite)")
-        return 1
-    print(f"profile.yml ready at {target}")
-    return 0
-
-
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="profile-os", description="Living Profile Engine CLI")
+    parser = argparse.ArgumentParser(prog="profile-os", description="GitHub Profile Generator CLI")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_det = sub.add_parser("detect", help="Compute fast/slow lane fingerprint and check for changes")
@@ -357,10 +297,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_det.add_argument("--github-output", action="store_true")
     p_det.set_defaults(func=cmd_detect)
 
-    p_bld = sub.add_parser("build", help="Generate SVGs, READMEs, profile.json, og.png, résumé, and site")
+    p_bld = sub.add_parser("build", help="Generate GitHub profile SVGs, READMEs, profile.json, and STATUS")
     p_bld.add_argument("--lane", choices=["fast", "slow"], default="slow")
     p_bld.add_argument("--theme", default=None)
-    p_bld.add_argument("--portrait-mode", choices=["dot-matrix", "ascii", "pixel", "duotone"], default=None)
     p_bld.add_argument("--out", default="assets")
     p_bld.set_defaults(func=cmd_build)
 
@@ -370,13 +309,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_pub.add_argument("--dry-run", action="store_true")
     p_pub.set_defaults(func=cmd_publish)
 
-    p_doc = sub.add_parser("doctor", help="Validate profile.yml, themes, and generated SVGs")
+    p_doc = sub.add_parser("doctor", help="Validate profile.yml, theme, and generated SVGs")
     p_doc.add_argument("--strict", action="store_true")
     p_doc.set_defaults(func=cmd_doctor)
-
-    p_ini = sub.add_parser("init", help="Check or initialize profile.yml")
-    p_ini.add_argument("--force", action="store_true")
-    p_ini.set_defaults(func=cmd_init)
 
     return parser
 

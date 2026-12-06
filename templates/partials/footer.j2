@@ -1,6 +1,9 @@
-## Contact
+### VI. N O T E S &nbsp; &amp; &nbsp; C O R R E S P O N D E N C E
 
-{{ contact_line }}
+{% if profile.notes %}
+- **Study vault:** {{ profile.notes.description.strip().rstrip('.') }}: [{{ profile.notes.title }}]({{ profile.notes.url }})
+{% endif %}
+- **Contact:** {{ contact_line }}
 
 ---
 

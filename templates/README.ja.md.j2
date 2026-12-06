@@ -1,13 +1,13 @@
-# {{ profile.identity.headline }}
+{{ pictures.header }}
 
-{{ profile.about_short }}
-
-## プロフィール
+### I. A B S T R A C T &nbsp;·&nbsp; 概要
 
 {{ profile.about_long }}
 
+{{ divider }}
+
 {% if profile.building %}
-## 現在開発中
+### II. C U R R E N T &nbsp; O B S E R V A T I O N &nbsp;·&nbsp; 現在開発中
 
 - **{{ profile.building.project }}**: {{ profile.building.summary }}（[リポジトリ]({{ profile.building.repo }})）
 - **状況**: {{ profile.building.status }}
@@ -19,33 +19,44 @@
 {% endif %}
 
 {{ pictures.architecture }}
+
+{{ divider }}
 {% endif %}
 
-## 注目のプロジェクト
+### III. S P E C I M E N S &nbsp;·&nbsp; プロジェクト
 
-| Project | 概要 | Domain | Stack | Status |
-| :--- | :--- | :--- | :--- | :--- |
+| No. | Specimen | 概要 | Domain | Stack | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
 {% for repo in profile.projects %}
-| [{{ repo.name }}]({{ repo.url }}) | {{ repo.summary }} | {{ repo.display_domain }} | {{ repo.display_stack }} | {{ repo.display_status }} |
+| {{ "%02d" | format(loop.index) }} | [{{ repo.name }}]({{ repo.url }}) | {{ repo.summary }} | {{ repo.display_domain }} | {{ repo.display_stack }} | {{ repo.display_status }} |
 {% endfor %}
 
-## スキル
+{{ divider }}
+
+### IV. I N S T R U M E N T S &nbsp; &amp; &nbsp; M E T H O D S &nbsp;·&nbsp; 技術
 
 {% for group in profile.skill_groups %}
 - **{{ group.name }}:** {{ group.items | join(", ") }}
 {% endfor %}
 
-{{ pictures.languages }}
+{{ divider }}
+
+### V. F I E L D &nbsp; L O G &nbsp; &amp; &nbsp; M E T R I C S &nbsp;·&nbsp; 活動記録
+
+{{ pictures.stats }}
+
+{{ pictures.activity_graph }}
+
+{{ pictures.snake }}
+
+{{ divider }}
+
+### VI. N O T E S &nbsp; &amp; &nbsp; C O R R E S P O N D E N C E &nbsp;·&nbsp; ノートと連絡先
 
 {% if profile.notes %}
-## ノート
-
-{{ profile.notes.description.strip().rstrip('.') }}: [{{ profile.notes.title }}]({{ profile.notes.url }})
+- **Study vault:** {{ profile.notes.description.strip().rstrip('.') }}: [{{ profile.notes.title }}]({{ profile.notes.url }})
 {% endif %}
-
-## 連絡先
-
-{{ contact_line }}
+- **Contact:** {{ contact_line }}
 
 ---
 

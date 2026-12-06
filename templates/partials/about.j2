@@ -1,9 +1,11 @@
-## About
+### I. A B S T R A C T
 
 {{ profile.about_long }}
 
+{{ divider }}
+
 {% if profile.building %}
-## Currently building
+### II. C U R R E N T &nbsp; O B S E R V A T I O N
 
 - **{{ profile.building.project }}**: {{ profile.building.summary }} ([repo]({{ profile.building.repo }})).
 - **Status**: {{ profile.building.status }}
@@ -15,4 +17,6 @@
 {% endif %}
 
 {{ pictures.architecture }}
+
+{{ divider }}
 {% endif %}
