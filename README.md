@@ -21,6 +21,18 @@ I study electronics and communication engineering and build hardware you can tes
 ### III. F I E L D &nbsp; L O G &nbsp; &amp; &nbsp; M E T R I C S
 
 <picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/github-stats-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/github-stats.svg">
+  <img src="./assets/github-stats.svg" alt="priyankparan monochrome GitHub Readme Stats showing commits, PRs, and top languages" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/heatmap-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/heatmap.svg">
+  <img src="./assets/heatmap.svg" alt="priyankparan monochrome 365-day contribution activity calendar heatmap" width="100%">
+</picture>
+
+<picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/stats.svg">
   <img src="./assets/stats.svg" alt="priyankparan monochrome 365-day contribution statistics, streak, and weekday cadence" width="100%">
