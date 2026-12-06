@@ -12,9 +12,13 @@ import html as html_lib
 import re
 import urllib.error
 import urllib.request
+import xml.etree.ElementTree as ET
 from typing import Any
 
+from ..security import read_bounded_response
 from .github_rest import CollectorError, GitHubRestClient
+
+MAX_PUBLIC_PAGE_BYTES = 4 * 1024 * 1024
 
 
 def _fetch_html(url: str, timeout: int = 20) -> str:
@@ -22,13 +26,13 @@ def _fetch_html(url: str, timeout: int = 20) -> str:
         url,
         headers={
             "User-Agent": "Mozilla/5.0 (compatible; profile-os/1.0)",
-            "Accept": "text/html,application/xhtml+xml",
+            "Accept": "text/html,application/xhtml+xml,application/atom+xml",
         },
     )
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return resp.read().decode("utf-8", errors="replace")
-    except (urllib.error.URLError, TimeoutError) as exc:
+            return read_bounded_response(resp, MAX_PUBLIC_PAGE_BYTES).decode("utf-8", errors="replace")
+    except (urllib.error.URLError, TimeoutError, ValueError) as exc:
         raise CollectorError(f"Failed to fetch public GitHub page {url}: {exc}") from exc
 
 
@@ -60,7 +64,6 @@ def parse_contributions_html(page_html: str) -> tuple[int, list[dict[str, Any]]]
         gh_weekday = (parsed_date.weekday() + 1) % 7  # 0=Sun..6=Sat
         days.append({"date": dt, "contributionCount": day_counts[dt], "weekday": gh_weekday})
 
-    # Prefer the exact sum of parsed daily cells (matches GitHub's header)
     total = sum(d["contributionCount"] for d in days)
     return total, days
 
@@ -94,6 +97,118 @@ def parse_profile_status_html(profile_html: str) -> dict[str, Any]:
     }
 
 
+def parse_repos_html(username: str, repos_html: str) -> list[dict[str, Any]]:
+    """Parse authentic public repositories from https://github.com/{username}?tab=repositories."""
+    repos: list[dict[str, Any]] = []
+    blocks = re.split(r'<li\b[^>]*itemprop="owns"', repos_html)[1:]
+    for block in blocks:
+        name_m = re.search(r'itemprop="name codeRepository"[^>]*>\s*([^<\s]+)\s*<', block)
+        if not name_m:
+            continue
+        name = html_lib.unescape(name_m.group(1)).strip()
+        desc_m = re.search(r'itemprop="description"[^>]*>(.*?)</p>', block, flags=re.DOTALL)
+        desc = " ".join(html_lib.unescape(re.sub(r"<[^>]+>", " ", desc_m.group(1))).split()) if desc_m else ""
+        lang_m = re.search(r'itemprop="programmingLanguage"[^>]*>([^<]+)<', block)
+        lang = html_lib.unescape(lang_m.group(1)).strip() if lang_m else ""
+        dt_m = re.search(r'datetime="([^"]+)"', block)
+        pushed_at = dt_m.group(1).strip() if dt_m else ""
+        stars_m = re.search(r'/stargazers"[^>]*>.*?([\d,]+)\s*</a>', block, flags=re.DOTALL)
+        stars = int(stars_m.group(1).replace(",", "")) if stars_m else 0
+        topics = [
+            html_lib.unescape(t).strip()
+            for t in re.findall(r'class="topic-tag[^"]*"[^>]*>\s*([^<\s]+)\s*<', block)
+            if t.strip()
+        ]
+        repos.append(
+            {
+                "name": name,
+                "full_name": f"{username}/{name}",
+                "description": desc,
+                "html_url": f"https://github.com/{username}/{name}",
+                "stargazers_count": stars,
+                "forks_count": 0,
+                "language": lang or None,
+                "pushed_at": pushed_at,
+                "fork": False,
+                "archived": False,
+                "topics": topics,
+            }
+        )
+    return repos
+
+
+def fetch_public_user_and_repos(username: str) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Fetch authentic public GitHub user profile and repository list directly from GitHub HTML."""
+    profile_html = _fetch_html(f"https://github.com/{username}")
+    repos_html = _fetch_html(f"https://github.com/{username}?tab=repositories")
+    repos = parse_repos_html(username, repos_html)
+    if not repos:
+        raise CollectorError(f"Could not parse public repositories for {username!r}")
+
+    name_m = re.search(r'itemprop="name"[^>]*>\s*([^<]+?)\s*<', profile_html)
+    avatar_m = re.search(r'property="og:image"[^>]*content="([^"]+)"', profile_html)
+    followers_m = re.search(r'tab=followers"[^>]*>.*?<span[^>]*class="text-bold[^"]*"[^>]*>([\d,]+)</span>', profile_html, flags=re.DOTALL)
+    user = {
+        "login": username,
+        "name": html_lib.unescape(name_m.group(1)).strip() if name_m else username,
+        "bio": "",
+        "location": "",
+        "blog": "",
+        "avatar_url": html_lib.unescape(avatar_m.group(1)).strip() if avatar_m else f"https://avatars.githubusercontent.com/{username}",
+        "public_repos": len(repos),
+        "followers": int(followers_m.group(1).replace(",", "")) if followers_m else 0,
+    }
+    return user, repos
+
+
+def fetch_public_commits_atom(
+    repos: list[dict[str, Any]],
+    *,
+    per_repo: int = 8,
+    skip_bots: bool = True,
+) -> list[dict[str, Any]]:
+    """Fetch authentic commit messages and dates from GitHub's official public Atom feeds."""
+    commits: list[dict[str, Any]] = []
+    ns = {"a": "http://www.w3.org/2005/Atom"}
+    for repo in sorted(repos, key=lambda r: r.get("pushed_at") or "", reverse=True)[:8]:
+        full_name = repo["full_name"]
+        try:
+            raw_xml = _fetch_html(f"https://github.com/{full_name}/commits.atom", timeout=15)
+            head = raw_xml[:4096].lower()
+            if "<!doctype" in head or "<!entity" in head:
+                continue
+            root = ET.fromstring(raw_xml.encode("utf-8"))
+        except Exception:
+            continue
+        for entry in root.findall("a:entry", ns)[:per_repo]:
+            msg = (entry.findtext("a:title", "", ns) or "").splitlines()[0].strip()
+            author_name = (entry.findtext("a:author/a:name", "", ns) or "").strip()
+            updated = (entry.findtext("a:updated", "", ns) or "").strip()
+            link_el = entry.find("a:link", ns)
+            url = link_el.attrib.get("href", "") if link_el is not None else repo.get("html_url", "")
+            sha_m = re.search(r"/commit/([0-9a-f]{7,40})", url)
+            sha = sha_m.group(1)[:7] if sha_m else ""
+            if not msg:
+                continue
+            if skip_bots and (
+                "[bot]" in author_name.lower()
+                or msg.lower().startswith("chore(profile-os):")
+                or msg.lower() == "update profile svgs"
+            ):
+                continue
+            commits.append(
+                {
+                    "repo": repo["name"],
+                    "sha": sha,
+                    "message": msg,
+                    "date": updated,
+                    "url": url,
+                }
+            )
+    commits.sort(key=lambda c: c.get("date", ""), reverse=True)
+    return commits
+
+
 def fetch_public_github_supplement(
     username: str,
     rest: GitHubRestClient,
@@ -107,7 +222,6 @@ def fetch_public_github_supplement(
     pinned_names = parse_pinned_repos_html(profile_html)
     status = parse_profile_status_html(profile_html)
 
-    # Authentic public PR & issue counts via GitHub Search API
     pr_count = 0
     issue_count = 0
     try:

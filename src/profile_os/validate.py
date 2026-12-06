@@ -9,6 +9,7 @@ from pathlib import Path
 
 DEFAULT_BUDGETS_KB: dict[str, int] = {
     "profile": 360,
+    "architecture": 48,
     "stats": 48,
     "languages": 48,
     "heatmap": 96,

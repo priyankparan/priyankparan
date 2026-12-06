@@ -71,6 +71,30 @@ class Identity:
     avatar_url: str
     languages: tuple[str, ...]
     favorite: str
+    headline: str = ""
+
+
+@dataclass(frozen=True)
+class BuildingFocus:
+    project: str
+    repo: str
+    summary: str
+    status: str
+    next_step: str = ""
+    ethics_note: str = ""
+
+
+@dataclass(frozen=True)
+class SkillGroup:
+    name: str
+    items: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class NotesVault:
+    title: str
+    url: str
+    description: str
 
 
 @dataclass(frozen=True)
@@ -88,11 +112,26 @@ class Repo:
     pinned: bool = False
     badge: str = ""
     blurb: str = ""
+    domain: str = ""
+    stack: str = ""
+    status: str = ""
     languages: dict[str, int] = field(default_factory=dict)
 
     @property
     def summary(self) -> str:
-        return self.blurb or self.description or "Repository on GitHub"
+        return self.blurb or self.description or "Public repository on GitHub"
+
+    @property
+    def display_domain(self) -> str:
+        return self.domain or self.badge.title() or "Project"
+
+    @property
+    def display_stack(self) -> str:
+        return self.stack or self.primary_language or "—"
+
+    @property
+    def display_status(self) -> str:
+        return self.status or "Active"
 
 
 @dataclass(frozen=True)
@@ -152,6 +191,9 @@ class Profile:
     stats: Stats
     activity: tuple[ActivityItem, ...]
     links: dict[str, str]
+    building: BuildingFocus | None = None
+    skill_groups: tuple[SkillGroup, ...] = ()
+    notes: NotesVault | None = None
     plugins: dict[str, Any] = field(default_factory=dict)
     data_source: str = "live"
 
@@ -162,6 +204,7 @@ class Profile:
             "identity": {
                 "username": self.identity.username,
                 "display_name": self.identity.display_name,
+                "headline": self.identity.headline,
                 "tagline": self.identity.tagline,
                 "class": self.identity.role_class,
                 "os": self.identity.os_label,
@@ -176,9 +219,12 @@ class Profile:
                 "favorite": self.identity.favorite,
             },
             "about": {"short": self.about_short, "long": self.about_long},
+            "building": asdict(self.building) if self.building else None,
             "now": asdict(self.status),
             "focus": [{"name": f.name, "tags": list(f.tags)} for f in self.focus],
+            "skill_groups": [{"name": g.name, "items": list(g.items)} for g in self.skill_groups],
             "skills": [asdict(s) for s in self.skills],
+            "notes": asdict(self.notes) if self.notes else None,
             "projects": [
                 {
                     "name": p.name,
@@ -189,6 +235,9 @@ class Profile:
                     "forks": p.forks,
                     "language": p.primary_language,
                     "badge": p.badge,
+                    "domain": p.display_domain,
+                    "stack": p.display_stack,
+                    "status": p.display_status,
                     "topics": list(p.topics),
                     "pushed_at": p.pushed_at,
                 }

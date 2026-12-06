@@ -1,17 +1,13 @@
-### Activity, Stats & Heatmap
+## Skills
 
-{{ pictures.stats }}
+{% for group in profile.skill_groups %}
+- **{{ group.name }}:** {{ group.items | join(", ") }}
+{% endfor %}
 
 {{ pictures.languages }}
 
-{{ pictures.heatmap }}
+{% if profile.notes %}
+## Notes
 
-{{ pictures.timeline }}
-
-<details>
-<summary>Accessible text breakdown (screen-reader &amp; search friendly)</summary>
-
-- **365-day Contributions**: {{ "{:,}".format(profile.stats.contributions) }} (Commits: {{ "{:,}".format(profile.stats.commits) }}, PRs: {{ profile.stats.prs }}, Issues: {{ profile.stats.issues }})
-- **Streak & Level**: {{ profile.stats.current_streak }}d current · {{ profile.stats.longest_streak }}d best · LV.{{ profile.stats.level }}
-
-</details>
+{{ profile.notes.description.strip().rstrip('.') }}: [{{ profile.notes.title }}]({{ profile.notes.url }})
+{% endif %}

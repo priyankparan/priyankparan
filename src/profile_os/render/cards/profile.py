@@ -113,7 +113,7 @@ def render_profile_card(
     rows = [
         ("OS", truncate(profile.identity.os_label, 34)),
         ("CLASS", truncate(profile.identity.role_class, 34)),
-        ("STACK", truncate(profile.identity.stack, 34)),
+        ("STACK", truncate(profile.identity.stack, 38)),
         ("EDITOR", truncate(profile.identity.editor, 34)),
         ("COMMITS", f"{fmt_int(profile.stats.contributions)} / 365d"),
         ("REPOS", f"{profile.stats.repos} · {profile.stats.stars} stars · {profile.stats.followers} followers"),

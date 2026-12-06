@@ -10,7 +10,11 @@ from pathlib import Path
 from typing import Any
 
 from .collectors.github_graphql import fetch_graphql_profile
-from .collectors.github_public import fetch_public_github_supplement
+from .collectors.github_public import (
+    fetch_public_commits_atom,
+    fetch_public_github_supplement,
+    fetch_public_user_and_repos,
+)
 from .collectors.github_rest import CollectorError, GitHubRestClient
 from .collectors.plugins import collect_lastfm, collect_wakatime
 from .config import ConfigError, find_repo_root, list_themes, load_config, load_theme
@@ -19,6 +23,7 @@ from .model import Profile, Theme
 from .normalize import normalize_profile
 from .publish import publish_generated_branch, write_status_reports
 from .render.cards import (
+    render_architecture_card,
     render_heatmap_card,
     render_languages_card,
     render_profile_card,
@@ -45,12 +50,43 @@ def collect_raw_data(
     cache_dir = root / ".cache" / "profile_os"
     rest = GitHubRestClient(token=token, cache_dir=cache_dir)
 
-    user = rest.fetch_user(username)
-    repos = rest.fetch_repos(username)
-    languages, lang_by_repo = rest.fetch_languages(repos)
+    try:
+        user = rest.fetch_user(username)
+        repos = rest.fetch_repos(username)
+    except CollectorError:
+        if token:
+            raise
+        user, repos = fetch_public_user_and_repos(username)
+
+    try:
+        languages, lang_by_repo = rest.fetch_languages(repos)
+    except CollectorError:
+        if token:
+            raise
+        # Preserve authentic byte totals from previous live profile.json if available, else count primary languages
+        languages = {}
+        lang_by_repo = {}
+        prev_pj = root / "assets" / "profile.json"
+        if prev_pj.exists():
+            try:
+                prev_langs = (json.loads(prev_pj.read_text(encoding="utf-8")).get("stats") or {}).get("languages") or {}
+                if isinstance(prev_langs, dict) and prev_langs:
+                    languages = {str(k): int(v) for k, v in prev_langs.items()}
+            except Exception:
+                languages = {}
+        if not languages:
+            for r in repos:
+                lg = r.get("language")
+                if lg:
+                    languages[lg] = languages.get(lg, 0) + 1
+
     releases = rest.fetch_latest_releases(repos, limit=6) if lane == "slow" else []
     events = rest.fetch_public_events(username) if lane == "slow" else []
-    commits = rest.fetch_recent_commits(repos, per_repo=8, skip_bots=True) if lane == "slow" else []
+    commits: list[dict[str, Any]] = []
+    if lane == "slow":
+        commits = rest.fetch_recent_commits(repos, per_repo=8, skip_bots=True)
+        if not commits:
+            commits = fetch_public_commits_atom(repos, per_repo=8, skip_bots=True)
 
     if token:
         gql = fetch_graphql_profile(username, token, window_days=int(cfg["stats"]["window_days"]))
@@ -114,6 +150,7 @@ def build_all(
         "profile": lambda v: render_profile_card(
             profile, theme, cfg, root, variant=v, mode_override=portrait_mode, cache_dir=cache_dir
         ),
+        "architecture": lambda v: render_architecture_card(profile, theme, variant=v),
         "stats": lambda v: render_stats_card(profile, theme, variant=v),
         "languages": lambda v: render_languages_card(profile, theme, variant=v),
         "heatmap": lambda v: render_heatmap_card(profile, theme, variant=v),

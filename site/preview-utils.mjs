@@ -6,6 +6,7 @@ import path from "node:path";
 
 export const ALLOWED_CARDS = new Set([
   "profile",
+  "architecture",
   "stats",
   "languages",
   "heatmap",

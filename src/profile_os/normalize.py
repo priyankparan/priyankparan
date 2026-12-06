@@ -8,12 +8,15 @@ from .derive.activity import build_activity_timeline
 from .derive.skills import derive_skills
 from .derive.streaks import compute_streaks_and_level
 from .model import (
+    BuildingFocus,
     ContributionDay,
     FocusArea,
     GitHubStatus,
     Identity,
+    NotesVault,
     Profile,
     Repo,
+    SkillGroup,
     Stats,
 )
 
@@ -48,6 +51,7 @@ def normalize_profile(cfg: dict[str, Any], raw: dict[str, Any]) -> Profile:
     identity = Identity(
         username=username,
         display_name=display_name,
+        headline=id_cfg.get("headline") or f"{display_name} (@{username})",
         tagline=id_cfg.get("tagline", ""),
         role_class=id_cfg.get("class", ""),
         os_label=id_cfg.get("os", "Linux"),
@@ -126,6 +130,9 @@ def normalize_profile(cfg: dict[str, Any], raw: dict[str, Any]) -> Profile:
                 pinned=False,
                 badge=str(ov.get("badge", "")),
                 blurb=str(ov.get("blurb", "")),
+                domain=str(ov.get("domain", "")),
+                stack=str(ov.get("stack", "")),
+                status=str(ov.get("status", "")),
                 languages=lang_by_repo.get(full_name, {}),
             )
         )
@@ -164,12 +171,17 @@ def normalize_profile(cfg: dict[str, Any], raw: dict[str, Any]) -> Profile:
                     pinned=True,
                     badge=str(ov.get("badge", "")),
                     blurb=str(ov.get("blurb", "")),
+                    domain=str(ov.get("domain", "")),
+                    stack=str(ov.get("stack", "")),
+                    status=str(ov.get("status", "")),
                     languages=lang_by_repo.get(node.get("nameWithOwner") or f"{username}/{name}", {}),
                 )
             )
             seen_names.add(name)
 
-    for repo in sorted(all_repos, key=lambda r: (r.stars, r.pushed_at), reverse=True):
+    # Order featured projects with configured pin_overrides order first (e.g. flagship PocketNet -> my-notes -> System-Scripts)
+    override_order = {name: idx for idx, name in enumerate(overrides.keys())}
+    for repo in sorted(all_repos, key=lambda r: (override_order.get(r.name, 999), -r.stars, r.name)):
         if len(featured) >= int(proj_cfg.get("max", 6)):
             break
         if repo.name in hidden or repo.name in seen_names:
@@ -177,6 +189,7 @@ def normalize_profile(cfg: dict[str, Any], raw: dict[str, Any]) -> Profile:
         featured.append(repo)
         seen_names.add(repo.name)
 
+    featured.sort(key=lambda r: (override_order.get(r.name, 999), -r.stars, r.name))
     featured = featured[: int(proj_cfg.get("max", 6))]
 
     languages = dict(raw.get("languages") or {})
@@ -209,6 +222,36 @@ def normalize_profile(cfg: dict[str, Any], raw: dict[str, Any]) -> Profile:
     )
     focus = tuple(FocusArea(name=f["name"], tags=tuple(f["tags"])) for f in cfg["focus"])
 
+    bld_cfg = cfg.get("building") or {}
+    building = (
+        BuildingFocus(
+            project=str(bld_cfg.get("project", "")),
+            repo=str(bld_cfg.get("repo", "")),
+            summary=str(bld_cfg.get("summary", "")),
+            status=str(bld_cfg.get("status", "")),
+            next_step=str(bld_cfg.get("next_step", "")),
+            ethics_note=str(bld_cfg.get("ethics_note", "")),
+        )
+        if bld_cfg.get("project")
+        else None
+    )
+
+    skill_groups = tuple(
+        SkillGroup(name=str(g["name"]), items=tuple(str(it) for it in g.get("items") or ()))
+        for g in (cfg.get("skill_groups") or ())
+    )
+
+    notes_cfg = cfg.get("notes") or {}
+    notes = (
+        NotesVault(
+            title=str(notes_cfg.get("title", "")),
+            url=str(notes_cfg.get("url", "")),
+            description=str(notes_cfg.get("description", "")),
+        )
+        if notes_cfg.get("title") and notes_cfg.get("url")
+        else None
+    )
+
     return Profile(
         identity=identity,
         about_short=cfg["about"]["short"],
@@ -220,6 +263,9 @@ def normalize_profile(cfg: dict[str, Any], raw: dict[str, Any]) -> Profile:
         stats=stats,
         activity=activity,
         links=links_cfg,
+        building=building,
+        skill_groups=skill_groups,
+        notes=notes,
         plugins=raw.get("plugins") or {},
         data_source=str(raw.get("data_source", "live")),
     )

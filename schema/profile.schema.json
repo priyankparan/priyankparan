@@ -15,6 +15,7 @@
       "properties": {
         "username": { "type": "string", "minLength": 1, "maxLength": 39, "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$" },
         "display_name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "headline": { "type": "string", "maxLength": 120 },
         "tagline": { "type": "string", "maxLength": 120 },
         "class": { "type": "string", "maxLength": 80 },
         "os": { "type": "string", "maxLength": 80 },
@@ -96,11 +97,48 @@
             "additionalProperties": false,
             "properties": {
               "blurb": { "type": "string", "maxLength": 160 },
-              "badge": { "type": "string", "maxLength": 20 }
+              "badge": { "type": "string", "maxLength": 20 },
+              "domain": { "type": "string", "maxLength": 40 },
+              "stack": { "type": "string", "maxLength": 80 },
+              "status": { "type": "string", "maxLength": 24 }
             }
           }
         },
         "hide": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "building": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "project": { "type": "string", "maxLength": 60 },
+        "repo": { "type": "string", "maxLength": 200 },
+        "summary": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "maxLength": 200 },
+        "next_step": { "type": "string", "maxLength": 200 },
+        "ethics_note": { "type": "string", "maxLength": 240 }
+      }
+    },
+    "skill_groups": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "items"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+          "items": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 60 }, "maxItems": 10 }
+        }
+      }
+    },
+    "notes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string", "maxLength": 60 },
+        "url": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 280 }
       }
     },
     "links": {

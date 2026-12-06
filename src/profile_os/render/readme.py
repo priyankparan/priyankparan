@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from ..model import Profile, Theme
+from ..security import sanitize_http_url
 
 try:
     import jinja2 as _jinja2  # type: ignore[import-not-found]
@@ -25,6 +26,29 @@ def _picture_block(card: str, alt: str, asset_base: str) -> str:
     )
 
 
+def _build_contact_line(profile: Profile) -> str:
+    links = profile.links or {}
+    parts: list[str] = []
+
+    gh = sanitize_http_url(links.get("github", f"https://github.com/{profile.identity.username}"))
+    if gh:
+        parts.append(f"[GitHub (@{profile.identity.username})]({gh})")
+
+    linkedin = sanitize_http_url(links.get("linkedin", ""))
+    if linkedin:
+        parts.append(f"[LinkedIn]({linkedin})")
+
+    email = (links.get("email") or "").strip()
+    if email and "@" in email and not any(ch in email for ch in (" ", "<", ">", "\n", "\r")):
+        parts.append(f"[Email](mailto:{email})")
+
+    website = sanitize_http_url(links.get("website", ""))
+    if website:
+        parts.append(f"[Portfolio]({website})")
+
+    return " · ".join(parts)
+
+
 def render_readme(
     profile: Profile,
     theme: Theme,
@@ -36,43 +60,51 @@ def render_readme(
 ) -> str:
     templates_dir = root / "templates"
     template_name = "README.ja.md.j2" if lang == "ja" else "README.md.j2"
+    base = asset_base.rstrip("/")
+    proj_name = profile.building.project if profile.building else "PocketNet"
 
     context = {
         "profile": profile,
         "theme": theme,
         "cfg": cfg,
-        "asset_base": asset_base.rstrip("/"),
+        "asset_base": base,
         "lang": lang,
+        "contact_line": _build_contact_line(profile),
         "pictures": {
             "profile": _picture_block(
                 "profile",
-                f"{profile.identity.display_name} (@{profile.identity.username}) retro profile card",
-                asset_base.rstrip("/"),
+                f"{profile.identity.display_name} (@{profile.identity.username}) profile card",
+                base,
+            ),
+            "architecture": _picture_block(
+                "architecture",
+                f"{proj_name} v1 system block diagram showing USB-C power, ESP32-S3 core, Wi-Fi/BLE passive discovery, UART/I2C/GPIO diagnostics, display interface, and optional Python companion",
+                base,
             ),
             "stats": _picture_block(
                 "stats",
                 f"{profile.identity.username} 365-day contribution statistics and weekly cadence",
-                asset_base.rstrip("/"),
+                base,
             ),
             "languages": _picture_block(
                 "languages",
-                f"{profile.identity.username} programming language breakdown",
-                asset_base.rstrip("/"),
+                f"{profile.identity.username} top repository languages breakdown",
+                base,
             ),
             "heatmap": _picture_block(
                 "heatmap",
                 f"{profile.identity.username} 365-day contribution heatmap",
-                asset_base.rstrip("/"),
+                base,
             ),
             "projects": _picture_block(
                 "projects",
-                f"{profile.identity.username} pinned and featured GitHub repositories",
-                asset_base.rstrip("/"),
+                f"{profile.identity.username} featured GitHub repositories",
+                base,
             ),
             "timeline": _picture_block(
                 "timeline",
-                f"{profile.identity.username} recent GitHub activity timeline",
-                asset_base.rstrip("/"),
+                f"{profile.identity.username} recent GitHub commit activity",
+                base,
             ),
         },
     }
@@ -92,88 +124,89 @@ def render_readme(
 def _render_readme_fallback(ctx: dict[str, Any]) -> str:
     p: Profile = ctx["profile"]
     pics: dict[str, str] = ctx["pictures"]
+    contact_line: str = ctx["contact_line"]
     is_ja = ctx["lang"] == "ja"
 
-    lang_nav = (
-        "[English](./README.md) · **日本語** · [Status & Health](./STATUS.md) · [profile.json](./assets/profile.json)"
-        if is_ja
-        else "**English** · [日本語](./README.ja.md) · [Status & Health](./STATUS.md) · [profile.json](./assets/profile.json)"
-    )
-
     lines: list[str] = [
-        f'<div align="center">\n\n{lang_nav}\n\n{pics["profile"]}\n\n</div>',
+        f"# {p.identity.headline}",
+        "",
+        p.about_short,
+        "",
+        "## プロフィール" if is_ja else "## About",
+        "",
+        p.about_long,
         "",
     ]
 
-    if is_ja:
-        lines.extend(
-            [
-                f"## {p.identity.display_name} (`@{p.identity.username}`)",
-                "",
-                f"> **{p.identity.role_class}** — {p.about_short}",
-                "",
-                f"- **現在のステータス**: `{p.status.display_text}`",
-                f"- **環境**: {p.identity.os_label} · エディタ: `{p.identity.editor}`",
-                f"- **技術スタック**: {p.identity.stack}",
-                "",
-                "### 注力分野",
-                "",
-            ]
-        )
-    else:
-        lines.extend(
-            [
-                f"## {p.identity.display_name} (`@{p.identity.username}`)",
-                "",
-                f"> **{p.identity.role_class}** — {p.about_short}",
-                "",
-                p.about_long,
-                "",
-                f"- **Now**: `{p.status.display_text}`",
-                f"- **Environment**: {p.identity.os_label} · Editor: `{p.identity.editor}`",
-                f"- **Stack**: {p.identity.stack}",
-                "",
-                "### Focus Areas",
-                "",
-            ]
-        )
+    if p.building:
+        b = p.building
+        repo_url = sanitize_http_url(b.repo, fallback=f"https://github.com/{p.identity.username}")
+        lines.append("## 現在開発中" if is_ja else "## Currently building")
+        lines.append("")
+        if is_ja:
+            lines.append(f"- **{b.project}**: {b.summary}（[リポジトリ]({repo_url})）")
+            lines.append(f"- **状況**: {b.status}")
+            if b.next_step:
+                lines.append(f"- **次のマイルストーン**: {b.next_step}")
+            if b.ethics_note:
+                lines.append(f"- **対象範囲**: {b.ethics_note}")
+        else:
+            lines.append(f"- **{b.project}**: {b.summary} ([repo]({repo_url})).")
+            lines.append(f"- **Status**: {b.status}")
+            if b.next_step:
+                lines.append(f"- **Next**: {b.next_step}")
+            if b.ethics_note:
+                lines.append(f"- **Scope**: {b.ethics_note}")
+        lines.extend(["", pics["architecture"], ""])
 
-    for area in p.focus:
-        tags = ", ".join(area.tags)
-        lines.append(f"- **{area.name}** — {tags}")
-
-    lines.extend(["", "### 注目のプロジェクト" if is_ja else "### Featured Projects", "", pics["projects"], ""])
-    lines.append("| Repository | Summary | Language | Stars |" if not is_ja else "| リポジトリ | 概要 | 言語 | Stars |")
-    lines.append("| :--- | :--- | :--- | ---: |")
+    lines.append("## 注目のプロジェクト" if is_ja else "## Featured projects")
+    lines.append("")
+    lines.append(
+        "| Project | 概要 | Domain | Stack | Status |"
+        if is_ja
+        else "| Project | What it is | Domain | Stack | Status |"
+    )
+    lines.append("| :--- | :--- | :--- | :--- | :--- |")
     for repo in p.projects:
-        badge = f" `{repo.badge}`" if repo.badge else ""
-        lines.append(f"| [{repo.name}]({repo.url}){badge} | {repo.summary} | {repo.primary_language or '—'} | {repo.stars} |")
+        safe_url = sanitize_http_url(repo.url, fallback=f"https://github.com/{p.identity.username}")
+        lines.append(
+            f"| [{repo.name}]({safe_url}) | {repo.summary} | {repo.display_domain} | {repo.display_stack} | {repo.display_status} |"
+        )
 
+    lines.extend(["", "## スキル" if is_ja else "## Skills", ""])
+    groups = p.skill_groups or tuple(
+        type("G", (), {"name": area.name, "items": area.tags})() for area in p.focus
+    )
+    for group in groups:
+        lines.append(f"- **{group.name}:** {', '.join(group.items)}")
+
+    lines.extend(["", pics["languages"], ""])
+
+    if p.notes:
+        notes_url = sanitize_http_url(p.notes.url, fallback=f"https://github.com/{p.identity.username}")
+        lines.extend(
+            [
+                "## ノート" if is_ja else "## Notes",
+                "",
+                f"{p.notes.description.strip().rstrip('.')}: [{p.notes.title}]({notes_url})",
+                "",
+            ]
+        )
+
+    lang_nav = (
+        "[English](./README.md) · **日本語** · [Status](./STATUS.md) · [profile.json](./assets/profile.json)"
+        if is_ja
+        else "**English** · [日本語](./README.ja.md) · [Status](./STATUS.md) · [profile.json](./assets/profile.json)"
+    )
     lines.extend(
         [
+            "## 連絡先" if is_ja else "## Contact",
             "",
-            "### 統計・言語・コントリビューション" if is_ja else "### Activity, Stats & Heatmap",
-            "",
-            pics["stats"],
-            "",
-            pics["languages"],
-            "",
-            pics["heatmap"],
-            "",
-            pics["timeline"],
-            "",
-            "<details>",
-            "<summary>テキスト版データ（スクリーンリーダー / 検索用）</summary>" if is_ja else "<summary>Accessible text breakdown (screen-reader & search friendly)</summary>",
-            "",
-            f"- **365-day Contributions**: {p.stats.contributions:,} (Commits: {p.stats.commits:,}, PRs: {p.stats.prs}, Issues: {p.stats.issues})",
-            f"- **Streak & Level**: {p.stats.current_streak}d current · {p.stats.longest_streak}d best · LV.{p.stats.level}",
-            "",
-            "</details>",
+            contact_line,
             "",
             "---",
             "",
-            "Built deterministically by **profile-os** from [`profile.yml`](./profile.yml). "
-            "Health & fingerprint log in [`STATUS.md`](./STATUS.md).",
+            lang_nav,
         ]
     )
     return "\n".join(lines).strip() + "\n"

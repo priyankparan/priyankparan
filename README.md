@@ -1,81 +1,52 @@
-<div align="center">
+# Priyank | Electronics + Embedded Security
 
-**English** · [日本語](./README.ja.md) · [Status & Health](./STATUS.md) · [profile.json](./assets/profile.json)
+Electronics engineering student building embedded and network-security tools on ESP32, from schematic to firmware.
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile.svg">
-  <img src="./assets/profile.svg" alt="Priyank Paran (@priyankparan) retro profile card" width="100%">
-</picture>
+## About
 
-</div>
+I study electronics and communication engineering and build hardware you can test and trust. I work across circuit design, FPGA/RTL, firmware, and Linux-based security tooling. Open to internships and open-source collaboration.
 
-## Priyank Paran (`@priyankparan`)
+## Currently building
 
-> **ECE Student / Hardware Tinkerer** — Building from the transistor up: analog front-ends, RTL, PCBs, and the low-level code that runs on them.
-
-I like breaking embedded and RF systems to understand how they work. Arch Linux and Hyprland daily driver, exploring analog design, SystemVerilog cores, custom ESP32 hardware, and clean system tooling.
-
-- **Now**: `Compiling...`
-- **Environment**: Arch Linux x86_64 (Hyprland) · Editor: `neovim (btw)`
-- **Stack**: C · Python · SystemVerilog · Bash
-
-### Focus Areas
-
-- **Analog design** — op-amps, small-signal
-- **RTL / FPGA** — SystemVerilog, RV32I
-- **PCB** — KiCad, ESP32
-- **RF & security** — packet analysis, SDR
-- **Linux** — Arch, Hyprland, hardening
-
-### Featured Projects
+- **PocketNet**: ESP32-S3 portable network-discovery and embedded-electronics diagnostics tool ([repo](https://github.com/priyankparan/PocketNet)).
+- **Status**: Early setup — project structure, documentation, and roadmap are live; no hardware features are claimed as working yet.
+- **Next**: Finalize ESP32-S3 board and display selection, then first working firmware milestone.
+- **Scope**: All network and RF diagnostics tools are built strictly for authorized testing, lab validation, and learning.
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="./assets/projects-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/projects.svg">
-  <img src="./assets/projects.svg" alt="priyankparan pinned and featured GitHub repositories" width="100%">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/architecture-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/architecture.svg">
+  <img src="./assets/architecture.svg" alt="PocketNet v1 system block diagram showing USB-C power, ESP32-S3 core, Wi-Fi/BLE passive discovery, UART/I2C/GPIO diagnostics, display interface, and optional Python companion" width="100%">
 </picture>
 
-| Repository | Summary | Language | Stars |
-| :--- | :--- | :--- | ---: |
-| [System-Scripts](https://github.com/priyankparan/System-Scripts) `LINUX` | Transparent Arch Linux maintenance scripts for Pacman/AUR, Flatpak, Timeshift snapshots, and SSD TRIM | Shell | 1 |
-| [my-notes](https://github.com/priyankparan/my-notes) `NOTES` | Repository on GitHub | — | 0 |
-| [priyankparan](https://github.com/priyankparan/priyankparan) `PROFILE` | GitHub profile README for @priyankparan | Python | 0 |
-| [PocketNet](https://github.com/priyankparan/PocketNet) `HARDWARE` | ESP32 Pocket Net hardware schematics and firmware | Shell | 0 |
+## Featured projects
 
-### Activity, Stats & Heatmap
+| Project | What it is | Domain | Stack | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| [PocketNet](https://github.com/priyankparan/PocketNet) | USB-powered ESP32-S3 portable network-discovery and bus diagnostics instrument | Embedded / Security | ESP32-S3, C, Python | Early |
+| [my-notes](https://github.com/priyankparan/my-notes) | Structured EC engineering Obsidian study vault across 8 subjects (1,000+ figures) | Notes | Markdown, LaTeX, Mermaid | Active |
+| [System-Scripts](https://github.com/priyankparan/System-Scripts) | Transparent Arch Linux maintenance scripts for Pacman/AUR, Flatpak, Timeshift snapshots, and SSD TRIM | Systems | Bash, Arch Linux | Complete |
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats.svg">
-  <img src="./assets/stats.svg" alt="priyankparan 365-day contribution statistics and weekly cadence" width="100%">
-</picture>
+## Skills
+
+- **Hardware:** KiCad, FPGA / Verilog, ESP32, analog and power electronics
+- **Software:** C, Python, Bash, GNU Octave
+- **Security and systems:** Linux hardening, packet analysis, wireless/RF protocol security
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/languages-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/languages.svg">
-  <img src="./assets/languages.svg" alt="priyankparan programming language breakdown" width="100%">
+  <img src="./assets/languages.svg" alt="priyankparan top repository languages breakdown" width="100%">
 </picture>
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="./assets/heatmap-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/heatmap.svg">
-  <img src="./assets/heatmap.svg" alt="priyankparan 365-day contribution heatmap" width="100%">
-</picture>
+## Notes
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="./assets/timeline-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/timeline.svg">
-  <img src="./assets/timeline.svg" alt="priyankparan recent GitHub activity timeline" width="100%">
-</picture>
+Obsidian study vault for Electronics and Communication (EC) engineering with chapter notes, LaTeX derivations, Mermaid diagrams, and 1,000+ figures across Signals, Analog/Digital Electronics, EDC, Network Theory, Electromagnetics, Communications, and Control Systems.: [my-notes](https://github.com/priyankparan/my-notes)
 
-<details>
-<summary>Accessible text breakdown (screen-reader &amp; search friendly)</summary>
+## Contact
 
-- **365-day Contributions**: 129 (Commits: 98, PRs: 0, Issues: 0)
-- **Streak & Level**: 11d current · 11d best · LV.6
+[GitHub (@priyankparan)](https://github.com/priyankparan)
 
-</details>
 ---
 
-Built deterministically by **profile-os** from [`profile.yml`](./profile.yml). Health &amp; fingerprint log in [`STATUS.md`](./STATUS.md).
+**English** · [日本語](./README.ja.md) · [Status](./STATUS.md) · [profile.json](./assets/profile.json)

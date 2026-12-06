@@ -41,7 +41,7 @@ def render_portfolio_site(
     project_cards_html: list[str] = []
     fallback_gh = f"https://github.com/{idn.username}"
     for repo in profile.projects:
-        meta_bits = [b for b in (repo.badge, repo.primary_language, f"{repo.stars} stars", repo.pushed_at[:10]) if b]
+        meta_bits = [b for b in (repo.display_domain, repo.display_status, f"{repo.stars} stars") if b]
         safe_repo_url = sanitize_http_url(repo.url, fallback=fallback_gh)
         project_cards_html.append(
             f'<article class="project-card">'
@@ -51,13 +51,20 @@ def render_portfolio_site(
             f'<p class="project-summary">{_esc(repo.summary)}</p>'
             f'</div>'
             f'<div class="project-footer">'
-            f'<span>{_esc(" · ".join(repo.topics[:3]) or "GitHub repository")}</span>'
+            f'<span>{_esc(repo.display_stack)}</span>'
             f'<a class="project-link" href="{_esc(safe_repo_url)}" target="_blank" rel="noopener noreferrer">View repository</a>'
             f'</div>'
             f'</article>'
         )
 
+    skill_groups = profile.skill_groups
     focus_html = "".join(
+        f'<div class="focus-item">'
+        f'<h3 class="focus-name">{_esc(grp.name)}</h3>'
+        f'<p class="focus-tags">{_esc(" · ".join(grp.items))}</p>'
+        f'</div>'
+        for grp in skill_groups
+    ) if skill_groups else "".join(
         f'<div class="focus-item">'
         f'<h3 class="focus-name">{_esc(area.name)}</h3>'
         f'<p class="focus-tags">{_esc(" · ".join(area.tags))}</p>'
@@ -115,13 +122,13 @@ def render_portfolio_site(
               <span aria-hidden="true">·</span>
               <span>{_esc(idn.role_class)}</span>
             </p>
-            <h1 class="hero-title">Building from the transistor up.</h1>
+            <h1 class="hero-title">{_esc(idn.headline)}</h1>
             <p class="hero-lead">{_esc(profile.about_short)} {_esc(profile.about_long)}</p>
 
             <div class="hero-meta-list">
               <div class="hero-meta-row">
-                <span class="hero-meta-key">Status</span>
-                <span class="hero-meta-val">{_esc(profile.status.display_text)}</span>
+                <span class="hero-meta-key">Building</span>
+                <span class="hero-meta-val">{_esc(profile.building.project + " — " + profile.building.summary if profile.building else profile.status.display_text)}</span>
               </div>
               <div class="hero-meta-row">
                 <span class="hero-meta-key">System</span>
@@ -224,6 +231,16 @@ def render_portfolio_site(
             </figcaption>
             <div class="svg-surface">
               <img data-card="profile" src="/assets/profile.svg" alt="Identity and portrait card" width="900" height="480" referrerpolicy="no-referrer">
+            </div>
+          </figure>
+
+          <figure class="card-frame wide">
+            <figcaption class="card-caption">
+              <span class="card-caption-title">PocketNet v1 System Block Diagram</span>
+              <span class="card-caption-meta">architecture.svg</span>
+            </figcaption>
+            <div class="svg-surface">
+              <img data-card="architecture" src="/assets/architecture.svg" alt="PocketNet v1 system block diagram" width="900" height="268" referrerpolicy="no-referrer">
             </div>
           </figure>
 

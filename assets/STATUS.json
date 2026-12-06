@@ -1,14 +1,16 @@
 {
-  "data_source": "live-graphql",
+  "data_source": "live-public",
   "fingerprints": {
-    "fast": "cf56907f66cbd4bf9c068712ad18aa0c3b5e21b17a715431d4d7bfe0227b1d86",
-    "slow": "bdd4a462256b321a6d38fd3926cd5be5088cdf22fe7fb910b0180c654c33c27e"
+    "fast": "ac23141bda4bb6b6c5f28ff392b841cef4a9fc9a404f302340fc9e8a6f826058",
+    "slow": "42bf9d977b9976942309d6965e4658433ae89a091c7e7fc0186e0d997ff06544"
   },
-  "generated_at": "2026-12-06 07:41 UTC",
+  "generated_at": "2026-12-06 08:10 UTC",
   "lane": "slow",
   "outputs": [
     "README.ja.md",
     "README.md",
+    "assets/architecture-light.svg",
+    "assets/architecture.svg",
     "assets/heatmap-light.svg",
     "assets/heatmap.svg",
     "assets/languages-light.svg",
@@ -45,6 +47,20 @@
     {
       "budget_kb": 48.0,
       "errors": [],
+      "file": "architecture.svg",
+      "ok": true,
+      "size_kb": 7.7
+    },
+    {
+      "budget_kb": 48.0,
+      "errors": [],
+      "file": "architecture-light.svg",
+      "ok": true,
+      "size_kb": 7.2
+    },
+    {
+      "budget_kb": 48.0,
+      "errors": [],
       "file": "stats.svg",
       "ok": true,
       "size_kb": 8.1
@@ -61,14 +77,14 @@
       "errors": [],
       "file": "languages.svg",
       "ok": true,
-      "size_kb": 4.8
+      "size_kb": 3.5
     },
     {
       "budget_kb": 48.0,
       "errors": [],
       "file": "languages-light.svg",
       "ok": true,
-      "size_kb": 4.4
+      "size_kb": 3.0
     },
     {
       "budget_kb": 96.0,
@@ -89,28 +105,28 @@
       "errors": [],
       "file": "projects.svg",
       "ok": true,
-      "size_kb": 6.6
+      "size_kb": 5.6
     },
     {
       "budget_kb": 48.0,
       "errors": [],
       "file": "projects-light.svg",
       "ok": true,
-      "size_kb": 6.1
+      "size_kb": 5.2
     },
     {
       "budget_kb": 48.0,
       "errors": [],
       "file": "timeline.svg",
       "ok": true,
-      "size_kb": 5.8
+      "size_kb": 2.1
     },
     {
       "budget_kb": 48.0,
       "errors": [],
       "file": "timeline-light.svg",
       "ok": true,
-      "size_kb": 5.4
+      "size_kb": 1.6
     }
   ],
   "theme": "retro-crt"

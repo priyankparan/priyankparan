@@ -1,15 +1,18 @@
-## {{ profile.identity.display_name }} (`@{{ profile.identity.username }}`)
-
-> **{{ profile.identity.role_class }}** — {{ profile.about_short }}
+## About
 
 {{ profile.about_long }}
 
-- **Now**: `{{ profile.status.display_text }}`
-- **Environment**: {{ profile.identity.os_label }} · Editor: `{{ profile.identity.editor }}`
-- **Stack**: {{ profile.identity.stack }}
+{% if profile.building %}
+## Currently building
 
-### Focus Areas
+- **{{ profile.building.project }}**: {{ profile.building.summary }} ([repo]({{ profile.building.repo }})).
+- **Status**: {{ profile.building.status }}
+{% if profile.building.next_step %}
+- **Next**: {{ profile.building.next_step }}
+{% endif %}
+{% if profile.building.ethics_note %}
+- **Scope**: {{ profile.building.ethics_note }}
+{% endif %}
 
-{% for area in profile.focus %}
-- **{{ area.name }}** — {{ area.tags | join(", ") }}
-{% endfor %}
+{{ pictures.architecture }}
+{% endif %}

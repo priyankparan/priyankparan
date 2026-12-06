@@ -1,51 +1,52 @@
-<div align="center">
+# {{ profile.identity.headline }}
 
-[English](./README.md) · **日本語** · [Status & Health](./STATUS.md) · [profile.json](./assets/profile.json)
+{{ profile.about_short }}
 
-{{ pictures.profile }}
+## プロフィール
 
-</div>
+{{ profile.about_long }}
 
-## {{ profile.identity.display_name }} (`@{{ profile.identity.username }}`)
+{% if profile.building %}
+## 現在開発中
 
-> **{{ profile.identity.role_class }}** — {{ profile.about_short }}
+- **{{ profile.building.project }}**: {{ profile.building.summary }}（[リポジトリ]({{ profile.building.repo }})）
+- **状況**: {{ profile.building.status }}
+{% if profile.building.next_step %}
+- **次のマイルストーン**: {{ profile.building.next_step }}
+{% endif %}
+{% if profile.building.ethics_note %}
+- **対象範囲**: {{ profile.building.ethics_note }}
+{% endif %}
 
-- **現在のステータス**: `{{ profile.status.display_text }}`
-- **環境**: {{ profile.identity.os_label }} · エディタ: `{{ profile.identity.editor }}`
-- **技術スタック**: {{ profile.identity.stack }}
+{{ pictures.architecture }}
+{% endif %}
 
-### 注力分野
+## 注目のプロジェクト
 
-{% for area in profile.focus %}
-- **{{ area.name }}** — {{ area.tags | join(", ") }}
-{% endfor %}
-
-### 注目のプロジェクト
-
-{{ pictures.projects }}
-
-| リポジトリ | 概要 | 言語 | Stars |
-| :--- | :--- | :--- | ---: |
+| Project | 概要 | Domain | Stack | Status |
+| :--- | :--- | :--- | :--- | :--- |
 {% for repo in profile.projects %}
-| [{{ repo.name }}]({{ repo.url }}){% if repo.badge %} `{{ repo.badge }}`{% endif %} | {{ repo.summary }} | {{ repo.primary_language or "—" }} | {{ repo.stars }} |
+| [{{ repo.name }}]({{ repo.url }}) | {{ repo.summary }} | {{ repo.display_domain }} | {{ repo.display_stack }} | {{ repo.display_status }} |
 {% endfor %}
 
-### 統計・言語・コントリビューション
+## スキル
 
-{{ pictures.stats }}
+{% for group in profile.skill_groups %}
+- **{{ group.name }}:** {{ group.items | join(", ") }}
+{% endfor %}
 
 {{ pictures.languages }}
 
-{{ pictures.heatmap }}
+{% if profile.notes %}
+## ノート
 
-{{ pictures.timeline }}
+{{ profile.notes.description.strip().rstrip('.') }}: [{{ profile.notes.title }}]({{ profile.notes.url }})
+{% endif %}
 
-<details>
-<summary>テキスト版データ（スクリーンリーダー / 検索用）</summary>
+## 連絡先
 
-- **365日間のコントリビューション**: {{ "{:,}".format(profile.stats.contributions) }} (Commits: {{ "{:,}".format(profile.stats.commits) }}, PRs: {{ profile.stats.prs }}, Issues: {{ profile.stats.issues }})
-- **連続日数・レベル**: 現在 {{ profile.stats.current_streak }}日 · 最長 {{ profile.stats.longest_streak }}日 · LV.{{ profile.stats.level }}
+{{ contact_line }}
 
-</details>
+---
 
-{% include "partials/footer.j2" %}
+[English](./README.md) · **日本語** · [Status](./STATUS.md) · [profile.json](./assets/profile.json)
