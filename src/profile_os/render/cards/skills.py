@@ -100,6 +100,15 @@ def _skill_icon(key: str, x: float, y: float, pal: ThemePalette) -> str:
             f'<rect x="5" y="4.5" width="3" height="3" rx="0.6" fill="{accent}"/>'
             f'<rect x="16.2" y="15.8" width="3" height="3" rx="0.6" fill="{accent2}"/>'
         )
+    elif key == "js":
+        glyph = (
+            f'<rect x="3" y="3" width="18" height="18" rx="2.5" fill="none" stroke="{accent}" stroke-width="1.4"/>'
+            f'<path d="M10.8 9.2 V15.4 C10.8 16.9 9.8 17.6 8.4 17.6 C7.5 17.6 6.8 17.2 6.4 16.6" '
+            f'fill="none" stroke="{accent}" stroke-width="1.7" stroke-linecap="round"/>'
+            f'<path d="M17.4 10.6 C17.0 9.6 16.1 9.2 15.1 9.2 C13.8 9.2 13.0 9.9 13.0 11.0 C13.0 12.1 13.8 12.6 15.1 13.0 '
+            f'C16.5 13.4 17.5 14.0 17.5 15.4 C17.5 16.8 16.4 17.6 14.9 17.6 C13.7 17.6 12.8 17.0 12.4 16.0" '
+            f'fill="none" stroke="{accent2}" stroke-width="1.7" stroke-linecap="round"/>'
+        )
     elif key == "git":
         glyph = (
             f'<line x1="7.5" y1="6.5" x2="7.5" y2="17.5" stroke="{accent}" stroke-width="1.6" stroke-linecap="round"/>'
@@ -118,12 +127,26 @@ def _skill_icon(key: str, x: float, y: float, pal: ThemePalette) -> str:
     return f'<g transform="translate({x:.1f},{y:.1f})">{glyph}</g>'
 
 
-def render_skills_card(profile: Profile, theme: Theme, *, variant: str = "dark") -> str:
-    """Render a monochrome row of skill badges representing primary languages and tools."""
-    w, h = 900, 178
+def render_skills_card(
+    profile: Profile,
+    theme: Theme,
+    *,
+    variant: str = "dark",
+    motion: str = "auto",
+) -> str:
+    """Render a monochrome 4x2 grid of skill badges representing primary languages and tools."""
     pal = theme.palette(variant)
     font = theme.font_mono
     skills = extract_primary_skills(profile, max_items=8)
+
+    w = 900
+    cols = 4
+    rows = 1 if len(skills) <= cols else 2
+    tile_h = 64.0
+    gap_x = 12.0
+    gap_y = 12.0
+    start_y = 66.0
+    h = 166 if not skills else (164 if rows == 1 else 242)
 
     s: list[str] = []
     s.append(
@@ -156,7 +179,7 @@ def render_skills_card(profile: Profile, theme: Theme, *, variant: str = "dark")
         s.append(
             svg_text(
                 w / 2,
-                112,
+                110,
                 "No primary languages or tools configured yet.",
                 fill=pal.muted,
                 font=font,
@@ -165,47 +188,68 @@ def render_skills_card(profile: Profile, theme: Theme, *, variant: str = "dark")
             )
         )
     else:
-        n = len(skills)
-        gap = 10.0
-        tile_w = min(132.0, (844.0 - gap * (n - 1)) / n)
-        total_w = n * tile_w + (n - 1) * gap
-        start_x = (w - total_w) / 2.0
-        row_y = 66.0
-        tile_h = 80.0
+        inner_w = 844.0
+        tile_w = (inner_w - gap_x * (cols - 1)) / cols
+        for row_idx in range(rows):
+            row_start = row_idx * cols
+            row_items = skills[row_start : row_start + cols]
+            row_count = len(row_items)
+            row_total_w = row_count * tile_w + (row_count - 1) * gap_x
+            row_start_x = (w - row_total_w) / 2.0
+            ty = start_y + row_idx * (tile_h + gap_y)
+            s.append(f'<g class="skill-row skill-row-{row_idx}">')
+            for col, badge in enumerate(row_items):
+                idx = row_start + col
+                tx = row_start_x + col * (tile_w + gap_x)
+                s.append(f'<g class="skill-badge skill-badge-{idx}">')
+                s.append(
+                    f'<rect x="{tx:.1f}" y="{ty:.1f}" width="{tile_w:.1f}" height="{tile_h:.1f}" '
+                    f'rx="8" fill="{pal.panel}" stroke="{pal.border}"/>'
+                )
+                # Subtle framed icon badge on left of each tile
+                s.append(
+                    f'<rect x="{tx + 12:.1f}" y="{ty + 12:.1f}" width="40" height="40" '
+                    f'rx="6" fill="{pal.bg}" stroke="{pal.border}"/>'
+                )
+                s.append(f'<g transform="translate({tx + 17.6:.1f},{ty + 17.6:.1f}) scale(1.2)">')
+                s.append(_skill_icon(badge.key, 0.0, 0.0, pal))
+                s.append("</g>")
+                s.append(
+                    svg_text(
+                        round(tx + 64, 1),
+                        round(ty + 30, 1),
+                        truncate(badge.label, 12),
+                        fill=pal.text,
+                        font=font,
+                        size=14,
+                        weight=700,
+                    )
+                )
+                s.append(
+                    svg_text(
+                        round(tx + 64, 1),
+                        round(ty + 47, 1),
+                        truncate(badge.category, 14),
+                        fill=pal.muted,
+                        font=font,
+                        size=9.5,
+                        weight=600,
+                        letter_spacing="0.9",
+                    )
+                )
+                s.append("</g>")
+            s.append("</g>")
 
-        for idx, badge in enumerate(skills):
-            tx = start_x + idx * (tile_w + gap)
-            cx = tx + tile_w / 2.0
-            s.append(
-                f'<rect x="{tx:.1f}" y="{row_y:.1f}" width="{tile_w:.1f}" height="{tile_h:.1f}" '
-                f'rx="8" fill="{pal.panel}" stroke="{pal.border}"/>'
-            )
-            s.append(_skill_icon(badge.key, cx - 12.0, row_y + 12.0, pal))
-            s.append(
-                svg_text(
-                    round(cx, 1),
-                    row_y + 54,
-                    truncate(badge.label, 12),
-                    fill=pal.text,
-                    font=font,
-                    size=11,
-                    weight=700,
-                    anchor="middle",
-                )
-            )
-            s.append(
-                svg_text(
-                    round(cx, 1),
-                    row_y + 68,
-                    truncate(badge.category, 12),
-                    fill=pal.muted,
-                    font=font,
-                    size=8,
-                    weight=600,
-                    anchor="middle",
-                    letter_spacing="0.7",
-                )
-            )
+    extra_style = (
+        "@keyframes skillBadgeEnter{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:translateY(0)}}"
+        ".skill-badge{opacity:0;animation:skillBadgeEnter 400ms cubic-bezier(.22,1,.36,1) forwards}"
+        ".skill-badge-0{animation-delay:50ms}.skill-badge-1{animation-delay:95ms}"
+        ".skill-badge-2{animation-delay:140ms}.skill-badge-3{animation-delay:185ms}"
+        ".skill-badge-4{animation-delay:220ms}.skill-badge-5{animation-delay:265ms}"
+        ".skill-badge-6{animation-delay:310ms}.skill-badge-7{animation-delay:355ms}"
+        "@media (prefers-reduced-motion: reduce){"
+        ".skill-badge{animation:none;opacity:1;transform:none}}"
+    )
 
     names = ", ".join(b.label for b in skills) if skills else "none"
     return card_shell(
@@ -216,4 +260,6 @@ def render_skills_card(profile: Profile, theme: Theme, *, variant: str = "dark")
         theme=theme,
         variant=variant,
         body="".join(s),
+        extra_style=extra_style,
+        motion=motion,
     )

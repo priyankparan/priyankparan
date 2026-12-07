@@ -27,16 +27,16 @@ focus:
     tags: [Linux hardening, packet analysis, RF security]
 
 skill_groups:
-  - name: Hardware
-    items: [KiCad, FPGA / Verilog, ESP32, analog and power electronics]
-  - name: Software
-    items: [C, Python, Bash, GNU Octave]
-  - name: Security and systems
-    items: [Linux hardening, packet analysis, wireless/RF protocol security]
+  - name: Hardware & Circuits
+    items: [schematic capture, PCB layout, analog and power electronics, mixed-signal prototyping]
+  - name: Digital & Embedded
+    items: [RTL simulation & synthesis, microcontroller firmware architecture, board bring-up]
+  - name: Security & Systems
+    items: [Linux system hardening, packet inspection, wireless & RF protocol analysis]
 
 projects:
-  source: none
-  max: 0
+  source: pinned
+  max: 4
   hide: [priyankparan]
 
 links:

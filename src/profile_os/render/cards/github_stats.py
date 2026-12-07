@@ -50,7 +50,13 @@ def _metric_icon(kind: str, x: float, y: float, color: str) -> str:
     )
 
 
-def render_github_stats_card(profile: Profile, theme: Theme, *, variant: str = "dark") -> str:
+def render_github_stats_card(
+    profile: Profile,
+    theme: Theme,
+    *,
+    variant: str = "dark",
+    motion: str = "auto",
+) -> str:
     """Render a compact 444x292 monochrome GitHub Readme Stats card paired beside languages-d3."""
     w, h = 444, 292
     pal = theme.palette(variant)
@@ -99,9 +105,11 @@ def render_github_stats_card(profile: Profile, theme: Theme, *, variant: str = "
     ]
     for idx, (icon_kind, label, value) in enumerate(rows):
         ry = ly + 23 + idx * 22
+        s.append(f'<g class="stat-row stat-row-{idx}">')
         s.append(_metric_icon(icon_kind, lx + 14, ry - 10, pal.accent2))
         s.append(svg_text(lx + 32, ry, label, fill=pal.accent2, font=font, size=10.5, weight=600))
         s.append(svg_text(lx + 266, ry, value, fill=pal.text, font=font, size=11, weight=700, anchor="end"))
+        s.append("</g>")
 
     # Vertical separator before activity ring
     s.append(f'<line x1="{lx + 280}" y1="{ly + 14}" x2="{lx + 280}" y2="{ly + lh - 14}" stroke="{pal.border}"/>')
@@ -113,6 +121,7 @@ def render_github_stats_card(profile: Profile, theme: Theme, *, variant: str = "
     circumference = 2.0 * math.pi * ring_r
     dash_filled = max(4.0, round(circumference * rank.progress, 2))
     dash_gap = round(circumference, 2)
+    s.append('<g class="stat-grade">')
     s.append(
         f'<circle cx="{ring_cx}" cy="{ring_cy}" r="{ring_r}" fill="none" stroke="{pal.track}" stroke-width="5"/>'
     )
@@ -158,6 +167,7 @@ def render_github_stats_card(profile: Profile, theme: Theme, *, variant: str = "
             letter_spacing="0.6",
         )
     )
+    s.append("</g>")
 
     # Bottom panel: Repositories, Code Reviews & Followers (no language duplication)
     rx, ry, rw, rh = 24, 198, 396, 60
@@ -173,6 +183,7 @@ def render_github_stats_card(profile: Profile, theme: Theme, *, variant: str = "
         cx = rx + idx * col_w
         if idx > 0:
             s.append(f'<line x1="{cx:.1f}" y1="{ry + 12}" x2="{cx:.1f}" y2="{ry + rh - 12}" stroke="{pal.border}"/>')
+        s.append(f'<g class="stat-col stat-col-{idx}">')
         s.append(
             svg_text(
                 cx + 16,
@@ -196,6 +207,22 @@ def render_github_stats_card(profile: Profile, theme: Theme, *, variant: str = "
                 weight=700,
             )
         )
+        s.append("</g>")
+
+    extra_style = (
+        "@keyframes statRowEnter{0%{opacity:0;transform:translateX(-6px)}100%{opacity:1;transform:translateX(0)}}"
+        "@keyframes statFadeUp{0%{opacity:0;transform:translateY(5px)}100%{opacity:1;transform:translateY(0)}}"
+        ".stat-row{opacity:0;animation:statRowEnter 380ms cubic-bezier(.22,1,.36,1) forwards}"
+        ".stat-row-0{animation-delay:40ms}.stat-row-1{animation-delay:95ms}"
+        ".stat-row-2{animation-delay:150ms}.stat-row-3{animation-delay:205ms}"
+        ".stat-row-4{animation-delay:260ms}"
+        ".stat-grade{opacity:0;animation:statFadeUp 420ms cubic-bezier(.22,1,.36,1) 180ms forwards}"
+        ".stat-col{opacity:0;animation:statFadeUp 380ms cubic-bezier(.22,1,.36,1) forwards}"
+        ".stat-col-0{animation-delay:220ms}.stat-col-1{animation-delay:280ms}"
+        ".stat-col-2{animation-delay:340ms}"
+        "@media (prefers-reduced-motion: reduce){"
+        ".stat-row,.stat-grade,.stat-col{animation:none;opacity:1;transform:none}}"
+    )
 
     return card_shell(
         w,
@@ -209,4 +236,6 @@ def render_github_stats_card(profile: Profile, theme: Theme, *, variant: str = "
         theme=theme,
         variant=variant,
         body="".join(s),
+        extra_style=extra_style,
+        motion=motion,
     )

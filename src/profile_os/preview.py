@@ -117,6 +117,23 @@ def render_markdown_to_html(markdown_text: str) -> str:
                 out.append('<div class="metrics-pair-grid">' + "".join(placeholders[tok] for tok in inner_blocks) + "</div>")
                 i = j + 1
                 continue
+        if line == '<div align="center">':
+            centered_lines: list[str] = []
+            j = i + 1
+            closed = False
+            while j < len(lines):
+                inner = lines[j].strip()
+                if inner == "</div>":
+                    closed = True
+                    break
+                if inner:
+                    centered_lines.append(inner)
+                j += 1
+            if closed:
+                rendered_inner = "".join(f"<p>{_render_inline(cl)}</p>" for cl in centered_lines)
+                out.append(f'<div class="center-block">{rendered_inner}</div>')
+                i = j + 1
+                continue
         if line == '<p align="center">───────── ✦ ─────────</p>':
             out.append('<div class="ornament" aria-hidden="true">───────── ✦ ─────────</div>')
             i += 1
@@ -290,8 +307,17 @@ def render_preview_page(root: Path, username: str = "priyankparan") -> str:
       padding: 32px;
       background: var(--bg);
     }}
+    @keyframes cardFigureEnter {{
+      0% {{ opacity: 0; transform: translateY(6px); }}
+      100% {{ opacity: 1; transform: translateY(0); }}
+    }}
+    @keyframes d3RowEnter {{
+      0% {{ opacity: 0; transform: translateX(-5px); }}
+      100% {{ opacity: 1; transform: translateX(0); }}
+    }}
     .card-figure {{
       margin: 18px 0;
+      animation: cardFigureEnter 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }}
     .card-figure:first-child {{ margin-top: 0; }}
     .metrics-pair-grid {{
@@ -353,6 +379,14 @@ def render_preview_page(root: Path, username: str = "priyankparan") -> str:
       cursor: pointer;
       transition: opacity 150ms ease;
     }}
+    .d3-bar-row {{
+      animation: d3RowEnter 380ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }}
+    @media (prefers-reduced-motion: reduce) {{
+      .card-figure, .d3-bar-row {{
+        animation: none;
+      }}
+    }}
     .d3-slice:focus-visible, .d3-bar-row:focus-visible {{
       outline: 2px solid var(--accent);
       outline-offset: 2px;
@@ -413,6 +447,27 @@ def render_preview_page(root: Path, username: str = "priyankparan") -> str:
       margin: 22px 0;
       font-size: 13px;
       letter-spacing: 0.08em;
+    }}
+    .center-block {{
+      text-align: center;
+      margin: 12px 0 8px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }}
+    .center-block p {{
+      margin: 0 0 6px;
+      color: var(--muted);
+    }}
+    .center-block p:last-child {{
+      margin-bottom: 0;
+    }}
+    .center-block strong {{
+      color: var(--text);
+      font-weight: 600;
+    }}
+    .center-block a {{
+      color: var(--text);
+      font-weight: 500;
     }}
     .table-wrap {{
       overflow-x: auto;
@@ -560,7 +615,7 @@ def render_preview_page(root: Path, username: str = "priyankparan") -> str:
           .attr("stroke", pal.panel)
           .attr("stroke-width", 0.7);
 
-        var ringPct = svg.append("text").attr("x", cx).attr("y", cy + 3.5).attr("text-anchor", "middle").attr("font-family", font).attr("font-size", 8.5).attr("font-weight", 700).attr("fill", pal.text).text(langs[0].pctLabel);
+        var ringPct = svg.append("text").attr("x", cx).attr("y", cy + 3.5).attr("text-anchor", "middle").attr("pointer-events", "none").attr("font-family", font).attr("font-size", 8.5).attr("font-weight", 700).attr("fill", pal.text).text(langs[0].pctLabel);
         var kLabel = svg.append("text").attr("x", lx + 110).attr("y", ly + 39).attr("font-family", font).attr("font-size", 8.5).attr("font-weight", 600).attr("letter-spacing", "1.0").attr("fill", pal.muted).text("DOMINANT LANGUAGE");
         var nLabel = svg.append("text").attr("x", lx + 110).attr("y", ly + 57).attr("font-family", font).attr("font-size", 15).attr("font-weight", 700).attr("fill", pal.text).text(langs[0].name.slice(0, 14));
         var pLabel = svg.append("text").attr("x", lx + 110).attr("y", ly + 74).attr("font-family", font).attr("font-size", 9.5).attr("fill", pal.accent2).text(langs[0].pctLabel + " share · " + langs[0].sizeLabel);
@@ -579,7 +634,8 @@ def render_preview_page(root: Path, username: str = "priyankparan") -> str:
         var barRows = svg.selectAll("g.d3-bar-row")
           .data(langs)
           .join("g")
-          .attr("class", "d3-bar-row");
+          .attr("class", "d3-bar-row")
+          .style("animation-delay", function (d, i) {{ return (40 + i * 55) + "ms"; }});
 
         barRows.each(function (d, i) {{
           var g = d3.select(this);
@@ -712,7 +768,7 @@ def render_preview_page(root: Path, username: str = "priyankparan") -> str:
 
 
 def serve_readme_preview(root: Path, *, host: str = "0.0.0.0", port: int = 3000, username: str = "priyankparan") -> None:
-    """Start a minimal read-only HTTP server on port 3000 previewing README.md and ./assets/*.svg."""
+    """Start a minimal read-only HTTP server on port 3000 previewing README.md and generated SVGs."""
     assets_root = (root / "assets").resolve()
 
     class PreviewHandler(BaseHTTPRequestHandler):

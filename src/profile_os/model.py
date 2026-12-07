@@ -130,6 +130,15 @@ class ContributionDay:
 
 
 @dataclass(frozen=True)
+class RecentCommit:
+    repo: str
+    sha: str
+    message: str
+    date: str
+    url: str
+
+
+@dataclass(frozen=True)
 class Stats:
     contributions: int
     commits: int
@@ -163,4 +172,5 @@ class Profile:
     building: BuildingFocus | None = None
     skill_groups: tuple[SkillGroup, ...] = ()
     notes: NotesVault | None = None
+    recent_commits: tuple[RecentCommit, ...] = ()
     data_source: str = "live"

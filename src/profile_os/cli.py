@@ -11,7 +11,11 @@ from pathlib import Path
 from typing import Any
 
 from .collectors.github_graphql import fetch_graphql_profile
-from .collectors.github_public import fetch_public_github_supplement, fetch_public_user_and_repos
+from .collectors.github_public import (
+    fetch_public_commits_atom,
+    fetch_public_github_supplement,
+    fetch_public_user_and_repos,
+)
 from .collectors.github_rest import CollectorError, GitHubRestClient
 from .config import ConfigError, find_repo_root, list_themes, load_config, load_theme
 from .fingerprint import compute_fast_fingerprint, compute_slow_fingerprint
@@ -19,12 +23,13 @@ from .model import Profile, Theme
 from .normalize import normalize_profile
 from .render.cards import (
     render_activity_graph_card,
+    render_featured_repos_card,
     render_github_stats_card,
     render_header_card,
     render_heatmap_card,
     render_languages_d3_card,
+    render_recent_activity_card,
     render_skills_card,
-    render_snake_card,
     render_stats_card,
 )
 from .render.readme import render_readme
@@ -66,12 +71,20 @@ def collect_raw_data(cfg: dict[str, Any], *, root: Path, lane: str = "slow") -> 
         gql = fetch_public_github_supplement(username, rest, repos)
         data_source = "live-public"
 
+    try:
+        commits = rest.fetch_recent_commits(repos, per_repo=6)
+    except CollectorError:
+        commits = []
+    if not commits:
+        commits = fetch_public_commits_atom(repos, per_repo=6)
+
     return {
         "data_source": data_source,
         "user": user,
         "repos": repos,
         "languages": languages,
         "languages_by_repo": lang_by_repo,
+        "commits": commits,
         "graphql": gql,
     }
 
@@ -131,13 +144,14 @@ def build_all(
     motion = (cfg.get("theme") or {}).get("motion", "auto")
     card_builders = {
         "header": lambda v: render_header_card(profile, theme, variant=v, motion=motion),
-        "github-stats": lambda v: render_github_stats_card(profile, theme, variant=v),
+        "featured-repos": lambda v: render_featured_repos_card(profile, theme, variant=v),
+        "github-stats": lambda v: render_github_stats_card(profile, theme, variant=v, motion=motion),
         "languages-d3": lambda v: render_languages_d3_card(profile, theme, variant=v),
         "heatmap": lambda v: render_heatmap_card(profile, theme, variant=v),
-        "stats": lambda v: render_stats_card(profile, theme, variant=v),
+        "stats": lambda v: render_stats_card(profile, theme, variant=v, motion=motion),
         "activity-graph": lambda v: render_activity_graph_card(profile, theme, variant=v),
-        "snake": lambda v: render_snake_card(profile, theme, variant=v, motion=motion),
-        "skills": lambda v: render_skills_card(profile, theme, variant=v),
+        "recent-activity": lambda v: render_recent_activity_card(profile, theme, variant=v),
+        "skills": lambda v: render_skills_card(profile, theme, variant=v, motion=motion),
     }
 
     for card_name, builder in card_builders.items():

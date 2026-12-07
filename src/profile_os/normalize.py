@@ -13,6 +13,7 @@ from .model import (
     Identity,
     NotesVault,
     Profile,
+    RecentCommit,
     Repo,
     SkillGroup,
     Stats,
@@ -223,6 +224,26 @@ def normalize_profile(cfg: dict[str, Any], raw: dict[str, Any]) -> Profile:
         else None
     )
 
+    raw_commits = raw.get("commits") or []
+    recent_commits: list[RecentCommit] = []
+    for item in raw_commits:
+        if not isinstance(item, dict):
+            continue
+        msg = str(item.get("message") or "").splitlines()[0].strip() if item.get("message") else ""
+        repo_name = str(item.get("repo") or "").strip()
+        if not msg or not repo_name:
+            continue
+        recent_commits.append(
+            RecentCommit(
+                repo=repo_name,
+                sha=str(item.get("sha") or "")[:7],
+                message=msg,
+                date=str(item.get("date") or ""),
+                url=str(item.get("url") or f"https://github.com/{username}/{repo_name}"),
+            )
+        )
+    recent_commits.sort(key=lambda c: c.date, reverse=True)
+
     return Profile(
         identity=identity,
         about_short=cfg["about"]["short"],
@@ -235,5 +256,6 @@ def normalize_profile(cfg: dict[str, Any], raw: dict[str, Any]) -> Profile:
         building=building,
         skill_groups=skill_groups,
         notes=notes,
+        recent_commits=tuple(recent_commits[:12]),
         data_source=str(raw.get("data_source", "live")),
     )

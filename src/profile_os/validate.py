@@ -10,11 +10,13 @@ from pathlib import Path
 DEFAULT_BUDGETS_KB: dict[str, int] = {
     "header": 32,
     "architecture": 48,
+    "featured-repos": 64,
     "github-stats": 48,
     "languages-d3": 64,
     "heatmap": 96,
     "stats": 48,
     "activity-graph": 48,
+    "recent-activity": 48,
     "snake": 96,
     "skills": 48,
 }

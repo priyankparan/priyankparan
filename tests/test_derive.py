@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import unittest
 
+from profile_os.derive.activity import compute_rhythm_summary, format_commit_date, select_recent_commits
 from profile_os.derive.github_stats import (
     compute_activity_rank,
     compute_top_languages,
@@ -13,7 +14,7 @@ from profile_os.derive.github_stats import (
 from profile_os.derive.heatmap import build_contribution_heatmap
 from profile_os.derive.skills import extract_primary_skills
 from profile_os.derive.streaks import compute_streaks_and_level
-from profile_os.model import ContributionDay, FocusArea, GitHubStatus, Identity, Profile, SkillGroup, Stats
+from profile_os.model import ContributionDay, FocusArea, GitHubStatus, Identity, Profile, RecentCommit, SkillGroup, Stats
 
 
 class TestDeriveMetrics(unittest.TestCase):
@@ -142,6 +143,40 @@ class TestDeriveMetrics(unittest.TestCase):
         )
         self.assertEqual([b.key for b in badges], ["c", "python", "verilog", "bash", "kicad", "cpp", "esp32", "linux"])
         self.assertEqual(extract_primary_skills(prof, max_items=0), ())
+
+    def test_rhythm_summary_and_recent_commits_derivation(self) -> None:
+        days = (
+            ContributionDay("2026-12-01", 3, 2),
+            ContributionDay("2026-12-02", 0, 3),
+            ContributionDay("2026-12-03", 9, 4),
+        )
+        st = Stats(
+            contributions=12, commits=10, prs=1, issues=1, reviews=0,
+            repos=3, own_repos=3, stars=2, followers=1, current_streak=1,
+            longest_streak=2, level=1, exp_in_level=12, exp_per_level=25,
+            weekday_totals=(2, 3, 0, 9, 0, 0, 0), languages={}, calendar=days,
+        )
+        rhythm = compute_rhythm_summary(st)
+        self.assertEqual(rhythm.active_days, 2)
+        self.assertEqual(rhythm.recent_30d, 12)
+        self.assertEqual(rhythm.avg_per_active_day, 6.0)
+        self.assertEqual(rhythm.peak_day_count, 9)
+        self.assertEqual(rhythm.peak_day_date, "2026-12-03")
+        self.assertEqual(rhythm.peak_weekday_name, "Thursday")
+        self.assertEqual(rhythm.peak_weekday_count, 9)
+
+        self.assertEqual(format_commit_date("2026-12-03T18:30:00Z"), "2026-12-03")
+        self.assertEqual(format_commit_date(""), "—")
+
+        commits = (
+            RecentCommit("PocketNet", "aaa1111", "Older commit", "2026-12-01T10:00:00Z", "https://github.com/u/PocketNet"),
+            RecentCommit("System-Scripts", "bbb2222", "Latest commit", "2026-12-05T10:00:00Z", "https://github.com/u/System-Scripts"),
+            RecentCommit("System-Scripts", "bbb2222", "Latest commit", "2026-12-05T10:00:00Z", "https://github.com/u/System-Scripts"),
+        )
+        selected = select_recent_commits(commits, max_items=5)
+        self.assertEqual(len(selected), 2)
+        self.assertEqual(selected[0].sha, "bbb2222")
+        self.assertEqual(selected[1].sha, "aaa1111")
 
 
 if __name__ == "__main__":

@@ -21,6 +21,38 @@ def _picture_block(card: str, alt: str, asset_base: str, *, width: str = "100%")
     )
 
 
+def _centered_markdown_block(lines: list[str]) -> str:
+    inner = "\n\n".join(line for line in lines if line.strip())
+    return f'<div align="center">\n\n{inner}\n\n</div>'
+
+
+def _build_footer_links(profile: Profile) -> list[str]:
+    user = profile.identity.username
+    gh_url = sanitize_http_url(
+        profile.links.get("github", f"https://github.com/{user}"),
+        fallback=f"https://github.com/{user}",
+    )
+    items = [
+        f"[GitHub (@{user})]({gh_url})",
+        f"[Repositories](https://github.com/{user}?tab=repositories)",
+        f"[Collaborate](https://github.com/{user}/{user}/issues/new)",
+    ]
+
+    website = sanitize_http_url(profile.links.get("website") or profile.identity.website)
+    if website:
+        items.append(f"[Website]({website})")
+
+    linkedin = sanitize_http_url(profile.links.get("linkedin", ""))
+    if linkedin:
+        items.append(f"[LinkedIn]({linkedin})")
+
+    email = (profile.links.get("email") or "").strip()
+    if email and "@" in email and not any(c in email for c in (" ", "<", ">", '"', "'")):
+        items.append(f"[Email](mailto:{email})")
+
+    return items
+
+
 ROMAN_NUMERALS = ("I", "II", "III", "IV", "V", "VI")
 
 
@@ -43,6 +75,11 @@ def render_readme(
             f"{profile.identity.headline} — monochrome scholarly field-notebook header",
             base,
         ),
+        "featured_repos": _picture_block(
+            "featured-repos",
+            f"{profile.identity.username} monochrome featured GitHub repositories showcase",
+            base,
+        ),
         "github_stats": _picture_block(
             "github-stats",
             f"{profile.identity.username} monochrome GitHub Readme Stats showing commits, PRs, issues, stars, and activity grade",
@@ -62,7 +99,7 @@ def render_readme(
         ),
         "stats": _picture_block(
             "stats",
-            f"{profile.identity.username} monochrome 365-day contribution statistics, streak, and weekday cadence",
+            f"{profile.identity.username} monochrome 365-day streak, active pace, and weekday coding rhythm",
             base,
         ),
         "activity_graph": _picture_block(
@@ -70,9 +107,9 @@ def render_readme(
             f"{profile.identity.username} monochrome 26-week contribution activity graph",
             base,
         ),
-        "snake": _picture_block(
-            "snake",
-            f"{profile.identity.username} animated monochrome contribution snake over 365-day GitHub calendar",
+        "recent_activity": _picture_block(
+            "recent-activity",
+            f"{profile.identity.username} monochrome recent repository commit log",
             base,
         ),
         "skills": _picture_block(
@@ -86,27 +123,31 @@ def render_readme(
         ("A B S T R A C T", [profile.about_long]),
     ]
 
-    if profile.projects:
-        proj_lines = [
-            "| No. | Project | What it is | Domain | Stack | Status |",
-            "| :--- | :--- | :--- | :--- | :--- | :--- |",
-        ]
-        for idx, repo in enumerate(profile.projects, start=1):
-            safe_url = sanitize_http_url(repo.url, fallback=f"https://github.com/{profile.identity.username}")
-            proj_lines.append(
-                f"| {idx:02d} | [{repo.name}]({safe_url}) | {repo.summary} | {repo.display_domain} | {repo.display_stack} | {repo.display_status} |"
-            )
-        sections.append(("I N &nbsp; P R O G R E S S", proj_lines))
-
     groups = profile.skill_groups or tuple(
         type("G", (), {"name": area.name, "items": area.tags})() for area in profile.focus
     )
     sections.append(
         (
-            "I N S T R U M E N T S &nbsp; &amp; &nbsp; M E T H O D S",
+            "D O M A I N S &nbsp; &amp; &nbsp; M E T H O D S",
             [f"- **{group.name}:** {', '.join(group.items)}" for group in groups],
         )
     )
+
+    if profile.projects:
+        repo_links = [
+            f"[{repo.name}]({sanitize_http_url(repo.url, fallback=f'https://github.com/{profile.identity.username}')})"
+            for repo in profile.projects[:4]
+        ]
+        sections.append(
+            (
+                "F E A T U R E D &nbsp; R E P O S I T O R I E S",
+                [
+                    pics["featured_repos"],
+                    "",
+                    _centered_markdown_block([" · ".join(repo_links)]),
+                ],
+            )
+        )
 
     paired_stats_block = "\n".join(
         [
@@ -129,7 +170,7 @@ def render_readme(
                 "",
                 pics["activity_graph"],
                 "",
-                pics["snake"],
+                pics["recent_activity"],
             ],
         )
     )
@@ -151,5 +192,17 @@ def render_readme(
         lines.append(f"### {numeral}. {heading}")
         lines.append("")
         lines.extend(body_lines)
+
+    # Compact monochrome status & contact footer
+    footer_lines: list[str] = []
+    status_msg = " ".join(profile.status.message.split()).strip()
+    if status_msg:
+        footer_lines.append(f"**Now:** {status_msg}")
+    footer_links = _build_footer_links(profile)
+    if footer_links:
+        footer_lines.append(" · ".join(footer_links))
+
+    if footer_lines:
+        lines.extend(["", divider, "", _centered_markdown_block(footer_lines)])
 
     return "\n".join(lines).strip() + "\n"

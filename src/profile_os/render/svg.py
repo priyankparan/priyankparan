@@ -95,6 +95,7 @@ def card_shell(
     variant: str,
     body: str,
     extra_defs: str = "",
+    extra_style: str = "",
     motion: str = "auto",
 ) -> str:
     pal: ThemePalette = theme.palette(variant)
@@ -126,6 +127,7 @@ def card_shell(
             "<style>"
             "@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.15}}"
             ".cursor-blink{animation:blink 1.1s steps(1,end) infinite}"
+            f"{extra_style}"
             "@media (prefers-reduced-motion: reduce){.cursor-blink{animation:none;opacity:1}}"
             "</style>"
         )

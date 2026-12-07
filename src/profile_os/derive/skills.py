@@ -36,13 +36,16 @@ _CANONICAL_SKILLS: dict[str, SkillBadge] = {
     "arch linux": SkillBadge("linux", "Linux", "SYSTEMS"),
     "gnu octave": SkillBadge("octave", "Octave", "COMPUTE"),
     "octave": SkillBadge("octave", "Octave", "COMPUTE"),
+    "javascript": SkillBadge("js", "JavaScript", "LANG"),
+    "js": SkillBadge("js", "JavaScript", "LANG"),
+    "typescript": SkillBadge("ts", "TypeScript", "LANG"),
     "git": SkillBadge("git", "Git", "VCS"),
 }
 
 _SPLIT_RE = re.compile(r"\s*[·,|]\s*")
 
 
-def _canonicalize_skill(raw: str) -> SkillBadge | None:
+def _canonicalize_skill(raw: str, *, allow_generic: bool = True) -> SkillBadge | None:
     cleaned = " ".join(str(raw).split()).strip()
     if not cleaned:
         return None
@@ -55,6 +58,9 @@ def _canonicalize_skill(raw: str) -> SkillBadge | None:
         if re.search(rf"(?<![a-z0-9]){re.escape(token)}(?![a-z0-9])", lower):
             return badge
 
+    if not allow_generic:
+        return None
+
     # Skip long descriptive phrases (e.g. "analog and power electronics") as badge labels
     if len(cleaned) > 14 or len(cleaned.split()) > 2:
         return None
@@ -66,26 +72,26 @@ def extract_primary_skills(profile: Profile, *, max_items: int = 8) -> tuple[Ski
     if max_items <= 0:
         return ()
 
-    candidates: list[str] = []
+    candidates: list[tuple[str, bool]] = []
     if profile.identity.stack:
-        candidates.extend(_SPLIT_RE.split(profile.identity.stack))
+        candidates.extend((item, True) for item in _SPLIT_RE.split(profile.identity.stack))
 
     ranked_langs = sorted(
         ((name, int(byte_count)) for name, byte_count in profile.stats.languages.items() if int(byte_count) > 0),
         key=lambda item: (-item[1], item[0].lower()),
     )
-    candidates.extend(name for name, _ in ranked_langs)
+    candidates.extend((name, True) for name, _ in ranked_langs)
 
-    for group in profile.skill_groups:
-        candidates.extend(group.items)
     for area in profile.focus:
-        candidates.extend(area.tags)
+        candidates.extend((tag, False) for tag in area.tags)
+    for group in profile.skill_groups:
+        candidates.extend((item, False) for item in group.items)
 
     badges: list[SkillBadge] = []
     seen_keys: set[str] = set()
     seen_labels: set[str] = set()
-    for raw in candidates:
-        badge = _canonicalize_skill(raw)
+    for raw, allow_generic in candidates:
+        badge = _canonicalize_skill(raw, allow_generic=allow_generic)
         if badge is None:
             continue
         dedup_key = badge.label.lower() if badge.key == "generic" else badge.key

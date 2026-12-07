@@ -54,9 +54,9 @@ class TestConfigValidation(unittest.TestCase):
         self.assertEqual(len(theme.dark.heat), 5)
         self.assertEqual(len(theme.light.heat), 5)
 
-    def test_zero_repo_projects_config_is_valid(self) -> None:
-        self.assertEqual(self.cfg["projects"]["source"], "none")
-        self.assertEqual(self.cfg["projects"]["max"], 0)
+    def test_pinned_projects_config_is_valid(self) -> None:
+        self.assertEqual(self.cfg["projects"]["source"], "pinned")
+        self.assertEqual(self.cfg["projects"]["max"], 4)
         self.assertEqual(validate_against_schema(self.cfg, self.schema), [])
 
 
