@@ -10,15 +10,31 @@ I study electronics and communication engineering and build hardware you can tes
 
 <p align="center">───────── ✦ ─────────</p>
 
-### II. I N S T R U M E N T S &nbsp; &amp; &nbsp; M E T H O D S
+### II. D O M A I N S &nbsp; &amp; &nbsp; M E T H O D S
 
-- **Hardware:** KiCad, FPGA / Verilog, ESP32, analog and power electronics
-- **Software:** C, Python, Bash, GNU Octave
-- **Security and systems:** Linux hardening, packet analysis, wireless/RF protocol security
+- **Hardware & Circuits:** schematic capture, PCB layout, analog and power electronics, mixed-signal prototyping
+- **Digital & Embedded:** RTL simulation & synthesis, microcontroller firmware architecture, board bring-up
+- **Security & Systems:** Linux system hardening, packet inspection, wireless & RF protocol analysis
 
 <p align="center">───────── ✦ ─────────</p>
 
-### III. F I E L D &nbsp; L O G &nbsp; &amp; &nbsp; M E T R I C S
+### III. F E A T U R E D &nbsp; R E P O S I T O R I E S
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/featured-repos-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/featured-repos.svg">
+  <img src="./assets/featured-repos.svg" alt="priyankparan monochrome featured GitHub repositories showcase" width="100%">
+</picture>
+
+<div align="center">
+
+[System-Scripts](https://github.com/priyankparan/System-Scripts) · [my-notes](https://github.com/priyankparan/my-notes)
+
+</div>
+
+<p align="center">───────── ✦ ─────────</p>
+
+### IV. F I E L D &nbsp; L O G &nbsp; &amp; &nbsp; M E T R I C S
 
 <p align="center">
 <picture>
@@ -42,7 +58,7 @@ I study electronics and communication engineering and build hardware you can tes
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/stats.svg">
-  <img src="./assets/stats.svg" alt="priyankparan monochrome 365-day contribution statistics, streak, and weekday cadence" width="100%">
+  <img src="./assets/stats.svg" alt="priyankparan monochrome 365-day streak, active pace, and weekday coding rhythm" width="100%">
 </picture>
 
 <picture>
@@ -52,17 +68,27 @@ I study electronics and communication engineering and build hardware you can tes
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="./assets/snake-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/snake.svg">
-  <img src="./assets/snake.svg" alt="priyankparan animated monochrome contribution snake over 365-day GitHub calendar" width="100%">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/recent-activity-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/recent-activity.svg">
+  <img src="./assets/recent-activity.svg" alt="priyankparan monochrome recent repository commit log" width="100%">
 </picture>
 
 <p align="center">───────── ✦ ─────────</p>
 
-### IV. T O O L C H A I N &nbsp; &amp; &nbsp; S K I L L S
+### V. T O O L C H A I N &nbsp; &amp; &nbsp; S K I L L S
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/skills-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/skills.svg">
   <img src="./assets/skills.svg" alt="priyankparan monochrome skill badges for primary programming languages and tools" width="100%">
 </picture>
+
+<p align="center">───────── ✦ ─────────</p>
+
+<div align="center">
+
+**Now:** Electronics & embedded security
+
+[GitHub (@priyankparan)](https://github.com/priyankparan) · [Repositories](https://github.com/priyankparan?tab=repositories) · [Collaborate](https://github.com/priyankparan/priyankparan/issues/new)
+
+</div>
