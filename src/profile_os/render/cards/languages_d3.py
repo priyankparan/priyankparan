@@ -13,8 +13,10 @@ from ...derive.github_stats import compute_top_languages, format_byte_size, form
 from ...model import Profile, Theme
 from ..svg import card_shell, esc, fmt_int, svg_text, truncate
 
-DARK_LANG_SHADES = ("#ffffff", "#cccccc", "#999999", "#707070", "#4a4a4a", "#303030")
-LIGHT_LANG_SHADES = ("#000000", "#333333", "#5c5c5c", "#828282", "#ababab", "#d0d0d0")
+DARK_LANG_SHADES = ("#57c7b5", "#d8b67b", "#df8ea5", "#7ab3bf", "#3d7a74", "#284c52")
+LIGHT_LANG_SHADES = ("#17736a", "#966d2e", "#b5496c", "#3b6e82", "#59948c", "#95b2ae")
+MONO_DARK_LANG_SHADES = ("#ffffff", "#cccccc", "#999999", "#707070", "#4a4a4a", "#303030")
+MONO_LIGHT_LANG_SHADES = ("#000000", "#333333", "#5c5c5c", "#828282", "#ababab", "#d0d0d0")
 
 _D3_SCRIPT = Path(__file__).resolve().parent.parent / "d3_languages.mjs"
 _REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -136,7 +138,10 @@ def render_languages_d3_card(profile: Profile, theme: Theme, *, variant: str = "
     pal = theme.palette(variant)
     font = theme.font_mono
     is_dark = variant != "light"
-    shades = DARK_LANG_SHADES if is_dark else LIGHT_LANG_SHADES
+    if theme.name == "mono":
+        shades = MONO_DARK_LANG_SHADES if is_dark else MONO_LIGHT_LANG_SHADES
+    else:
+        shades = DARK_LANG_SHADES if is_dark else LIGHT_LANG_SHADES
 
     all_langs = {
         str(k).strip(): int(v)
@@ -169,101 +174,30 @@ def render_languages_d3_card(profile: Profile, theme: Theme, *, variant: str = "
     layout = compute_d3_language_layout(layout_spec) if lang_payload else {"arcs": [], "bars": [], "ticks": []}
 
     s: list[str] = []
-    s.append(
-        svg_text(
-            24,
-            37,
-            "LANGUAGE DISTRIBUTION",
-            fill=pal.accent,
-            font=font,
-            size=12,
-            weight=700,
-            letter_spacing="2.0",
-        )
-    )
+    s.append(svg_text(24, 37, "Languages", fill=pal.accent, font=theme.font_sans, size=14, weight=700))
     if top_langs:
-        subtitle = f"{total_lang_count} LANGS · {format_byte_size(total_bytes)}"
+        subtitle = f"{total_lang_count} languages · {format_byte_size(total_bytes)}"
     else:
-        subtitle = "NO PUBLIC DATA"
-    s.append(
-        svg_text(
-            w - 24,
-            37,
-            subtitle,
-            fill=pal.muted,
-            font=font,
-            size=9,
-            anchor="end",
-            letter_spacing="0.6",
-        )
-    )
+        subtitle = "No public data"
+    s.append(svg_text(w - 24, 37, subtitle, fill=pal.muted, font=font, size=10, anchor="end"))
     s.append(f'<line x1="24" x2="{w - 24}" y1="48" y2="48" stroke="{pal.border}"/>')
 
-    # Top panel: D3 Donut Ring + Dominant language callout
-    lx, ly, lw, lh = 24, 58, 396, 90
-    s.append(f'<rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" rx="8" fill="{pal.panel}" stroke="{pal.border}"/>')
-    s.append(
-        svg_text(
-            lx + 14,
-            ly + 17,
-            "D3 SHARE RING",
-            fill=pal.accent2,
-            font=font,
-            size=9.5,
-            weight=700,
-            letter_spacing="1.4",
-        )
-    )
-    repo_note = f"ACROSS {fmt_int(profile.stats.own_repos)} REPOS" if profile.stats.own_repos > 0 else "REPOSITORIES"
-    s.append(
-        svg_text(
-            lx + lw - 14,
-            ly + 17,
-            repo_note,
-            fill=pal.muted,
-            font=font,
-            size=8.5,
-            anchor="end",
-            letter_spacing="0.7",
-        )
-    )
+    # Top open area: Donut Ring + Top Language callout (no nested box)
+    lx, ly, lw = 24, 62, 396
+    repo_note = f"Across {fmt_int(profile.stats.own_repos)} repos" if profile.stats.own_repos > 0 else "Public repos"
+    s.append(svg_text(lx, ly + 10, "Top Language", fill=pal.accent2, font=theme.font_sans, size=11, weight=700))
+    s.append(svg_text(lx + lw, ly + 10, repo_note, fill=pal.muted, font=font, size=9.5, anchor="end"))
 
-    # Bottom panel: D3 Percentage Distribution Horizontal Bars
-    rx, ry, rw, rh = 24, 156, 396, 102
-    s.append(f'<rect x="{rx}" y="{ry}" width="{rw}" height="{rh}" rx="8" fill="{pal.panel}" stroke="{pal.border}"/>')
-    s.append(
-        svg_text(
-            rx + 14,
-            ry + 17,
-            "PERCENTAGE DISTRIBUTION",
-            fill=pal.accent2,
-            font=font,
-            size=9.5,
-            weight=700,
-            letter_spacing="1.4",
-        )
-    )
-    s.append(
-        svg_text(
-            rx + rw - 14,
-            ry + 17,
-            "SHARE (%) & VOLUME",
-            fill=pal.muted,
-            font=font,
-            size=8.5,
-            anchor="end",
-            letter_spacing="0.7",
-        )
-    )
+    # Bottom open area: Horizontal Bars separated by a clean hairline
+    rx, ry, rw = 24, 156, 396
+    s.append(f'<line x1="{rx}" x2="{rx + rw}" y1="{ry - 6}" y2="{ry - 6}" stroke="{pal.border}"/>')
+    s.append(svg_text(rx, ry + 13, "Breakdown by Size", fill=pal.accent2, font=theme.font_sans, size=11, weight=700))
 
-    cx = lx + 56
-    cy = ly + 52
+    cx = lx + 46
+    cy = ly + 50
 
     if top_langs:
         s.append(f'<circle cx="{cx}" cy="{cy}" r="24.5" fill="none" stroke="{pal.track}" stroke-width="11"/>')
-        s.append(
-            f'<circle cx="{cx}" cy="{cy}" r="15.5" fill="none" stroke="{pal.border}" stroke-dasharray="1.5 2"/>'
-        )
         arc_paths = [
             f'<path d="{arc["d"]}" fill="{arc["shade"]}" stroke="{pal.panel}" stroke-width="0.7"/>'
             for arc in layout["arcs"]
@@ -285,35 +219,23 @@ def render_languages_d3_card(profile: Profile, theme: Theme, *, variant: str = "
         )
         s.append(
             svg_text(
-                lx + 110,
-                ly + 39,
-                "DOMINANT LANGUAGE",
-                fill=pal.muted,
-                font=font,
-                size=8.5,
-                weight=600,
-                letter_spacing="1.0",
-            )
-        )
-        s.append(
-            svg_text(
-                lx + 110,
-                ly + 57,
-                truncate(dominant.name, 14),
+                lx + 96,
+                ly + 46,
+                truncate(dominant.name, 16),
                 fill=pal.text,
-                font=font,
-                size=15,
+                font=theme.font_sans,
+                size=16,
                 weight=700,
             )
         )
         s.append(
             svg_text(
-                lx + 110,
-                ly + 74,
-                f"{format_language_pct(dominant.percentage)} share · {format_byte_size(dominant.bytes_count)}",
-                fill=pal.accent2,
+                lx + 96,
+                ly + 65,
+                f"{format_language_pct(dominant.percentage)} of code · {format_byte_size(dominant.bytes_count)}",
+                fill=pal.muted,
                 font=font,
-                size=9.5,
+                size=10,
             )
         )
 
@@ -324,33 +246,20 @@ def render_languages_d3_card(profile: Profile, theme: Theme, *, variant: str = "
                 f'<line x1="{tx}" y1="{ry + 25}" x2="{tx}" y2="{ry + 84}" '
                 f'stroke="{pal.border}" stroke-opacity="0.55" stroke-dasharray="2 2"/>'
             )
-            s.append(
-                svg_text(
-                    tx,
-                    ry + 94,
-                    tick["label"],
-                    fill=pal.muted,
-                    font=font,
-                    size=8,
-                    anchor="middle",
-                )
-            )
+            s.append(svg_text(tx, ry + 95, tick["label"], fill=pal.muted, font=font, size=8.5, anchor="middle"))
 
         # Language rows & horizontal bars (positioned by d3.scaleBand + d3.scaleLinear)
         for bar in layout["bars"]:
             mid_y = bar["midY"]
-            s.append(
-                f'<rect x="{rx + 14}" y="{mid_y - 4:.2f}" width="8" height="8" rx="1.5" '
-                f'fill="{bar["shade"]}" stroke="{pal.border}" stroke-width="0.6"/>'
-            )
+            s.append(f'<circle cx="{rx + 6}" cy="{mid_y:.2f}" r="3.5" fill="{bar["shade"]}"/>')
             s.append(
                 svg_text(
-                    rx + 26,
+                    rx + 16,
                     mid_y + 3.5,
-                    truncate(str(bar["name"]), 9),
+                    truncate(str(bar["name"]), 10),
                     fill=pal.text,
-                    font=font,
-                    size=9.5,
+                    font=theme.font_sans,
+                    size=10.5,
                 )
             )
             s.append(
@@ -361,7 +270,7 @@ def render_languages_d3_card(profile: Profile, theme: Theme, *, variant: str = "
             )
             s.append(
                 svg_text(
-                    356,
+                    360,
                     mid_y + 3.5,
                     str(bar["pctLabel"]),
                     fill=pal.text,
@@ -373,7 +282,7 @@ def render_languages_d3_card(profile: Profile, theme: Theme, *, variant: str = "
             )
             s.append(
                 svg_text(
-                    rx + rw - 14,
+                    rx + rw,
                     mid_y + 3.5,
                     str(bar["sizeLabel"]),
                     fill=pal.muted,
@@ -386,22 +295,22 @@ def render_languages_d3_card(profile: Profile, theme: Theme, *, variant: str = "
         s.append(
             svg_text(
                 lx + lw / 2,
-                ly + 56,
+                ly + 52,
                 "No public language metrics available.",
                 fill=pal.muted,
-                font=font,
-                size=10,
+                font=theme.font_sans,
+                size=11,
                 anchor="middle",
             )
         )
         s.append(
             svg_text(
                 rx + rw / 2,
-                ry + 62,
+                ry + 60,
                 "No public repository language metrics available yet.",
                 fill=pal.muted,
-                font=font,
-                size=10,
+                font=theme.font_sans,
+                size=11,
                 anchor="middle",
             )
         )

@@ -1,4 +1,4 @@
-"""Monochrome scholarly streak, active pace & weekday cadence card (no metric overlap)."""
+"""Clean streak, active pace & weekday activity card without nested boxes."""
 
 from __future__ import annotations
 
@@ -14,21 +14,22 @@ def render_stats_card(
     variant: str = "dark",
     motion: str = "auto",
 ) -> str:
-    w, h = 900, 224
+    w, h = 900, 214
     pal = theme.palette(variant)
-    font = theme.font_mono
+    sans = theme.font_sans
+    mono = theme.font_mono
     st = profile.stats
     rhythm = compute_rhythm_summary(st)
 
     s: list[str] = []
-    s.append(svg_text(28, 40, "STREAK & CODING RHYTHM", fill=pal.accent, font=font, size=13, weight=700, letter_spacing="2.4"))
-    s.append(svg_text(w - 28, 40, "365-DAY CADENCE", fill=pal.muted, font=font, size=11, anchor="end"))
-    s.append(f'<line x1="28" x2="{w - 28}" y1="52" y2="52" stroke="{pal.border}"/>')
+    s.append(svg_text(28, 38, "Streaks & Activity", fill=pal.accent, font=sans, size=14, weight=700))
+    s.append(svg_text(w - 28, 38, "Last 365 days", fill=pal.muted, font=mono, size=10.5, anchor="end"))
+    s.append(f'<line x1="28" x2="{w - 28}" y1="50" y2="50" stroke="{pal.border}"/>')
 
     peak_sub = (
         f"Peak: {fmt_int(rhythm.peak_day_count)} on {rhythm.peak_day_date}"
         if rhythm.peak_day_count > 0 and rhythm.peak_day_date
-        else "No peak day recorded yet"
+        else "No peak day yet"
     )
     peak_wd_sub = (
         f"{fmt_int(rhythm.peak_weekday_count)} contributions on {rhythm.peak_weekday_name[:3]}"
@@ -36,47 +37,48 @@ def render_stats_card(
         else "No weekday activity yet"
     )
 
-    # Left 2x2 non-overlapping rhythm grid
+    # Open 2x2 metric layout separated by light hairlines (no inner boxes)
     metrics = [
-        ("CURRENT STREAK", f"{st.current_streak}d", f"{fmt_int(rhythm.active_days)} active days in window"),
-        ("LONGEST STREAK", f"{st.longest_streak}d", peak_sub),
-        ("ACTIVE PACE", f"{rhythm.avg_per_active_day:.1f}/day", f"{fmt_int(rhythm.recent_30d)} in last 30 days"),
-        ("PEAK WEEKDAY", rhythm.peak_weekday_name, peak_wd_sub),
+        ("Current Streak", f"{st.current_streak} days", f"{fmt_int(rhythm.active_days)} active days"),
+        ("Longest Streak", f"{st.longest_streak} days", peak_sub),
+        ("Daily Average", f"{rhythm.avg_per_active_day:.1f} / day", f"{fmt_int(rhythm.recent_30d)} in last 30 days"),
+        ("Most Active Day", rhythm.peak_weekday_name, peak_wd_sub),
     ]
     for idx, (label, big, sub) in enumerate(metrics):
         col = idx % 2
         row = idx // 2
-        bx = 28 + col * 246
+        bx = 28 + col * 244
         by = 68 + row * 68
         s.append(f'<g class="rhythm-stat rhythm-stat-{idx}">')
-        s.append(f'<rect x="{bx}" y="{by}" width="232" height="58" rx="8" fill="{pal.panel}" stroke="{pal.border}"/>')
-        s.append(svg_text(bx + 14, by + 19, label, fill=pal.accent2, font=font, size=10, weight=700, letter_spacing="1.5"))
-        s.append(svg_text(bx + 14, by + 38, big, fill=pal.text, font=font, size=16, weight=700))
-        s.append(svg_text(bx + 14, by + 51, sub, fill=pal.muted, font=font, size=10))
+        s.append(svg_text(bx + 2, by + 16, label, fill=pal.accent2, font=sans, size=11, weight=600))
+        s.append(svg_text(bx + 2, by + 38, big, fill=pal.text, font=mono, size=16, weight=700))
+        s.append(svg_text(bx + 2, by + 54, sub, fill=pal.muted, font=sans, size=10.5))
         s.append("</g>")
 
-    # Right panel: weekday rhythm bar chart (Mon..Sun)
-    rx, ry, rw, rh = 532, 68, 340, 126
-    s.append(f'<rect x="{rx}" y="{ry}" width="{rw}" height="{rh}" rx="8" fill="{pal.panel}" stroke="{pal.border}"/>')
-    s.append(svg_text(rx + 16, ry + 20, "WEEKDAY CADENCE", fill=pal.accent2, font=font, size=10, weight=700, letter_spacing="1.5"))
+    # Clean vertical divider before weekday bar chart
+    s.append(f'<line x1="518" x2="518" y1="68" y2="{h - 22}" stroke="{pal.border}" stroke-opacity="0.8"/>')
+
+    # Right open area: weekday bar chart (Mon..Sun)
+    rx, ry = 542, 68
+    s.append(svg_text(rx, ry + 16, "By Weekday", fill=pal.accent2, font=sans, size=11, weight=600))
 
     labels = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
     max_val = max(max(st.weekday_totals), 1)
-    bar_bottom = ry + 100
-    max_bar_h = 62
+    bar_bottom = ry + 106
+    max_bar_h = 66
     s.append('<g shape-rendering="crispEdges">')
     for i, (day_lbl, val) in enumerate(zip(labels, st.weekday_totals)):
-        cx = rx + 26 + i * 44
+        cx = rx + 6 + i * 47
         bh = max(4, int(round((val / max_val) * max_bar_h)))
         by = bar_bottom - bh
         is_peak = val == max_val and val > 0
         fill = pal.accent2 if is_peak else pal.accent
-        s.append(f'<rect x="{cx}" y="{ry + 36}" width="22" height="{max_bar_h + 2}" fill="{pal.track}" opacity=".55"/>')
+        s.append(f'<rect x="{cx}" y="{ry + 38}" width="22" height="{max_bar_h + 2}" fill="{pal.track}" opacity=".5"/>')
         s.append(f'<g class="rhythm-bar rhythm-bar-{i}">')
         s.append(f'<rect x="{cx}" y="{by}" width="22" height="{bh}" fill="{fill}"/>')
-        s.append(svg_text(cx + 11, by - 5, str(val), fill=pal.text if is_peak else pal.muted, font=font, size=9, anchor="middle"))
+        s.append(svg_text(cx + 11, by - 5, str(val), fill=pal.text if is_peak else pal.muted, font=mono, size=9, anchor="middle"))
         s.append("</g>")
-        s.append(svg_text(cx + 11, ry + 116, day_lbl, fill=pal.muted, font=font, size=10, anchor="middle"))
+        s.append(svg_text(cx + 11, ry + 122, day_lbl, fill=pal.muted, font=sans, size=10, anchor="middle"))
     s.append("</g>")
 
     extra_style = (
@@ -95,9 +97,9 @@ def render_stats_card(
     return card_shell(
         w,
         h,
-        title=f"{profile.identity.username} streak and coding rhythm",
+        title=f"{profile.identity.username} streaks and activity",
         aria_label=(
-            f"Streak and coding rhythm for {profile.identity.username}: "
+            f"Streaks and activity for {profile.identity.username}: "
             f"{st.current_streak} day current streak, {st.longest_streak} day longest streak, "
             f"{rhythm.active_days} active days"
         ),

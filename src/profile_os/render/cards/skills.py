@@ -134,56 +134,45 @@ def render_skills_card(
     variant: str = "dark",
     motion: str = "auto",
 ) -> str:
-    """Render a monochrome 4x2 grid of skill badges representing primary languages and tools."""
+    """Render an open, box-free 4x2 grid of primary programming languages and tools."""
     pal = theme.palette(variant)
-    font = theme.font_mono
+    sans = theme.font_sans
+    mono = theme.font_mono
     skills = extract_primary_skills(profile, max_items=8)
 
     w = 900
     cols = 4
     rows = 1 if len(skills) <= cols else 2
-    tile_h = 64.0
-    gap_x = 12.0
-    gap_y = 12.0
+    tile_h = 56.0
+    gap_x = 16.0
+    gap_y = 14.0
     start_y = 66.0
-    h = 166 if not skills else (164 if rows == 1 else 242)
+    h = 152 if not skills else (146 if rows == 1 else 216)
 
     s: list[str] = []
-    s.append(
-        svg_text(
-            28,
-            40,
-            "PRIMARY LANGUAGES & TOOLS",
-            fill=pal.accent,
-            font=font,
-            size=13,
-            weight=700,
-            letter_spacing="2.4",
-        )
-    )
+    s.append(svg_text(28, 38, "Languages & Tools", fill=pal.accent, font=sans, size=14, weight=700))
     s.append(
         svg_text(
             w - 28,
-            40,
-            f"{len(skills)} INSTRUMENTS · STACK INDEX",
+            38,
+            f"{len(skills)} core tools",
             fill=pal.muted,
-            font=font,
-            size=10,
+            font=mono,
+            size=10.5,
             anchor="end",
-            letter_spacing="0.8",
         )
     )
-    s.append(f'<line x1="28" x2="{w - 28}" y1="52" y2="52" stroke="{pal.border}"/>')
+    s.append(f'<line x1="28" x2="{w - 28}" y1="50" y2="50" stroke="{pal.border}"/>')
 
     if not skills:
         s.append(
             svg_text(
                 w / 2,
-                110,
+                104,
                 "No primary languages or tools configured yet.",
                 fill=pal.muted,
-                font=font,
-                size=11,
+                font=sans,
+                size=12,
                 anchor="middle",
             )
         )
@@ -202,39 +191,29 @@ def render_skills_card(
                 idx = row_start + col
                 tx = row_start_x + col * (tile_w + gap_x)
                 s.append(f'<g class="skill-badge skill-badge-{idx}">')
-                s.append(
-                    f'<rect x="{tx:.1f}" y="{ty:.1f}" width="{tile_w:.1f}" height="{tile_h:.1f}" '
-                    f'rx="8" fill="{pal.panel}" stroke="{pal.border}"/>'
-                )
-                # Subtle framed icon badge on left of each tile
-                s.append(
-                    f'<rect x="{tx + 12:.1f}" y="{ty + 12:.1f}" width="40" height="40" '
-                    f'rx="6" fill="{pal.bg}" stroke="{pal.border}"/>'
-                )
-                s.append(f'<g transform="translate({tx + 17.6:.1f},{ty + 17.6:.1f}) scale(1.2)">')
+                s.append(f'<g transform="translate({tx + 8:.1f},{ty + 11:.1f}) scale(1.25)">')
                 s.append(_skill_icon(badge.key, 0.0, 0.0, pal))
                 s.append("</g>")
                 s.append(
                     svg_text(
-                        round(tx + 64, 1),
-                        round(ty + 30, 1),
-                        truncate(badge.label, 12),
+                        round(tx + 48, 1),
+                        round(ty + 25, 1),
+                        truncate(badge.label, 14),
                         fill=pal.text,
-                        font=font,
+                        font=sans,
                         size=14,
                         weight=700,
                     )
                 )
                 s.append(
                     svg_text(
-                        round(tx + 64, 1),
-                        round(ty + 47, 1),
-                        truncate(badge.category, 14),
+                        round(tx + 48, 1),
+                        round(ty + 42, 1),
+                        truncate(badge.category, 14).title(),
                         fill=pal.muted,
-                        font=font,
-                        size=9.5,
-                        weight=600,
-                        letter_spacing="0.9",
+                        font=mono,
+                        size=10,
+                        weight=500,
                     )
                 )
                 s.append("</g>")

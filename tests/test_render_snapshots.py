@@ -63,11 +63,11 @@ class TestRenderSnapshots(unittest.TestCase):
         for marker in (
             "header.svg",
             "header-light.svg",
-            "### I. A B S T R A C T",
-            "### II. D O M A I N S",
-            "### III. F E A T U R E D",
-            "### IV. F I E L D",
-            "### V. T O O L C H A I N",
+            "### About",
+            "### Focus Areas",
+            "### Featured Projects",
+            "### Activity & Stats",
+            "### Languages & Tools",
             "featured-repos.svg",
             "featured-repos-light.svg",
             "github-stats.svg",
@@ -89,8 +89,9 @@ class TestRenderSnapshots(unittest.TestCase):
         ):
             self.assertIn(marker, md)
         self.assertIn('<p align="center">\n<picture>\n  <source media="(prefers-color-scheme: light)" srcset="./assets/github-stats-light.svg">', md)
-        self.assertIn('alt="priyankparan monochrome GitHub Readme Stats showing commits, PRs, issues, stars, and activity grade" width="424"', md)
-        self.assertIn('alt="priyankparan monochrome D3 programming language percentage distribution across repositories" width="424"', md)
+        self.assertIn('alt="priyankparan Ruan Mei themed GitHub Readme Stats showing commits, PRs, issues, stars, and activity grade" width="424"', md)
+        self.assertIn('alt="priyankparan Ruan Mei themed D3 programming language percentage distribution across repositories" width="424"', md)
+        self.assertIn('───────── ✿ ─────────', md)
         self.assertLess(md.index("./assets/featured-repos.svg"), md.index("./assets/github-stats.svg"))
         self.assertLess(md.index("./assets/github-stats.svg"), md.index("./assets/languages-d3.svg"))
         self.assertLess(md.index("./assets/languages-d3.svg"), md.index("./assets/heatmap.svg"))
@@ -106,6 +107,8 @@ class TestRenderSnapshots(unittest.TestCase):
             "C U R R E N T",
             "S P E C I M E N S",
             "N O T E S",
+            "A B S T R A C T",
+            "T O O L C H A I N",
             "Study vault:",
             "languages.svg",
             "README.ja.md",
@@ -115,40 +118,41 @@ class TestRenderSnapshots(unittest.TestCase):
             self.assertNotIn(forbidden, md)
 
         stats_svg = render_stats_card(self.profile, self.theme, variant="dark")
-        for marker in ("STREAK &amp; CODING RHYTHM", "CURRENT STREAK", "LONGEST STREAK", "ACTIVE PACE", "PEAK WEEKDAY", "WEEKDAY CADENCE"):
+        for marker in ("Streaks &amp; Activity", "Current Streak", "Longest Streak", "Daily Average", "Most Active Day", "By Weekday"):
             self.assertIn(marker, stats_svg)
         for dup in ("REPOSITORIES", "PRs ·", "EXP)"):
             self.assertNotIn(dup, stats_svg)
 
         gh_stats_svg = render_github_stats_card(self.profile, self.theme, variant="dark")
         for marker in (
-            "GITHUB README STATS",
-            "Total Commits (365d):",
-            "Total PRs:",
-            "Total Issues:",
-            "Total Stars:",
-            "ACTIVITY GRADE",
-            "PUBLIC REPOS",
-            "CODE REVIEWS",
-            "FOLLOWERS",
+            "GitHub Stats",
+            "Commits (365d)",
+            "Pull Requests",
+            "Issues",
+            "Stars Earned",
+            "Total Contributions",
+            "Activity Grade",
+            "Public Repos",
+            "Code Reviews",
+            "Followers",
         ):
             self.assertIn(marker, gh_stats_svg)
         self.assertNotIn("TOP LANGUAGES USED", gh_stats_svg)
 
         repos_svg = render_featured_repos_card(self.profile, self.theme, variant="dark")
         self.assertTrue(validate_svg_content(repos_svg, "featured-repos").ok)
-        for marker in ("FEATURED REPOSITORIES", "System-Scripts", "PocketNet"):
+        for marker in ("Featured Repositories", "System-Scripts", "PocketNet"):
             self.assertIn(marker, repos_svg)
 
         log_svg = render_recent_activity_card(self.profile, self.theme, variant="dark")
         self.assertTrue(validate_svg_content(log_svg, "recent-activity").ok)
-        for marker in ("RECENT FIELD LOG", "abc1234", "PocketNet", "System-Scripts", "2026-12-05"):
+        for marker in ("Recent Commits", "abc1234", "PocketNet", "System-Scripts", "2026-12-05"):
             self.assertIn(marker, log_svg)
 
         skills_svg = render_skills_card(self.profile, self.theme, variant="dark")
         self.assertTrue(validate_svg_content(skills_svg, "skills").ok)
-        self.assertIn('height="242"', skills_svg)
-        for marker in ("PRIMARY LANGUAGES &amp; TOOLS", "Python", "Bash", "Verilog", "KiCad", "ESP32", "Octave"):
+        self.assertIn('height="216"', skills_svg)
+        for marker in ("Languages &amp; Tools", "Python", "Bash", "Verilog", "KiCad", "ESP32", "Octave"):
             self.assertIn(marker, skills_svg)
 
     def test_empty_data_states_render_valid_svgs(self) -> None:
@@ -183,7 +187,7 @@ class TestRenderSnapshots(unittest.TestCase):
         prof_trace = normalize_profile(self.cfg, raw_trace)
         d3_svg = render_languages_d3_card(prof_trace, self.theme, variant="dark")
         self.assertTrue(validate_svg_content(d3_svg, "languages-d3").ok)
-        for marker in ("LANGUAGE DISTRIBUTION", "D3 SHARE RING", "PERCENTAGE DISTRIBUTION", "Python", "C++", "&lt;0.1%", "10 B"):
+        for marker in ("Languages", "Top Language", "Breakdown by Size", "Python", "C++", "&lt;0.1%", "10 B"):
             self.assertIn(marker, d3_svg)
 
         spec = {
@@ -250,27 +254,32 @@ class TestRenderSnapshots(unittest.TestCase):
             self.assertFalse((out_dir / "architecture.svg").exists())
             self.assertFalse((out_dir / "profile.json").exists())
 
-    def test_header_crt_effect_applies_in_dark_mode_and_omits_light_mode(self) -> None:
+    def test_header_renders_ruan_mei_motifs_in_dark_and_light(self) -> None:
         dark_svg = render_header_card(self.profile, self.theme, variant="dark")
         dark_reduced_svg = render_header_card(self.profile, self.theme, variant="dark", motion="reduced")
         light_svg = render_header_card(self.profile, self.theme, variant="light")
 
         for marker in (
-            'class="crt-screen"',
-            'id="crt-scanlines"',
-            'class="crt-scanlines"',
-            'fill="#ffffff"',
+            'class="plum-motif"',
+            "Eliather - @priyankparan",
+            "#57c7b5",
+            "#df8ea5",
+            "#0e1b20",
         ):
             self.assertIn(marker, dark_svg)
+            self.assertIn(marker, dark_reduced_svg)
 
-        self.assertIn('class="crt-screen"', dark_reduced_svg)
+        for light_marker in (
+            'class="plum-motif"',
+            "#17736a",
+            "#b5496c",
+            "#ffffff",
+        ):
+            self.assertIn(light_marker, light_svg)
 
-        for green_token in ("crt-glow-flicker", "rgba(57,255,20,", "#39ff14", "drop-shadow("):
-            self.assertNotIn(green_token, dark_svg)
-            self.assertNotIn(green_token, dark_reduced_svg)
-            self.assertNotIn(green_token, light_svg)
-
-        for forbidden in ("crt-screen", "crt-scanlines"):
+        for forbidden in ("rm-helix", "rm-mist", "crt-screen", "crt-scanlines", "crt-glow-flicker", "rgba(57,255,20,", "#39ff14", "drop-shadow("):
+            self.assertNotIn(forbidden, dark_svg)
+            self.assertNotIn(forbidden, dark_reduced_svg)
             self.assertNotIn(forbidden, light_svg)
 
     def test_preview_renderer_escapes_unsafe_html_and_preserves_pictures(self) -> None:
@@ -278,7 +287,8 @@ class TestRenderSnapshots(unittest.TestCase):
 
         md = render_readme(self.profile, self.theme, self.cfg, self.root) + "\n<script>alert(1)</script>\n"
         rendered = render_markdown_to_html(md)
-        self.assertEqual(rendered.count('<div class="crt-screen-wrapper">'), 1)
+        self.assertNotIn("crt-screen-wrapper", rendered)
+        self.assertIn('<div class="ornament" aria-hidden="true">', rendered)
         self.assertIn('<div class="metrics-pair-grid">', rendered)
         self.assertIn('<div class="center-block">', rendered)
         self.assertIn('data-dark="/assets/featured-repos.svg"', rendered)
@@ -290,12 +300,18 @@ class TestRenderSnapshots(unittest.TestCase):
         self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", rendered)
 
         page = render_preview_page(self.root, username="priyankparan")
+        self.assertIn("#081114", page)
+        self.assertIn("#57c7b5", page)
+        self.assertIn("#f8f6f0", page)
+        self.assertIn("repo-crest", page)
+        self.assertIn("ornament-blossom", page)
         self.assertIn(".metrics-pair-grid", page)
         self.assertIn(".center-block", page)
         self.assertIn("d3-lang-tooltip", page)
         self.assertIn("@keyframes cardFigureEnter", page)
         self.assertIn("@keyframes d3RowEnter", page)
         self.assertIn("/vendor/d3.min.js", page)
+        self.assertNotIn("crt-screen-wrapper", page)
         self.assertNotIn("live-github-section", page)
         self.assertNotIn("/api/github-live", page)
         self.assertNotIn("57, 255, 20", page)

@@ -3,8 +3,8 @@ version: 1
 
 identity:
   username: priyankparan
-  display_name: Priyank
-  headline: "Priyank | Electronics + Embedded Security"
+  display_name: Eliather
+  headline: "Eliather - @priyankparan"
   tagline: "ELECTRONICS · EMBEDDED · SECURITY"
   class: "EC Engineering · Embedded Security"
   stack: "C · Python · Verilog · Bash · KiCad"
@@ -45,9 +45,9 @@ links:
   linkedin: ""
 
 theme:
-  name: mono
-  accent: "#ffffff"
-  accent2: "#b0b0b0"
+  name: ruan_mei
+  accent: "#57c7b5"
+  accent2: "#d8b67b"
   scanlines: false
   motion: auto
   variants: [dark, light]

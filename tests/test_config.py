@@ -47,12 +47,14 @@ class TestConfigValidation(unittest.TestCase):
         errs = validate_semantic_rules(bad, self.root)
         self.assertTrue(any("nonexistent-theme" in e for e in errs))
 
-    def test_monochrome_theme_loads_with_dark_and_light(self) -> None:
+    def test_ruan_mei_and_mono_themes_load_with_dark_and_light(self) -> None:
         names = list_themes(self.root)
-        self.assertEqual(names, ["mono"])
-        theme = load_theme(self.root, "mono", self.cfg.get("theme"))
-        self.assertEqual(len(theme.dark.heat), 5)
-        self.assertEqual(len(theme.light.heat), 5)
+        self.assertEqual(names, ["mono", "ruan_mei"])
+        self.assertEqual(self.cfg["theme"]["name"], "ruan_mei")
+        for name in ("ruan_mei", "mono"):
+            theme = load_theme(self.root, name, self.cfg.get("theme") if name == "ruan_mei" else None)
+            self.assertEqual(len(theme.dark.heat), 5)
+            self.assertEqual(len(theme.light.heat), 5)
 
     def test_pinned_projects_config_is_valid(self) -> None:
         self.assertEqual(self.cfg["projects"]["source"], "pinned")

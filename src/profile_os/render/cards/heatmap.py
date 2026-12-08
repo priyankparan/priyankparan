@@ -25,24 +25,22 @@ def render_heatmap_card(profile: Profile, theme: Theme, *, variant: str = "dark"
         svg_text(
             28,
             40,
-            "CONTRIBUTION CALENDAR HEATMAP",
+            "Contribution Calendar",
             fill=pal.accent,
-            font=font,
-            size=13,
+            font=theme.font_sans,
+            size=14,
             weight=700,
-            letter_spacing="2.4",
         )
     )
     s.append(
         svg_text(
             w - 28,
             40,
-            f"{fmt_int(grid.total_contributions)} IN 365D  ·  {fmt_int(grid.recent_30d_contributions)} LAST 30D",
+            f"{fmt_int(grid.total_contributions)} this year · {fmt_int(grid.recent_30d_contributions)} in last 30 days",
             fill=pal.muted,
             font=font,
-            size=10,
+            size=10.5,
             anchor="end",
-            letter_spacing="0.8",
         )
     )
     s.append(f'<line x1="28" x2="{w - 28}" y1="52" y2="52" stroke="{pal.border}"/>')

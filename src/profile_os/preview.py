@@ -76,9 +76,7 @@ def render_markdown_to_html(markdown_text: str) -> str:
             f'<img class="card-img" src="{dark_src}" data-dark="{dark_src}" data-light="{light_src}" alt="{alt}">'
             f"</figure>"
         )
-        if dark_src == "/assets/header.svg":
-            figure_html = f'<div class="crt-screen-wrapper">{figure_html}</div>'
-        elif dark_src == "/assets/languages-d3.svg":
+        if dark_src == "/assets/languages-d3.svg":
             figure_html = (
                 f'<figure class="card-figure d3-lang-figure">'
                 f'<img class="card-img d3-fallback-img" src="{dark_src}" data-dark="{dark_src}" data-light="{light_src}" alt="{alt}">'
@@ -134,8 +132,23 @@ def render_markdown_to_html(markdown_text: str) -> str:
                 out.append(f'<div class="center-block">{rendered_inner}</div>')
                 i = j + 1
                 continue
-        if line == '<p align="center">───────── ✦ ─────────</p>':
-            out.append('<div class="ornament" aria-hidden="true">───────── ✦ ─────────</div>')
+        if line in ('<p align="center">───────── ✿ ─────────</p>', '<p align="center">───────── ✦ ─────────</p>'):
+            out.append(
+                '<div class="ornament" aria-hidden="true">'
+                '<span class="ornament-rule"></span>'
+                '<svg class="ornament-blossom" viewBox="0 0 24 24" width="16" height="16">'
+                '<g fill="currentColor">'
+                '<ellipse cx="12" cy="5.8" rx="2.6" ry="4.2"/>'
+                '<ellipse cx="12" cy="5.8" rx="2.6" ry="4.2" transform="rotate(72 12 12)"/>'
+                '<ellipse cx="12" cy="5.8" rx="2.6" ry="4.2" transform="rotate(144 12 12)"/>'
+                '<ellipse cx="12" cy="5.8" rx="2.6" ry="4.2" transform="rotate(216 12 12)"/>'
+                '<ellipse cx="12" cy="5.8" rx="2.6" ry="4.2" transform="rotate(288 12 12)"/>'
+                '</g>'
+                '<circle cx="12" cy="12" r="2.2" class="ornament-core"/>'
+                "</svg>"
+                '<span class="ornament-rule"></span>'
+                "</div>"
+            )
             i += 1
             continue
         if line.startswith("### "):
@@ -208,7 +221,7 @@ def _extract_d3_language_meta(root: Path) -> tuple[list[dict[str, object]], str,
 
 
 def render_preview_page(root: Path, username: str = "priyankparan") -> str:
-    """Render a minimal GitHub-style monochrome README viewer page."""
+    """Render the Ruan Mei themed GitHub profile README preview page."""
     readme_path = root / "README.md"
     md = readme_path.read_text(encoding="utf-8") if readme_path.exists() else "# README.md not built yet."
     body_html = render_markdown_to_html(md)
@@ -228,20 +241,30 @@ def render_preview_page(root: Path, username: str = "priyankparan") -> str:
   <title>{safe_user}/{safe_user} · README.md</title>
   <style>
     :root {{
-      --bg: #000000;
-      --surface: #0a0a0a;
-      --border: #262626;
-      --text: #ffffff;
-      --muted: #a3a3a3;
-      --link: #ffffff;
+      --bg: #081114;
+      --surface: #0e1b20;
+      --border: #213c44;
+      --text: #eef5f3;
+      --muted: #88a6a4;
+      --accent: #57c7b5;
+      --accent2: #d8b67b;
+      --accent3: #df8ea5;
+      --link: #57c7b5;
+      --tooltip-bg: #0e1b20;
+      --tooltip-text: #eef5f3;
     }}
     html[data-mode="light"] {{
-      --bg: #ffffff;
-      --surface: #fafafa;
-      --border: #dcdcdc;
-      --text: #000000;
-      --muted: #525252;
-      --link: #000000;
+      --bg: #f8f6f0;
+      --surface: #ffffff;
+      --border: #d7dfd9;
+      --text: #132426;
+      --muted: #536b69;
+      --accent: #17736a;
+      --accent2: #835d22;
+      --accent3: #b5496c;
+      --link: #17736a;
+      --tooltip-bg: #132426;
+      --tooltip-text: #f8f6f0;
     }}
     * {{ box-sizing: border-box; }}
     body {{
@@ -256,12 +279,12 @@ def render_preview_page(root: Path, username: str = "priyankparan") -> str:
     .topbar {{
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
       background: var(--bg);
       border-bottom: 1px solid var(--border);
     }}
     .topbar-inner {{
-      max-width: 920px;
+      max-width: 940px;
       margin: 0 auto;
       padding: 12px 20px;
       display: flex;
@@ -270,16 +293,32 @@ def render_preview_page(root: Path, username: str = "priyankparan") -> str:
       gap: 16px;
     }}
     .repo-path {{
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 13px;
       color: var(--muted);
+      white-space: nowrap;
     }}
-    .repo-path strong {{ color: var(--text); font-weight: 600; }}
+    .repo-crest {{
+      flex-shrink: 0;
+      color: var(--accent3);
+    }}
+    .repo-crest-core {{
+      fill: var(--accent2);
+    }}
+    .repo-path strong {{
+      color: var(--text);
+      font-weight: 600;
+    }}
     .mode-group {{
       display: inline-flex;
       border: 1px solid var(--border);
       border-radius: 6px;
+      background: var(--surface);
       overflow: hidden;
+      flex-shrink: 0;
     }}
     .mode-btn {{
       appearance: none;
@@ -288,24 +327,26 @@ def render_preview_page(root: Path, username: str = "priyankparan") -> str:
       color: var(--muted);
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 12px;
-      padding: 6px 12px;
+      padding: 6px 13px;
       cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 160ms ease, color 160ms ease;
+    }}
+    .mode-btn:hover {{
+      color: var(--text);
     }}
     .mode-btn[aria-pressed="true"] {{
-      background: var(--text);
+      background: var(--accent);
       color: var(--bg);
-      font-weight: 600;
+      font-weight: 700;
     }}
     main {{
-      max-width: 920px;
-      margin: 28px auto 64px;
+      max-width: 940px;
+      margin: 28px auto 68px;
       padding: 0 20px;
     }}
     article.readme {{
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 32px;
-      background: var(--bg);
+      padding: 6px 0;
     }}
     @keyframes cardFigureEnter {{
       0% {{ opacity: 0; transform: translateY(6px); }}
@@ -356,24 +397,28 @@ def render_preview_page(root: Path, username: str = "priyankparan") -> str:
       pointer-events: none;
       padding: 6px 10px;
       border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--text);
-      color: var(--bg);
+      border: 1px solid var(--accent2);
+      background: var(--tooltip-bg);
+      color: var(--tooltip-text);
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 11px;
       line-height: 1.35;
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
     }}
     .d3-tooltip[hidden] {{
       display: none;
     }}
-    .d3-tooltip-name, .d3-tooltip-pct {{
+    .d3-tooltip-name {{
+      font-weight: 700;
+      color: var(--accent);
+    }}
+    .d3-tooltip-pct {{
       font-weight: 700;
     }}
     .d3-tooltip-size {{
-      opacity: 0.72;
+      opacity: 0.78;
     }}
     .d3-slice, .d3-bar-row {{
       cursor: pointer;
@@ -387,43 +432,17 @@ def render_preview_page(root: Path, username: str = "priyankparan") -> str:
         animation: none;
       }}
     }}
-    .d3-slice:focus-visible, .d3-bar-row:focus-visible {{
+    .d3-slice:focus-visible, .d3-bar-row:focus-visible, .mode-btn:focus-visible, a:focus-visible {{
       outline: 2px solid var(--accent);
       outline-offset: 2px;
     }}
-    .crt-screen-wrapper {{
-      position: relative;
-      margin: 0 0 18px;
-      border-radius: 7px;
-      overflow: hidden;
-    }}
-    .crt-screen-wrapper .card-figure {{
-      margin: 0;
-    }}
-    html[data-mode="dark"] .crt-screen-wrapper::after {{
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      border-radius: inherit;
-      background:
-        repeating-linear-gradient(
-          to bottom,
-          rgba(0, 0, 0, 0.2) 0px,
-          rgba(0, 0, 0, 0.2) 1px,
-          transparent 1px,
-          transparent 3px
-        );
-    }}
-    html[data-mode="light"] .crt-screen-wrapper::after {{
-      display: none;
-    }}
     h3 {{
-      font-size: 14px;
+      font-family: Georgia, "Cormorant Garamond", "Times New Roman", serif;
+      font-size: 19px;
       font-weight: 600;
-      letter-spacing: 0.06em;
-      margin: 22px 0 12px;
-      color: var(--text);
+      letter-spacing: 0;
+      margin: 26px 0 12px;
+      color: var(--accent2);
     }}
     p {{
       margin: 0 0 14px;
@@ -436,17 +455,40 @@ def render_preview_page(root: Path, username: str = "priyankparan") -> str:
     li {{
       margin-bottom: 6px;
     }}
+    li strong {{
+      color: var(--accent);
+      font-weight: 600;
+    }}
     a {{
       color: var(--link);
       text-decoration: underline;
+      text-decoration-color: var(--border);
       text-underline-offset: 3px;
+      transition: color 140ms ease, text-decoration-color 140ms ease;
+    }}
+    a:hover {{
+      color: var(--accent2);
+      text-decoration-color: var(--accent2);
     }}
     .ornament {{
-      text-align: center;
-      color: var(--muted);
-      margin: 22px 0;
-      font-size: 13px;
-      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 26px 0;
+      color: var(--accent3);
+    }}
+    .ornament-rule {{
+      flex: 0 1 76px;
+      height: 1px;
+      background: var(--border);
+    }}
+    .ornament-blossom {{
+      display: block;
+      flex-shrink: 0;
+    }}
+    .ornament-core {{
+      fill: var(--accent2);
     }}
     .center-block {{
       text-align: center;
@@ -462,11 +504,11 @@ def render_preview_page(root: Path, username: str = "priyankparan") -> str:
       margin-bottom: 0;
     }}
     .center-block strong {{
-      color: var(--text);
+      color: var(--accent2);
       font-weight: 600;
     }}
     .center-block a {{
-      color: var(--text);
+      color: var(--link);
       font-weight: 500;
     }}
     .table-wrap {{
@@ -489,14 +531,26 @@ def render_preview_page(root: Path, username: str = "priyankparan") -> str:
       font-weight: 600;
     }}
     @media (max-width: 640px) {{
-      article.readme {{ padding: 18px; }}
+      .topbar-inner {{ padding: 10px 14px; }}
     }}
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="repo-path"><strong>{safe_user}</strong> / README.md</div>
+      <div class="repo-path">
+        <svg class="repo-crest" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <g fill="currentColor">
+            <ellipse cx="12" cy="5.8" rx="2.6" ry="4.2"/>
+            <ellipse cx="12" cy="5.8" rx="2.6" ry="4.2" transform="rotate(72 12 12)"/>
+            <ellipse cx="12" cy="5.8" rx="2.6" ry="4.2" transform="rotate(144 12 12)"/>
+            <ellipse cx="12" cy="5.8" rx="2.6" ry="4.2" transform="rotate(216 12 12)"/>
+            <ellipse cx="12" cy="5.8" rx="2.6" ry="4.2" transform="rotate(288 12 12)"/>
+          </g>
+          <circle cx="12" cy="12" r="2.2" class="repo-crest-core"/>
+        </svg>
+        <span><strong>{safe_user}</strong> / README.md</span>
+      </div>
       <div class="mode-group" role="group" aria-label="GitHub appearance mode">
         <button type="button" class="mode-btn" data-set-mode="dark" aria-pressed="true">Dark</button>
         <button type="button" class="mode-btn" data-set-mode="light" aria-pressed="false">Light</button>
@@ -515,26 +569,28 @@ def render_preview_page(root: Path, username: str = "priyankparan") -> str:
       var currentMode = "dark";
       var PALETTES = {{
         dark: {{
-          bg: "#000000",
-          panel: "#0a0a0a",
-          border: "#262626",
-          track: "#171717",
-          accent: "#ffffff",
-          accent2: "#d4d4d4",
-          text: "#ffffff",
-          muted: "#a3a3a3",
-          shades: ["#ffffff", "#cccccc", "#999999", "#707070", "#4a4a4a", "#303030"]
+          bg: "#081114",
+          panel: "#0e1b20",
+          border: "#213c44",
+          track: "#13262d",
+          accent: "#57c7b5",
+          accent2: "#d8b67b",
+          accent3: "#df8ea5",
+          text: "#eef5f3",
+          muted: "#88a6a4",
+          shades: ["#57c7b5", "#d8b67b", "#df8ea5", "#7ab3bf", "#3d7a74", "#284c52"]
         }},
         light: {{
-          bg: "#ffffff",
-          panel: "#fafafa",
-          border: "#dcdcdc",
-          track: "#ececec",
-          accent: "#000000",
-          accent2: "#262626",
-          text: "#000000",
-          muted: "#525252",
-          shades: ["#000000", "#333333", "#5c5c5c", "#828282", "#ababab", "#d0d0d0"]
+          bg: "#f8f6f0",
+          panel: "#ffffff",
+          border: "#d7dfd9",
+          track: "#ebf0ed",
+          accent: "#17736a",
+          accent2: "#966d2e",
+          accent3: "#b5496c",
+          text: "#132426",
+          muted: "#536b69",
+          shades: ["#17736a", "#966d2e", "#b5496c", "#3b6e82", "#59948c", "#95b2ae"]
         }}
       }};
 
@@ -558,6 +614,7 @@ def render_preview_page(root: Path, username: str = "priyankparan") -> str:
 
         var d3 = window.d3;
         var pal = PALETTES[mode] || PALETTES.dark;
+        var sans = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
         var font = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace";
         var w = 444, h = 292;
 
@@ -566,38 +623,26 @@ def render_preview_page(root: Path, username: str = "priyankparan") -> str:
           .append("svg")
           .attr("viewBox", "0 0 " + w + " " + h)
           .attr("role", "img")
-          .attr("aria-label", "Interactive D3 programming language distribution");
+          .attr("aria-label", "Interactive programming language distribution");
 
-        svg.append("rect").attr("width", w).attr("height", h).attr("rx", 10).attr("fill", pal.bg);
+        svg.append("rect").attr("width", w).attr("height", h).attr("rx", 10).attr("fill", pal.panel);
         svg.append("rect").attr("x", 0.5).attr("y", 0.5).attr("width", w - 1).attr("height", h - 1).attr("rx", 10).attr("fill", "none").attr("stroke", pal.border);
 
-        [[14, 14, 1, 1], [w - 14, 14, -1, 1], [14, h - 14, 1, -1], [w - 14, h - 14, -1, -1]].forEach(function (c) {{
-          svg.append("path")
-            .attr("d", "M" + c[0] + " " + (c[1] + c[3] * 14) + " V" + c[1] + " H" + (c[0] + c[2] * 14))
-            .attr("fill", "none")
-            .attr("stroke", pal.accent)
-            .attr("stroke-opacity", 0.55)
-            .attr("stroke-width", 1.2);
-        }});
-
-        svg.append("text").attr("x", 24).attr("y", 37).attr("font-family", font).attr("font-size", 12).attr("font-weight", 700).attr("letter-spacing", "2.0").attr("fill", pal.accent).text("LANGUAGE DISTRIBUTION");
-        svg.append("text").attr("x", w - 24).attr("y", 37).attr("text-anchor", "end").attr("font-family", font).attr("font-size", 9).attr("letter-spacing", "0.6").attr("fill", pal.muted).text(payload.subtitle || "");
+        svg.append("text").attr("x", 24).attr("y", 37).attr("font-family", sans).attr("font-size", 14).attr("font-weight", 700).attr("fill", pal.accent).text("Languages");
+        svg.append("text").attr("x", w - 24).attr("y", 37).attr("text-anchor", "end").attr("font-family", font).attr("font-size", 10).attr("fill", pal.muted).text(payload.subtitle || "");
         svg.append("line").attr("x1", 24).attr("x2", w - 24).attr("y1", 48).attr("y2", 48).attr("stroke", pal.border);
 
-        var lx = 24, ly = 58, lw = 396, lh = 90;
-        var rx = 24, ry = 156, rw = 396, rh = 102;
-        var repoNote = payload.repos ? "ACROSS " + payload.repos + " REPOS" : "REPOSITORIES";
-        svg.append("rect").attr("x", lx).attr("y", ly).attr("width", lw).attr("height", lh).attr("rx", 8).attr("fill", pal.panel).attr("stroke", pal.border);
-        svg.append("text").attr("x", lx + 14).attr("y", ly + 17).attr("font-family", font).attr("font-size", 9.5).attr("font-weight", 700).attr("letter-spacing", "1.4").attr("fill", pal.accent2).text("D3 SHARE RING");
-        svg.append("text").attr("x", lx + lw - 14).attr("y", ly + 17).attr("text-anchor", "end").attr("font-family", font).attr("font-size", 8.5).attr("letter-spacing", "0.7").attr("fill", pal.muted).text(repoNote);
+        var lx = 24, ly = 62, lw = 396;
+        var rx = 24, ry = 156, rw = 396;
+        var repoNote = payload.repos ? "Across " + payload.repos + " repos" : "Public repos";
+        svg.append("text").attr("x", lx).attr("y", ly + 10).attr("font-family", sans).attr("font-size", 11).attr("font-weight", 700).attr("fill", pal.accent2).text("Top Language");
+        svg.append("text").attr("x", lx + lw).attr("y", ly + 10).attr("text-anchor", "end").attr("font-family", font).attr("font-size", 9.5).attr("fill", pal.muted).text(repoNote);
 
-        svg.append("rect").attr("x", rx).attr("y", ry).attr("width", rw).attr("height", rh).attr("rx", 8).attr("fill", pal.panel).attr("stroke", pal.border);
-        svg.append("text").attr("x", rx + 14).attr("y", ry + 17).attr("font-family", font).attr("font-size", 9.5).attr("font-weight", 700).attr("letter-spacing", "1.4").attr("fill", pal.accent2).text("PERCENTAGE DISTRIBUTION");
-        svg.append("text").attr("x", rx + rw - 14).attr("y", ry + 17).attr("text-anchor", "end").attr("font-family", font).attr("font-size", 8.5).attr("letter-spacing", "0.7").attr("fill", pal.muted).text("SHARE (%) & VOLUME");
+        svg.append("line").attr("x1", rx).attr("x2", rx + rw).attr("y1", ry - 6).attr("y2", ry - 6).attr("stroke", pal.border);
+        svg.append("text").attr("x", rx).attr("y", ry + 13).attr("font-family", sans).attr("font-size", 11).attr("font-weight", 700).attr("fill", pal.accent2).text("Breakdown by Size");
 
-        var cx = lx + 56, cy = ly + 52;
+        var cx = lx + 46, cy = ly + 50;
         svg.append("circle").attr("cx", cx).attr("cy", cy).attr("r", 24.5).attr("fill", "none").attr("stroke", pal.track).attr("stroke-width", 11);
-        svg.append("circle").attr("cx", cx).attr("cy", cy).attr("r", 15.5).attr("fill", "none").attr("stroke", pal.border).attr("stroke-dasharray", "1.5 2");
 
         var totalBytes = d3.sum(langs, function (d) {{ return Math.max(0, +d.bytes || 0); }});
         var minVis = langs.length > 1 && totalBytes > 0 ? totalBytes * 0.018 : 0;
@@ -616,9 +661,9 @@ def render_preview_page(root: Path, username: str = "priyankparan") -> str:
           .attr("stroke-width", 0.7);
 
         var ringPct = svg.append("text").attr("x", cx).attr("y", cy + 3.5).attr("text-anchor", "middle").attr("pointer-events", "none").attr("font-family", font).attr("font-size", 8.5).attr("font-weight", 700).attr("fill", pal.text).text(langs[0].pctLabel);
-        var kLabel = svg.append("text").attr("x", lx + 110).attr("y", ly + 39).attr("font-family", font).attr("font-size", 8.5).attr("font-weight", 600).attr("letter-spacing", "1.0").attr("fill", pal.muted).text("DOMINANT LANGUAGE");
-        var nLabel = svg.append("text").attr("x", lx + 110).attr("y", ly + 57).attr("font-family", font).attr("font-size", 15).attr("font-weight", 700).attr("fill", pal.text).text(langs[0].name.slice(0, 14));
-        var pLabel = svg.append("text").attr("x", lx + 110).attr("y", ly + 74).attr("font-family", font).attr("font-size", 9.5).attr("fill", pal.accent2).text(langs[0].pctLabel + " share · " + langs[0].sizeLabel);
+        var kLabel = svg.append("text").attr("x", lx + 96).attr("y", ly + 29).attr("font-family", sans).attr("font-size", 9.5).attr("font-weight", 600).attr("fill", pal.muted).text("Most used");
+        var nLabel = svg.append("text").attr("x", lx + 96).attr("y", ly + 48).attr("font-family", sans).attr("font-size", 16).attr("font-weight", 700).attr("fill", pal.text).text(langs[0].name.slice(0, 16));
+        var pLabel = svg.append("text").attr("x", lx + 96).attr("y", ly + 66).attr("font-family", font).attr("font-size", 10).attr("fill", pal.muted).text(langs[0].pctLabel + " of code · " + langs[0].sizeLabel);
 
         var barX = 128, barW = 180;
         var xScale = d3.scaleLinear().domain([0, 100]).range([barX, barX + barW]);
@@ -628,7 +673,7 @@ def render_preview_page(root: Path, username: str = "priyankparan") -> str:
         [0, 25, 50, 75, 100].forEach(function (v) {{
           var tx = xScale(v);
           svg.append("line").attr("x1", tx).attr("x2", tx).attr("y1", ry + 25).attr("y2", ry + 84).attr("stroke", pal.border).attr("stroke-opacity", 0.55).attr("stroke-dasharray", "2 2");
-          svg.append("text").attr("x", tx).attr("y", ry + 94).attr("text-anchor", "middle").attr("font-family", font).attr("font-size", 8).attr("fill", pal.muted).text(v + "%");
+          svg.append("text").attr("x", tx).attr("y", ry + 95).attr("text-anchor", "middle").attr("font-family", font).attr("font-size", 8.5).attr("fill", pal.muted).text(v + "%");
         }});
 
         var barRows = svg.selectAll("g.d3-bar-row")
@@ -645,12 +690,12 @@ def render_preview_page(root: Path, username: str = "priyankparan") -> str:
           var shade = pal.shades[i % pal.shades.length];
           var wPx = d.bytes > 0 ? Math.max(3, xScale(d.pct) - barX) : 0;
 
-          g.append("rect").attr("x", rx + 14).attr("y", midY - 4).attr("width", 8).attr("height", 8).attr("rx", 1.5).attr("fill", shade).attr("stroke", pal.border).attr("stroke-width", 0.6);
-          g.append("text").attr("x", rx + 26).attr("y", midY + 3.5).attr("font-family", font).attr("font-size", 9.5).attr("fill", pal.text).text(d.name.length > 9 ? d.name.slice(0, 8) + "…" : d.name);
+          g.append("circle").attr("cx", rx + 6).attr("cy", midY).attr("r", 3.5).attr("fill", shade);
+          g.append("text").attr("x", rx + 16).attr("y", midY + 3.5).attr("font-family", sans).attr("font-size", 10.5).attr("fill", pal.text).text(d.name.length > 10 ? d.name.slice(0, 9) + "…" : d.name);
           g.append("rect").attr("x", barX).attr("y", barY).attr("width", barW).attr("height", barH).attr("rx", 2.5).attr("fill", pal.track);
           g.append("rect").attr("x", barX).attr("y", barY).attr("width", wPx).attr("height", barH).attr("rx", 2.5).attr("fill", shade);
-          g.append("text").attr("x", 356).attr("y", midY + 3.5).attr("text-anchor", "end").attr("font-family", font).attr("font-size", 9.5).attr("font-weight", 700).attr("fill", pal.text).text(d.pctLabel);
-          g.append("text").attr("x", rx + rw - 14).attr("y", midY + 3.5).attr("text-anchor", "end").attr("font-family", font).attr("font-size", 8.5).attr("fill", pal.muted).text(d.sizeLabel);
+          g.append("text").attr("x", 360).attr("y", midY + 3.5).attr("text-anchor", "end").attr("font-family", font).attr("font-size", 9.5).attr("font-weight", 700).attr("fill", pal.text).text(d.pctLabel);
+          g.append("text").attr("x", rx + rw).attr("y", midY + 3.5).attr("text-anchor", "end").attr("font-family", font).attr("font-size", 8.5).attr("fill", pal.muted).text(d.sizeLabel);
         }});
 
         var tooltip = d3.select(mount)
@@ -707,9 +752,9 @@ def render_preview_page(root: Path, username: str = "priyankparan") -> str:
             slices.attr("opacity", 1).attr("d", arc);
             barRows.attr("opacity", 1);
             ringPct.text(langs[0].pctLabel);
-            kLabel.text("DOMINANT LANGUAGE");
-            nLabel.text(langs[0].name.slice(0, 14));
-            pLabel.text(langs[0].pctLabel + " share · " + langs[0].sizeLabel);
+            kLabel.text("Most used");
+            nLabel.text(langs[0].name.slice(0, 16));
+            pLabel.text(langs[0].pctLabel + " of code · " + langs[0].sizeLabel);
             return;
           }}
           var found = langs.find(function (l) {{ return l.name === activeName; }}) || langs[0];
@@ -718,9 +763,9 @@ def render_preview_page(root: Path, username: str = "priyankparan") -> str:
             .attr("d", function (s) {{ return s.data.name === activeName ? arcHover(s) : arc(s); }});
           barRows.attr("opacity", function (d) {{ return d.name === activeName ? 1 : 0.35; }});
           ringPct.text(found.pctLabel);
-          kLabel.text("SELECTED LANGUAGE");
-          nLabel.text(found.name.slice(0, 14));
-          pLabel.text(exactPctText(found) + " share · " + found.sizeLabel);
+          kLabel.text("Selected");
+          nLabel.text(found.name.slice(0, 16));
+          pLabel.text(exactPctText(found) + " of code · " + found.sizeLabel);
         }}
 
         slices

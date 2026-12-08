@@ -1,4 +1,4 @@
-"""Zero-dependency monochrome scholarly field-notebook README.md renderer."""
+"""Zero-dependency Ruan Mei (Honkai: Star Rail) scholarly botanical monograph README.md renderer."""
 
 from __future__ import annotations
 
@@ -64,63 +64,63 @@ def render_readme(
     *,
     asset_base: str = "./assets",
 ) -> str:
-    """Render the strictly monochrome GitHub profile README.md using pure Python stdlib."""
+    """Render the Ruan Mei themed scholarly GitHub profile README.md using pure Python stdlib."""
     del theme, cfg, root
     base = asset_base.rstrip("/")
-    divider = '<p align="center">───────── ✦ ─────────</p>'
+    divider = '<p align="center">───────── ✿ ─────────</p>'
 
     pics = {
         "header": _picture_block(
             "header",
-            f"{profile.identity.headline} — monochrome scholarly field-notebook header",
+            f"{profile.identity.headline} — Ruan Mei celadon and plum specimen header",
             base,
         ),
         "featured_repos": _picture_block(
             "featured-repos",
-            f"{profile.identity.username} monochrome featured GitHub repositories showcase",
+            f"{profile.identity.username} Ruan Mei themed featured GitHub repositories showcase",
             base,
         ),
         "github_stats": _picture_block(
             "github-stats",
-            f"{profile.identity.username} monochrome GitHub Readme Stats showing commits, PRs, issues, stars, and activity grade",
+            f"{profile.identity.username} Ruan Mei themed GitHub Readme Stats showing commits, PRs, issues, stars, and activity grade",
             base,
             width="424",
         ),
         "languages_d3": _picture_block(
             "languages-d3",
-            f"{profile.identity.username} monochrome D3 programming language percentage distribution across repositories",
+            f"{profile.identity.username} Ruan Mei themed D3 programming language percentage distribution across repositories",
             base,
             width="424",
         ),
         "heatmap": _picture_block(
             "heatmap",
-            f"{profile.identity.username} monochrome 365-day contribution activity calendar heatmap",
+            f"{profile.identity.username} Ruan Mei themed 365-day contribution activity calendar heatmap",
             base,
         ),
         "stats": _picture_block(
             "stats",
-            f"{profile.identity.username} monochrome 365-day streak, active pace, and weekday coding rhythm",
+            f"{profile.identity.username} Ruan Mei themed 365-day streak, active pace, and weekday coding rhythm",
             base,
         ),
         "activity_graph": _picture_block(
             "activity-graph",
-            f"{profile.identity.username} monochrome 26-week contribution activity graph",
+            f"{profile.identity.username} Ruan Mei themed 26-week contribution activity graph",
             base,
         ),
         "recent_activity": _picture_block(
             "recent-activity",
-            f"{profile.identity.username} monochrome recent repository commit log",
+            f"{profile.identity.username} Ruan Mei themed recent repository commit log",
             base,
         ),
         "skills": _picture_block(
             "skills",
-            f"{profile.identity.username} monochrome skill badges for primary programming languages and tools",
+            f"{profile.identity.username} Ruan Mei themed skill badges for primary programming languages and tools",
             base,
         ),
     }
 
     sections: list[tuple[str, list[str]]] = [
-        ("A B S T R A C T", [profile.about_long]),
+        ("About", [profile.about_long]),
     ]
 
     groups = profile.skill_groups or tuple(
@@ -128,7 +128,7 @@ def render_readme(
     )
     sections.append(
         (
-            "D O M A I N S &nbsp; &amp; &nbsp; M E T H O D S",
+            "Focus Areas",
             [f"- **{group.name}:** {', '.join(group.items)}" for group in groups],
         )
     )
@@ -140,7 +140,7 @@ def render_readme(
         ]
         sections.append(
             (
-                "F E A T U R E D &nbsp; R E P O S I T O R I E S",
+                "Featured Projects",
                 [
                     pics["featured_repos"],
                     "",
@@ -160,7 +160,7 @@ def render_readme(
 
     sections.append(
         (
-            "F I E L D &nbsp; L O G &nbsp; &amp; &nbsp; M E T R I C S",
+            "Activity & Stats",
             [
                 paired_stats_block,
                 "",
@@ -177,7 +177,7 @@ def render_readme(
 
     sections.append(
         (
-            "T O O L C H A I N &nbsp; &amp; &nbsp; S K I L L S",
+            "Languages & Tools",
             [
                 pics["skills"],
             ],
@@ -186,10 +186,9 @@ def render_readme(
 
     lines: list[str] = [pics["header"], ""]
     for idx, (heading, body_lines) in enumerate(sections):
-        numeral = ROMAN_NUMERALS[idx] if idx < len(ROMAN_NUMERALS) else str(idx + 1)
         if idx > 0:
             lines.extend(["", divider, ""])
-        lines.append(f"### {numeral}. {heading}")
+        lines.append(f"### {heading}")
         lines.append("")
         lines.extend(body_lines)
 

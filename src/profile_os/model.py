@@ -29,6 +29,7 @@ class Theme:
     font_mono: str
     dark: ThemePalette
     light: ThemePalette
+    font_sans: str = "'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"
 
     def palette(self, variant: str) -> ThemePalette:
         return self.light if variant == "light" else self.dark

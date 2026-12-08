@@ -71,7 +71,31 @@ def svg_text(
     return f'<text {" ".join(attrs)}>{esc(content)}</text>'
 
 
-def corner_brackets(w: int, h: int, color: str, inset: int = 14, arm: int = 14) -> str:
+def plum_blossom(
+    cx: float,
+    cy: float,
+    r: float,
+    petal_color: str,
+    center_color: str,
+    *,
+    opacity: float = 0.88,
+) -> str:
+    """Render a delicate 5-petal Xianzhou plum blossom vector motif."""
+    petals: list[str] = []
+    for k in range(5):
+        deg = k * 72 - 90
+        rad = deg * 3.1415926535 / 180.0
+        px = cx + (r * 0.56) * __import__("math").cos(rad)
+        py = cy + (r * 0.56) * __import__("math").sin(rad)
+        petals.append(
+            f'<circle cx="{px:.2f}" cy="{py:.2f}" r="{r * 0.44:.2f}" fill="{petal_color}" fill-opacity="{opacity:.2f}"/>'
+        )
+    petals.append(f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{r * 0.24:.2f}" fill="{center_color}"/>')
+    return f'<g class="plum-motif">{"".join(petals)}</g>'
+
+
+def corner_brackets(w: int, h: int, color: str, inset: int = 14, arm: int = 10, accent: str | None = None) -> str:
+    del accent
     parts = []
     for px, py, dx, dy in (
         (inset, inset, 1, 1),
@@ -80,7 +104,7 @@ def corner_brackets(w: int, h: int, color: str, inset: int = 14, arm: int = 14) 
         (w - inset, h - inset, -1, -1),
     ):
         parts.append(
-            f'<path d="M{px} {py + dy * arm} V{py} H{px + dx * arm}" fill="none" stroke="{color}" stroke-opacity=".55" stroke-width="1.2"/>'
+            f'<path d="M{px} {py + dy * arm} V{py} H{px + dx * arm}" fill="none" stroke="{color}" stroke-opacity=".45" stroke-width="1"/>'
         )
     return "".join(parts)
 
@@ -139,9 +163,8 @@ def card_shell(
         overlays += f'<rect width="{w}" height="{h}" rx="10" fill="url(#vig)" pointer-events="none"/>'
 
     frame = (
-        f'<rect width="{w}" height="{h}" rx="10" fill="{pal.bg}"/>'
+        f'<rect width="{w}" height="{h}" rx="10" fill="{pal.panel}"/>'
         f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="10" fill="none" stroke="{pal.border}"/>'
-        f"{corner_brackets(w, h, pal.accent)}"
     )
 
     return (

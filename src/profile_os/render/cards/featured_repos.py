@@ -1,4 +1,4 @@
-"""Monochrome 2-column Featured Repositories showcase SVG card."""
+"""Clean 2-column Featured Repositories showcase SVG card without nested boxes."""
 
 from __future__ import annotations
 
@@ -27,124 +27,104 @@ def _star_icon(x: float, y: float, color: str) -> str:
 
 
 def render_featured_repos_card(profile: Profile, theme: Theme, *, variant: str = "dark") -> str:
-    """Render a compact 2-column monochrome showcase of pinned/top GitHub repositories."""
+    """Render a clean 2-column showcase of pinned/top GitHub repositories without nested borders."""
     pal = theme.palette(variant)
-    font = theme.font_mono
+    sans = theme.font_sans
+    mono = theme.font_mono
     repos = profile.projects[:4]
 
     w = 900
     cols = 2
     rows = 0 if not repos else (1 if len(repos) <= 2 else 2)
-    tile_h = 104.0
-    gap_x = 14.0
-    gap_y = 14.0
+    row_h = 98.0
+    gap_x = 32.0
+    gap_y = 18.0
     start_y = 66.0
-    h = 146 if rows == 0 else (204 if rows == 1 else 322)
+    h = 136 if rows == 0 else (182 if rows == 1 else 298)
 
     s: list[str] = []
-    s.append(
-        svg_text(
-            28,
-            40,
-            "FEATURED REPOSITORIES",
-            fill=pal.accent,
-            font=font,
-            size=13,
-            weight=700,
-            letter_spacing="2.4",
-        )
-    )
-    count_lbl = f"{len(repos)} SHOWN · {fmt_int(profile.stats.repos)} PUBLIC"
-    s.append(
-        svg_text(
-            w - 28,
-            40,
-            count_lbl,
-            fill=pal.muted,
-            font=font,
-            size=10,
-            anchor="end",
-            letter_spacing="0.8",
-        )
-    )
-    s.append(f'<line x1="28" x2="{w - 28}" y1="52" y2="52" stroke="{pal.border}"/>')
+    s.append(svg_text(28, 38, "Featured Repositories", fill=pal.accent, font=sans, size=14, weight=700))
+    count_lbl = f"{len(repos)} shown · {fmt_int(profile.stats.repos)} public"
+    s.append(svg_text(w - 28, 38, count_lbl, fill=pal.muted, font=mono, size=10.5, anchor="end"))
+    s.append(f'<line x1="28" x2="{w - 28}" y1="50" y2="50" stroke="{pal.border}"/>')
 
     if not repos:
         s.append(
             svg_text(
                 w / 2,
-                100,
+                96,
                 "No public featured repositories available yet.",
                 fill=pal.muted,
-                font=font,
-                size=11,
+                font=sans,
+                size=12,
                 anchor="middle",
             )
         )
     else:
         inner_w = 844.0
-        tile_w = (inner_w - gap_x) / cols
+        col_w = (inner_w - gap_x) / cols
+        if len(repos) >= 2:
+            # Subtle center column hairline
+            s.append(
+                f'<line x1="{w / 2:.1f}" x2="{w / 2:.1f}" y1="{start_y + 4:.1f}" '
+                f'y2="{h - 22:.1f}" stroke="{pal.border}" stroke-opacity="0.7"/>'
+            )
+        if rows == 2:
+            mid_y = start_y + row_h + gap_y / 2 - 4
+            s.append(f'<line x1="28" x2="{w - 28}" y1="{mid_y:.1f}" y2="{mid_y:.1f}" stroke="{pal.border}" stroke-opacity="0.7"/>')
+
         for idx, repo in enumerate(repos):
             row = idx // cols
             col = idx % cols
-            # Span single repo cleanly or align 2-col grid
             if len(repos) == 1:
                 tx = 28.0
                 cur_w = inner_w
             else:
-                tx = 28.0 + col * (tile_w + gap_x)
-                cur_w = tile_w
-            ty = start_y + row * (tile_h + gap_y)
+                tx = 28.0 + col * (col_w + gap_x)
+                cur_w = col_w
+            ty = start_y + row * (row_h + gap_y)
 
-            s.append(
-                f'<rect x="{tx:.1f}" y="{ty:.1f}" width="{cur_w:.1f}" height="{tile_h:.1f}" '
-                f'rx="8" fill="{pal.panel}" stroke="{pal.border}"/>'
-            )
-
-            # Top row: repo icon + title + star count
-            s.append(_repo_icon(tx + 15, ty + 14, pal.accent2))
+            s.append(_repo_icon(tx + 2, ty + 6, pal.accent2))
             s.append(
                 svg_text(
-                    round(tx + 33, 1),
-                    round(ty + 25, 1),
+                    round(tx + 20, 1),
+                    round(ty + 17, 1),
                     truncate(repo.name, 26),
                     fill=pal.text,
-                    font=font,
-                    size=13,
+                    font=sans,
+                    size=14,
                     weight=700,
                 )
             )
             star_txt = fmt_int(repo.stars)
             s.append(
                 svg_text(
-                    round(tx + cur_w - 15, 1),
-                    round(ty + 25, 1),
+                    round(tx + cur_w - 2, 1),
+                    round(ty + 17, 1),
                     star_txt,
                     fill=pal.accent2,
-                    font=font,
-                    size=10.5,
+                    font=mono,
+                    size=11,
                     weight=600,
                     anchor="end",
                 )
             )
-            s.append(_star_icon(tx + cur_w - 29 - max(1, len(star_txt)) * 6.5, ty + 16, pal.muted))
+            s.append(_star_icon(tx + cur_w - 16 - max(1, len(star_txt)) * 6.5, ty + 8, pal.muted))
 
-            # Middle: wrapped 2-line description
-            max_chars = 104 if len(repos) == 1 else 60
+            max_chars = 104 if len(repos) == 1 else 58
             desc_lines = wrap_text(repo.summary, max_chars=max_chars, max_lines=2)
             for l_idx, line in enumerate(desc_lines):
                 s.append(
                     svg_text(
-                        round(tx + 16, 1),
-                        round(ty + 47 + l_idx * 15, 1),
+                        round(tx + 2, 1),
+                        round(ty + 41 + l_idx * 17, 1),
                         line,
                         fill=pal.muted,
-                        font=font,
-                        size=10,
+                        font=sans,
+                        size=11.5,
                     )
                 )
 
-            # Bottom metadata row: language · topics (left) and updated date (right)
             meta_parts: list[str] = []
             if repo.primary_language:
                 meta_parts.append(repo.primary_language)
@@ -155,28 +135,26 @@ def render_featured_repos_card(profile: Profile, theme: Theme, *, variant: str =
             meta_left = " · ".join(meta_parts) if meta_parts else "Public repository"
             updated_lbl = format_commit_date(repo.pushed_at)
 
-            s.append(f'<line x1="{tx + 15:.1f}" x2="{tx + cur_w - 15:.1f}" y1="{ty + 78:.1f}" y2="{ty + 78:.1f}" stroke="{pal.border}" stroke-opacity="0.7"/>')
             s.append(
                 svg_text(
-                    round(tx + 16, 1),
-                    round(ty + 94, 1),
+                    round(tx + 2, 1),
+                    round(ty + 86, 1),
                     truncate(meta_left, 38),
                     fill=pal.accent2,
-                    font=font,
-                    size=9.5,
+                    font=mono,
+                    size=10,
                     weight=600,
                 )
             )
             s.append(
                 svg_text(
-                    round(tx + cur_w - 15, 1),
-                    round(ty + 94, 1),
-                    f"UPD {updated_lbl}" if updated_lbl != "—" else "",
+                    round(tx + cur_w - 2, 1),
+                    round(ty + 86, 1),
+                    f"Updated {updated_lbl}" if updated_lbl != "—" else "",
                     fill=pal.muted,
-                    font=font,
-                    size=9,
+                    font=mono,
+                    size=9.5,
                     anchor="end",
-                    letter_spacing="0.5",
                 )
             )
 

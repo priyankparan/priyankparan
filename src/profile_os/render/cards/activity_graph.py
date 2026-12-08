@@ -57,31 +57,19 @@ def render_activity_graph_card(profile: Profile, theme: Theme, *, variant: str =
     y_max = ((y_max + 3) // 4) * 4
 
     s: list[str] = []
-    s.append(
-        svg_text(
-            28,
-            40,
-            "CONTRIBUTION ACTIVITY GRAPH",
-            fill=pal.accent,
-            font=font,
-            size=13,
-            weight=700,
-            letter_spacing="2.4",
-        )
-    )
+    s.append(svg_text(28, 38, "Weekly Activity", fill=pal.accent, font=theme.font_sans, size=14, weight=700))
     s.append(
         svg_text(
             w - 28,
-            40,
-            f"26-WEEK OBSERVATION  ·  {fmt_int(total_window)} TOTAL  ·  PEAK {fmt_int(peak_val)}/WK",
+            38,
+            f"Last 26 weeks · {fmt_int(total_window)} total · Peak {fmt_int(peak_val)}/wk",
             fill=pal.muted,
             font=font,
-            size=10,
+            size=10.5,
             anchor="end",
-            letter_spacing="0.8",
         )
     )
-    s.append(f'<line x1="28" x2="{w - 28}" y1="52" y2="52" stroke="{pal.border}"/>')
+    s.append(f'<line x1="28" x2="{w - 28}" y1="50" y2="50" stroke="{pal.border}"/>')
 
     # Horizontal dotted reference lines & Y-axis labels
     for step in range(5):
@@ -133,11 +121,13 @@ def render_activity_graph_card(profile: Profile, theme: Theme, *, variant: str =
         # Data vertex dots & month labels
         last_month = ""
         for i, ((iso_d, val), (px, py)) in enumerate(zip(series, pts)):
-            r = 4.2 if (i == peak_idx and peak_val > 0) else (2.7 if val > 0 else 1.8)
-            fill = pal.accent if val > 0 else pal.bg
+            is_peak_node = i == peak_idx and peak_val > 0
+            r = 4.4 if is_peak_node else (2.7 if val > 0 else 1.8)
+            fill = pal.accent3 if is_peak_node else (pal.accent if val > 0 else pal.bg)
+            stroke = pal.accent2 if is_peak_node else pal.accent
             s.append(
                 f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r:.1f}" fill="{fill}" '
-                f'stroke="{pal.accent}" stroke-width="1.3"/>'
+                f'stroke="{stroke}" stroke-width="1.35"/>'
             )
             m_lbl = _month_label(iso_d)
             if m_lbl and m_lbl != last_month:

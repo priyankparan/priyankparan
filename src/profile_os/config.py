@@ -151,7 +151,7 @@ PROFILE_SCHEMA: dict[str, Any] = {
             "additionalProperties": False,
             "required": ["name"],
             "properties": {
-                "name": {"type": "string", "enum": ["mono"]},
+                "name": {"type": "string", "enum": ["mono", "ruan_mei"]},
                 "accent": {"type": "string", "pattern": r"^#[0-9a-fA-F]{6}$"},
                 "accent2": {"type": "string", "pattern": r"^#[0-9a-fA-F]{6}$"},
                 "scanlines": {"type": "boolean"},
@@ -181,6 +181,39 @@ PROFILE_SCHEMA: dict[str, Any] = {
 }
 
 BUILTIN_THEMES: dict[str, dict[str, Any]] = {
+    "ruan_mei": {
+        "name": "ruan_mei",
+        "label": "Ruan Mei — Celadon Jade & Plum Monograph",
+        "description": "Honkai: Star Rail Ruan Mei inspired celadon jade, antique gold filigree, and plum blossom scholar palette.",
+        "scanlines": False,
+        "vignette": False,
+        "font_mono": "'JetBrains Mono','Fira Code','SF Mono',Consolas,'DejaVu Sans Mono',monospace",
+        "font_sans": "'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif",
+        "dark": {
+            "bg": "#081114",
+            "panel": "#0e1b20",
+            "border": "#213c44",
+            "track": "#13262d",
+            "accent": "#57c7b5",
+            "accent2": "#d8b67b",
+            "accent3": "#df8ea5",
+            "text": "#eef5f3",
+            "muted": "#88a6a4",
+            "heat": ["#112228", "#1f494d", "#327c7b", "#57c7b5", "#e7c98f"],
+        },
+        "light": {
+            "bg": "#f8f6f0",
+            "panel": "#ffffff",
+            "border": "#d7dfd9",
+            "track": "#ebf0ed",
+            "accent": "#17736a",
+            "accent2": "#966d2e",
+            "accent3": "#b5496c",
+            "text": "#132426",
+            "muted": "#536b69",
+            "heat": ["#ebf0ed", "#b3dad2", "#6ab3a6", "#1d857b", "#966d2e"],
+        },
+    },
     "mono": {
         "name": "mono",
         "label": "Monochrome Field Notebook",
@@ -188,6 +221,7 @@ BUILTIN_THEMES: dict[str, dict[str, Any]] = {
         "scanlines": False,
         "vignette": False,
         "font_mono": "'JetBrains Mono','Fira Code','SF Mono',Consolas,'DejaVu Sans Mono',monospace",
+        "font_sans": "'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif",
         "dark": {
             "bg": "#000000",
             "panel": "#0a0a0a",
@@ -212,7 +246,7 @@ BUILTIN_THEMES: dict[str, dict[str, Any]] = {
             "muted": "#595959",
             "heat": ["#f2f2f2", "#c4c4c4", "#8a8a8a", "#4a4a4a", "#000000"],
         },
-    }
+    },
 }
 
 
@@ -358,6 +392,7 @@ def load_theme(root: Path | None, theme_name: str, cfg_theme: dict[str, Any] | N
         scanlines=bool(scanlines),
         vignette=bool(data.get("vignette", False)),
         font_mono=data.get("font_mono", "'JetBrains Mono',Consolas,monospace"),
+        font_sans=data.get("font_sans", "'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"),
         dark=_build_palette(data["dark"], accent_override=accent, accent2_override=accent2),
         light=_build_palette(data["light"]),
     )
