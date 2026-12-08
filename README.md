@@ -28,7 +28,7 @@ I study electronics and communication engineering and build hardware you can tes
 
 <div align="center">
 
-[System-Scripts](https://github.com/priyankparan/System-Scripts) · [my-notes](https://github.com/priyankparan/my-notes)
+[System-Scripts](https://github.com/priyankparan/System-Scripts) · [Ruan-Annotations](https://github.com/priyankparan/Ruan-Annotations)
 
 </div>
 
