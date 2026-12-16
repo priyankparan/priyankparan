@@ -1,10 +1,10 @@
 {
   "data_source": "live-graphql",
   "fingerprints": {
-    "fast": "6bbf8682c375bd1f92832dd621901ec66bf408dd6481f87d538523715791392b",
-    "slow": "df0685674d6d7e0d704f6be48023c18e2ea933f194afdb581338feef849c266a"
+    "fast": "dc5bdf5b0c48684e0d83f4eac74cee5dfe4d9683405d6c2fc396b041c77c5a67",
+    "slow": "c0e06ed2818ebcf08d351b2f1bd96ff0d277a6e61fa9d3fc72d885b41559bb5d"
   },
-  "generated_at": "2026-12-16 08:35 UTC",
+  "generated_at": "2026-12-16 21:04 UTC",
   "lane": "slow",
   "schema_version": 1,
   "status": "healthy",
