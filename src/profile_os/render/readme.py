@@ -70,34 +70,29 @@ def render_readme(
         lines.extend(["", "## Featured Projects", ""])
         for repo in profile.projects[:4]:
             repo_url = sanitize_http_url(repo.url, fallback=f"https://github.com/{user}")
-            details = []
-            if repo.primary_language:
-                details.append(repo.primary_language)
-            if repo.stars > 0:
-                star_label = "star" if repo.stars == 1 else "stars"
-                details.append(f"{repo.stars} {star_label}")
-            tag = f" ({', '.join(details)})" if details else ""
+            tag = f" ({repo.primary_language})" if repo.primary_language else ""
             lines.append(f"- [{repo.name}]({repo_url}){tag} — {repo.summary}")
 
     st = profile.stats
-    lines.extend(
-        [
-            "",
-            "## Activity & Stats",
-            "",
-            f"- **Commits (365d):** {st.commits:,}",
-            f"- **Pull Requests:** {st.prs:,}",
-            f"- **Issues:** {st.issues:,}",
-            f"- **Stars Earned:** {st.stars:,}",
-            f"- **Total Contributions:** {st.contributions:,}",
-            f"- **Public Repos:** {st.repos:,}",
-        ]
-    )
+    stat_lines: list[str] = []
+    if st.commits > 0:
+        stat_lines.append(f"- **Commits (365d):** {st.commits:,}")
+    if st.prs > 0:
+        stat_lines.append(f"- **Pull Requests:** {st.prs:,}")
+    if st.issues > 0:
+        stat_lines.append(f"- **Issues:** {st.issues:,}")
+    if st.contributions > 0:
+        stat_lines.append(f"- **Total Contributions:** {st.contributions:,}")
+    if st.repos > 0:
+        stat_lines.append(f"- **Public Repos:** {st.repos:,}")
 
     top_langs = compute_top_languages(st.languages, max_items=5)
     if top_langs:
         lang_text = ", ".join(f"{lang.name} ({format_language_pct(lang.percentage)})" for lang in top_langs)
-        lines.append(f"- **Top Languages:** {lang_text}")
+        stat_lines.append(f"- **Top Languages:** {lang_text}")
+
+    if stat_lines:
+        lines.extend(["", "## Activity & Stats", "", *stat_lines])
 
     skills = extract_primary_skills(profile, max_items=8)
     if skills:

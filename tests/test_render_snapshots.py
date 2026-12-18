@@ -69,9 +69,6 @@ class TestRenderSnapshots(unittest.TestCase):
             "## Languages & Tools",
             "## Links",
             "- **Commits (365d):**",
-            "- **Pull Requests:**",
-            "- **Issues:**",
-            "- **Stars Earned:**",
             "- **Total Contributions:**",
             "- **Public Repos:**",
             "- **Top Languages:**",
@@ -87,6 +84,8 @@ class TestRenderSnapshots(unittest.TestCase):
             "<div align=\"center\">",
             "<p align=\"center\">",
             "───────── ✿ ─────────",
+            "1 star",
+            "Stars Earned",
             "Recent Commits",
             "Streaks",
             "current ·",
@@ -102,6 +101,14 @@ class TestRenderSnapshots(unittest.TestCase):
             "profile.json",
         ):
             self.assertNotIn(forbidden, md)
+
+        raw_zero = build_test_raw_data("priyankparan")
+        raw_zero["graphql"]["contributionsCollection"]["totalPullRequestContributions"] = 0
+        raw_zero["graphql"]["contributionsCollection"]["totalIssueContributions"] = 0
+        prof_zero = normalize_profile(self.cfg, raw_zero)
+        md_zero = render_readme(prof_zero, self.theme, self.cfg, self.root)
+        self.assertNotIn("Pull Requests:", md_zero)
+        self.assertNotIn("Issues:", md_zero)
         self.assertLess(md.index("## Featured Projects"), md.index("## Activity & Stats"))
         self.assertLess(md.index("## Activity & Stats"), md.index("## Languages & Tools"))
         self.assertLess(md.index("## Languages & Tools"), md.index("## Links"))
