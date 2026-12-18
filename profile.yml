@@ -37,19 +37,26 @@ skill_groups:
 projects:
   source: pinned
   max: 4
+  pin_overrides:
+    System-Scripts:
+      blurb: "Transparent Arch Linux maintenance scripts for Pacman/AUR, Flatpak, Timeshift snapshots, and SSD TRIM."
+    Zither:
+      blurb: "Lightweight monochrome terminal YouTube Music player in Rust (ratatui + tokio) with MPRIS2."
+    Ruan-Annotations:
+      blurb: "Obsidian study vault for Electronics & Communication engineering with LaTeX notes, figures, and cheatsheets."
+    priyankparan.github.io:
+      blurb: "Personal engineering portfolio documenting ECE coursework, robotics simulations, VLSI notes, and hardware projects."
   hide: [priyankparan]
 
 links:
   email: ""
-  website: auto
+  website: "https://priyankparan.github.io"
   linkedin: ""
 
 theme:
-  name: ruan_mei
-  accent: "#57c7b5"
-  accent2: "#d8b67b"
+  name: mono
   scanlines: false
-  motion: auto
+  motion: reduced
   variants: [dark, light]
 
 stats:

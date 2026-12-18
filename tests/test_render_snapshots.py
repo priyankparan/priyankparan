@@ -61,61 +61,51 @@ class TestRenderSnapshots(unittest.TestCase):
         self.assertIsNone(self.profile.notes)
         md = render_readme(self.profile, self.theme, self.cfg, self.root)
         for marker in (
-            "header.svg",
-            "header-light.svg",
-            "### About",
-            "### Focus Areas",
-            "### Featured Projects",
-            "### Activity & Stats",
-            "### Languages & Tools",
-            "featured-repos.svg",
-            "featured-repos-light.svg",
-            "github-stats.svg",
-            "github-stats-light.svg",
-            "languages-d3.svg",
-            "languages-d3-light.svg",
-            "heatmap.svg",
-            "heatmap-light.svg",
-            "stats.svg",
-            "activity-graph.svg",
-            "recent-activity.svg",
-            "recent-activity-light.svg",
-            "skills.svg",
-            "skills-light.svg",
-            "**Now:**",
+            "# Eliather - @priyankparan",
+            "## About",
+            "## Focus Areas",
+            "## Featured Projects",
+            "## Activity & Stats",
+            "## Languages & Tools",
+            "## Links",
+            "- **Commits (365d):**",
+            "- **Pull Requests:**",
+            "- **Issues:**",
+            "- **Stars Earned:**",
+            "- **Total Contributions:**",
+            "- **Public Repos:**",
+            "- **Top Languages:**",
+            "- **Now:**",
             "[GitHub (@priyankparan)](https://github.com/priyankparan)",
             "[Repositories](https://github.com/priyankparan?tab=repositories)",
             "[Collaborate](https://github.com/priyankparan/priyankparan/issues/new)",
+            "[Website](https://priyankparan.github.io)",
         ):
             self.assertIn(marker, md)
-        self.assertIn('<p align="center">\n<picture>\n  <source media="(prefers-color-scheme: light)" srcset="./assets/github-stats-light.svg">', md)
-        self.assertIn('alt="priyankparan Ruan Mei themed GitHub Readme Stats showing commits, PRs, issues, stars, and activity grade" width="424"', md)
-        self.assertIn('alt="priyankparan Ruan Mei themed D3 programming language percentage distribution across repositories" width="424"', md)
-        self.assertIn('───────── ✿ ─────────', md)
-        self.assertLess(md.index("./assets/featured-repos.svg"), md.index("./assets/github-stats.svg"))
-        self.assertLess(md.index("./assets/github-stats.svg"), md.index("./assets/languages-d3.svg"))
-        self.assertLess(md.index("./assets/languages-d3.svg"), md.index("./assets/heatmap.svg"))
-        self.assertLess(md.index("./assets/heatmap.svg"), md.index("./assets/stats.svg"))
-        self.assertLess(md.index("./assets/activity-graph.svg"), md.index("./assets/recent-activity.svg"))
-        self.assertLess(md.index("./assets/recent-activity.svg"), md.index("./assets/skills.svg"))
-        self.assertLess(md.index("./assets/skills.svg"), md.index("**Now:**"))
         for forbidden in (
+            "<picture>",
+            "<div align=\"center\">",
+            "<p align=\"center\">",
+            "───────── ✿ ─────────",
+            "Recent Commits",
+            "Streaks",
+            "current ·",
+            "longest",
+            "By Weekday",
+            "Weekly",
             "architecture.svg",
-            "architecture-light.svg",
             "snake.svg",
-            "snake-light.svg",
-            "C U R R E N T",
-            "S P E C I M E N S",
-            "N O T E S",
-            "A B S T R A C T",
-            "T O O L C H A I N",
-            "Study vault:",
-            "languages.svg",
+            "header.svg",
+            "Ruan Mei",
             "README.ja.md",
             "STATUS.md",
             "profile.json",
         ):
             self.assertNotIn(forbidden, md)
+        self.assertLess(md.index("## Featured Projects"), md.index("## Activity & Stats"))
+        self.assertLess(md.index("## Activity & Stats"), md.index("## Languages & Tools"))
+        self.assertLess(md.index("## Languages & Tools"), md.index("## Links"))
+        self.assertLess(md.index("## Links"), md.index("[Website](https://priyankparan.github.io)"))
 
         stats_svg = render_stats_card(self.profile, self.theme, variant="dark")
         for marker in ("Streaks &amp; Activity", "Current Streak", "Longest Streak", "Daily Average", "Most Active Day", "By Weekday"):
@@ -255,9 +245,10 @@ class TestRenderSnapshots(unittest.TestCase):
             self.assertFalse((out_dir / "profile.json").exists())
 
     def test_header_renders_ruan_mei_motifs_in_dark_and_light(self) -> None:
-        dark_svg = render_header_card(self.profile, self.theme, variant="dark")
-        dark_reduced_svg = render_header_card(self.profile, self.theme, variant="dark", motion="reduced")
-        light_svg = render_header_card(self.profile, self.theme, variant="light")
+        rm_theme = load_theme(self.root, "ruan_mei")
+        dark_svg = render_header_card(self.profile, rm_theme, variant="dark")
+        dark_reduced_svg = render_header_card(self.profile, rm_theme, variant="dark", motion="reduced")
+        light_svg = render_header_card(self.profile, rm_theme, variant="light")
 
         for marker in (
             'class="plum-motif"',
@@ -281,41 +272,6 @@ class TestRenderSnapshots(unittest.TestCase):
             self.assertNotIn(forbidden, dark_svg)
             self.assertNotIn(forbidden, dark_reduced_svg)
             self.assertNotIn(forbidden, light_svg)
-
-    def test_preview_renderer_escapes_unsafe_html_and_preserves_pictures(self) -> None:
-        from profile_os.preview import render_markdown_to_html, render_preview_page
-
-        md = render_readme(self.profile, self.theme, self.cfg, self.root) + "\n<script>alert(1)</script>\n"
-        rendered = render_markdown_to_html(md)
-        self.assertNotIn("crt-screen-wrapper", rendered)
-        self.assertIn('<div class="ornament" aria-hidden="true">', rendered)
-        self.assertIn('<div class="metrics-pair-grid">', rendered)
-        self.assertIn('<div class="center-block">', rendered)
-        self.assertIn('data-dark="/assets/featured-repos.svg"', rendered)
-        self.assertIn('data-dark="/assets/recent-activity.svg"', rendered)
-        self.assertIn('data-dark="/assets/skills.svg"', rendered)
-        self.assertIn('data-light="/assets/skills-light.svg"', rendered)
-        self.assertIn("<strong>Now:</strong>", rendered)
-        self.assertNotIn("<script>alert(1)</script>", rendered)
-        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", rendered)
-
-        page = render_preview_page(self.root, username="priyankparan")
-        self.assertIn("#081114", page)
-        self.assertIn("#57c7b5", page)
-        self.assertIn("#f8f6f0", page)
-        self.assertIn("repo-crest", page)
-        self.assertIn("ornament-blossom", page)
-        self.assertIn(".metrics-pair-grid", page)
-        self.assertIn(".center-block", page)
-        self.assertIn("d3-lang-tooltip", page)
-        self.assertIn("@keyframes cardFigureEnter", page)
-        self.assertIn("@keyframes d3RowEnter", page)
-        self.assertIn("/vendor/d3.min.js", page)
-        self.assertNotIn("crt-screen-wrapper", page)
-        self.assertNotIn("live-github-section", page)
-        self.assertNotIn("/api/github-live", page)
-        self.assertNotIn("57, 255, 20", page)
-        self.assertNotIn("&lt;0.1%", page)
 
     def test_stats_and_skills_cards_include_keyframe_entry_animations_and_respect_reduced_motion(self) -> None:
         gh_auto = render_github_stats_card(self.profile, self.theme, variant="dark")

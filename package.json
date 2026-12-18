@@ -4,10 +4,10 @@
   "private": true,
   "description": "Living Profile Engine (profile-os) for priyankparan/priyankparan",
   "scripts": {
-    "dev": "PYTHONPATH=src python3 -m profile_os preview --port 3000",
+    "dev": "python3 -m http.server 3000 --bind 0.0.0.0",
     "build": "PYTHONPATH=src python3 -m profile_os build && PYTHONPATH=src python3 -m unittest discover -s tests -v",
     "lint": "PYTHONPATH=src python3 -m profile_os doctor --strict",
-    "start": "PYTHONPATH=src python3 -m profile_os preview --port 3000"
+    "start": "python3 -m http.server 3000 --bind 0.0.0.0"
   },
   "dependencies": {
     "d3": "^7.9.2"

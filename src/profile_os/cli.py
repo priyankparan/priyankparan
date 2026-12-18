@@ -276,15 +276,6 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     return 0
 
 
-def cmd_preview(args: argparse.Namespace) -> int:
-    from .preview import serve_readme_preview
-
-    root = find_repo_root()
-    cfg = load_config(root)
-    serve_readme_preview(root, host=args.host, port=args.port, username=cfg["identity"]["username"])
-    return 0
-
-
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="profile-os", description="Minimal GitHub Profile README Generator")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -304,11 +295,6 @@ def build_parser() -> argparse.ArgumentParser:
     p_doc = sub.add_parser("doctor", help="Validate profile.yml, theme, and generated SVGs")
     p_doc.add_argument("--strict", action="store_true")
     p_doc.set_defaults(func=cmd_doctor)
-
-    p_pre = sub.add_parser("preview", help="Preview generated README.md and monochrome SVGs locally")
-    p_pre.add_argument("--host", default="0.0.0.0")
-    p_pre.add_argument("--port", type=int, default=3000)
-    p_pre.set_defaults(func=cmd_preview)
 
     return parser
 

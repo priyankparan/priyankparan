@@ -50,9 +50,9 @@ class TestConfigValidation(unittest.TestCase):
     def test_ruan_mei_and_mono_themes_load_with_dark_and_light(self) -> None:
         names = list_themes(self.root)
         self.assertEqual(names, ["mono", "ruan_mei"])
-        self.assertEqual(self.cfg["theme"]["name"], "ruan_mei")
+        self.assertEqual(self.cfg["theme"]["name"], "mono")
         for name in ("ruan_mei", "mono"):
-            theme = load_theme(self.root, name, self.cfg.get("theme") if name == "ruan_mei" else None)
+            theme = load_theme(self.root, name, self.cfg.get("theme") if name == "mono" else None)
             self.assertEqual(len(theme.dark.heat), 5)
             self.assertEqual(len(theme.light.heat), 5)
 
