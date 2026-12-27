@@ -20,9 +20,9 @@ I study electronics and communication engineering and build hardware you can tes
 
 ## Activity & Stats
 
-- **Commits (365d):** 97
+- **Commits (365d):** 98
 - **Issues:** 2
-- **Total Contributions:** 325
+- **Total Contributions:** 327
 - **Public Repos:** 4
 - **Top Languages:** Rust (46.8%), TypeScript (24.6%), Python (24.5%), Shell (2.8%), CSS (0.7%), Other (0.7%)
 
